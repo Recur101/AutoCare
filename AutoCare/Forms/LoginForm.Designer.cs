@@ -31,6 +31,7 @@
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(LoginForm));
             this.pnlCard = new System.Windows.Forms.Panel();
+            this.picLogo = new System.Windows.Forms.PictureBox();
             this.lnkRegister = new System.Windows.Forms.LinkLabel();
             this.chkShowPassword = new System.Windows.Forms.CheckBox();
             this.lblError = new System.Windows.Forms.Label();
@@ -39,7 +40,6 @@
             this.txtEmail = new System.Windows.Forms.TextBox();
             this.lblEmail = new System.Windows.Forms.Label();
             this.lblSubtitle = new System.Windows.Forms.Label();
-            this.picLogo = new System.Windows.Forms.PictureBox();
             this.btnLogin = new AutoCare.Helpers.FlatButton();
             this.ellipseControl1 = new AutoCare.Helpers.EllipseControl(this.components);
             this.ellipseControl2 = new AutoCare.Helpers.EllipseControl(this.components);
@@ -64,9 +64,20 @@
             this.pnlCard.Size = new System.Drawing.Size(340, 430);
             this.pnlCard.TabIndex = 0;
             // 
+            // picLogo
+            // 
+            this.picLogo.BackColor = System.Drawing.Color.Transparent;
+            this.picLogo.Image = ((System.Drawing.Image)(resources.GetObject("picLogo.Image")));
+            this.picLogo.Location = new System.Drawing.Point(30, 12);
+            this.picLogo.Name = "picLogo";
+            this.picLogo.Size = new System.Drawing.Size(280, 80);
+            this.picLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picLogo.TabIndex = 7;
+            this.picLogo.TabStop = false;
+            // 
             // lnkRegister
             // 
-            this.lnkRegister.Location = new System.Drawing.Point(30, 390);
+            this.lnkRegister.Location = new System.Drawing.Point(30, 375);
             this.lnkRegister.Name = "lnkRegister";
             this.lnkRegister.Size = new System.Drawing.Size(280, 20);
             this.lnkRegister.TabIndex = 4;
@@ -78,7 +89,7 @@
             // chkShowPassword
             // 
             this.chkShowPassword.AutoSize = true;
-            this.chkShowPassword.Location = new System.Drawing.Point(30, 268);
+            this.chkShowPassword.Location = new System.Drawing.Point(30, 253);
             this.chkShowPassword.Name = "chkShowPassword";
             this.chkShowPassword.Size = new System.Drawing.Size(149, 27);
             this.chkShowPassword.TabIndex = 2;
@@ -88,7 +99,7 @@
             // 
             // lblError
             // 
-            this.lblError.Location = new System.Drawing.Point(30, 296);
+            this.lblError.Location = new System.Drawing.Point(30, 281);
             this.lblError.Name = "lblError";
             this.lblError.Size = new System.Drawing.Size(280, 36);
             this.lblError.TabIndex = 6;
@@ -99,7 +110,7 @@
             // 
             this.txtPassword.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtPassword.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtPassword.Location = new System.Drawing.Point(30, 230);
+            this.txtPassword.Location = new System.Drawing.Point(30, 215);
             this.txtPassword.Name = "txtPassword";
             this.txtPassword.Size = new System.Drawing.Size(280, 31);
             this.txtPassword.TabIndex = 1;
@@ -108,7 +119,7 @@
             // lblPassword
             // 
             this.lblPassword.AutoSize = true;
-            this.lblPassword.Location = new System.Drawing.Point(30, 208);
+            this.lblPassword.Location = new System.Drawing.Point(30, 193);
             this.lblPassword.Name = "lblPassword";
             this.lblPassword.Size = new System.Drawing.Size(80, 23);
             this.lblPassword.TabIndex = 4;
@@ -118,7 +129,7 @@
             // 
             this.txtEmail.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtEmail.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtEmail.Location = new System.Drawing.Point(30, 166);
+            this.txtEmail.Location = new System.Drawing.Point(30, 151);
             this.txtEmail.Name = "txtEmail";
             this.txtEmail.Size = new System.Drawing.Size(280, 31);
             this.txtEmail.TabIndex = 0;
@@ -126,7 +137,7 @@
             // lblEmail
             // 
             this.lblEmail.AutoSize = true;
-            this.lblEmail.Location = new System.Drawing.Point(30, 144);
+            this.lblEmail.Location = new System.Drawing.Point(30, 129);
             this.lblEmail.Name = "lblEmail";
             this.lblEmail.Size = new System.Drawing.Size(51, 23);
             this.lblEmail.TabIndex = 2;
@@ -134,7 +145,7 @@
             // 
             // lblSubtitle
             // 
-            this.lblSubtitle.Location = new System.Drawing.Point(30, 110);
+            this.lblSubtitle.Location = new System.Drawing.Point(30, 95);
             this.lblSubtitle.Name = "lblSubtitle";
             this.lblSubtitle.Size = new System.Drawing.Size(280, 22);
             this.lblSubtitle.TabIndex = 1;
@@ -142,21 +153,10 @@
             this.lblSubtitle.Text = "Sign in to continue";
             this.lblSubtitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // picLogo
-            // 
-            this.picLogo.BackColor = System.Drawing.Color.Transparent;
-            this.picLogo.Image = ((System.Drawing.Image)(resources.GetObject("picLogo.Image")));
-            this.picLogo.Location = new System.Drawing.Point(30, 12);
-            this.picLogo.Name = "picLogo";
-            this.picLogo.Size = new System.Drawing.Size(280, 96);
-            this.picLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.picLogo.TabIndex = 7;
-            this.picLogo.TabStop = false;
-            // 
             // btnLogin
             // 
             this.btnLogin.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnLogin.Location = new System.Drawing.Point(30, 340);
+            this.btnLogin.Location = new System.Drawing.Point(30, 325);
             this.btnLogin.Name = "btnLogin";
             this.btnLogin.Size = new System.Drawing.Size(280, 40);
             this.btnLogin.TabIndex = 3;
@@ -181,6 +181,7 @@
             this.Controls.Add(this.pnlCard);
             this.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Margin = new System.Windows.Forms.Padding(4);
             this.MaximizeBox = false;
             this.Name = "LoginForm";
