@@ -1,5 +1,7 @@
-﻿using System.Drawing;
+﻿using AutoCare.Enums;
+using System.Drawing;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 
 namespace AutoCare.Helpers
 {
@@ -16,6 +18,12 @@ namespace AutoCare.Helpers
         public static readonly Color SuccessColor = ColorTranslator.FromHtml("#15803D");
         public static readonly Color DangerColor = ColorTranslator.FromHtml("#DC2626");
         public static readonly Color ErrorTextColor = ColorTranslator.FromHtml("#F87171");
+        public static readonly Color CyanColor = ColorTranslator.FromHtml("#22D3EE");
+        public static readonly Color AmberColor = ColorTranslator.FromHtml("#F59E0B");
+        public static readonly Color OrangeColor = ColorTranslator.FromHtml("#F97316");
+        public static readonly Color BlueStatColor = ColorTranslator.FromHtml("#3B82F6");
+        public static readonly Color GreenStatColor = ColorTranslator.FromHtml("#22C55E");
+        public static readonly Color PurpleColor = ColorTranslator.FromHtml("#A78BFA");
 
         public static void Apply(Form form)
         {
@@ -88,6 +96,10 @@ namespace AutoCare.Helpers
                 {
                     c.ForeColor = ErrorTextColor;
                 }
+                else if (tag == "cyan")
+                {
+                    c.ForeColor = CyanColor;
+                }
                 else
                 {
                     c.ForeColor = TextColor;
@@ -99,12 +111,28 @@ namespace AutoCare.Helpers
             }
             else if (c is Panel)
             {
-                c.BackColor = tag == "bg" ? Background : PanelColor;
+                if (tag == "bg")
+                {
+                    c.BackColor = Background;
+                }
+                else if (tag == "line")
+                {
+                    c.BackColor = BorderColor;
+                }
+                else if (tag == "accentline")
+                {
+                    c.BackColor = AccentColor;
+                }
+                else
+                {
+                    c.BackColor = PanelColor;
+                }
+
                 c.ForeColor = TextColor;
             }
         }
 
-        private static void StyleButton(Button button, string tag)
+        public static void StyleButton(Button button, string tag)
         {
             button.UseVisualStyleBackColor = false;
             button.FlatStyle = FlatStyle.Flat;
@@ -124,6 +152,14 @@ namespace AutoCare.Helpers
                     button.ForeColor = TextColor;
                     button.FlatAppearance.MouseOverBackColor = ColorTranslator.FromHtml("#3A414B");
                     button.FlatAppearance.MouseDownBackColor = ColorTranslator.FromHtml("#262B32");
+                    break;
+                case "outline":
+                    button.BackColor = PanelColor;
+                    button.ForeColor = CyanColor;
+                    button.FlatAppearance.BorderSize = 1;
+                    button.FlatAppearance.BorderColor = ColorTranslator.FromHtml("#1F5F78");
+                    button.FlatAppearance.MouseOverBackColor = ColorTranslator.FromHtml("#232830");
+                    button.FlatAppearance.MouseDownBackColor = ColorTranslator.FromHtml("#15191E");
                     break;
                 case "success":
                     button.BackColor = SuccessColor;
@@ -164,14 +200,40 @@ namespace AutoCare.Helpers
             grid.DefaultCellStyle.SelectionForeColor = TextColor;
         }
 
+        public static Color StatusColor(JobStatus status)
+        {
+            switch (status)
+            {
+                case JobStatus.PENDING:
+                    return AmberColor;
+                case JobStatus.ASSIGNED:
+                    return ColorTranslator.FromHtml("#38BDF8");
+                case JobStatus.IN_PROGRESS:
+                    return ColorTranslator.FromHtml("#60A5FA");
+                case JobStatus.COMPLETED:
+                    return GreenStatColor;
+                case JobStatus.PAID:
+                    return PurpleColor;
+                default:
+                    return ColorTranslator.FromHtml("#A8A29E");
+            }
+        }
+
         public static void ShowPage(Panel[] pages, Button[] menu, int index)
         {
             for (int i = 0; i < pages.Length; i++)
             {
                 bool active = (i == index);
                 pages[i].Visible = active;
-                menu[i].BackColor = active ? AccentColor : PanelColor;
+                menu[i].BackColor = active ? SelectionColor : PanelColor;
                 menu[i].ForeColor = active ? Color.White : MutedColor;
+
+                NavButton nav = menu[i] as NavButton;
+
+                if (nav != null)
+                {
+                    nav.IsActive = active;
+                }
             }
 
             pages[index].BringToFront();

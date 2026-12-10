@@ -33,6 +33,7 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="AutoCare, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" />
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
@@ -81,10 +82,22 @@
     <Compile Include="Forms\RegisterForm.Designer.cs">
       <DependentUpon>RegisterForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Helper\CardPanel.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Helper\EllipseControl.cs">
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Helper\FlatButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Helper\JobCard.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Helper\NavButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Helper\StatCard.cs">
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Helper\ThemeHelper.cs" />
