@@ -66,6 +66,12 @@
     <Compile Include="Forms\CustomerForm.Designer.cs">
       <DependentUpon>CustomerForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\CustomerForm.History.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\CustomerForm.Profile.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Forms\CustomerForm.Request.cs">
       <SubType>Form</SubType>
     </Compile>

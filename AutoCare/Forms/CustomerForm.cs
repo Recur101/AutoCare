@@ -50,6 +50,8 @@ namespace AutoCare.Forms
             InitializeJobData();
             InitializeRequestPage();
             InitializeTrackPage();
+            InitializeHistoryPage();
+            InitializeProfilePage();
             RefreshDashboardStats();
             ShowPage(0);
         }
@@ -108,11 +110,8 @@ namespace AutoCare.Forms
 
         private void btnChangePassword_Click(object sender, EventArgs e)
         {
-            MessageBox.Show(
-                "Change password is available on the Profile page.",
-                "AutoCare",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
+            ShowPage(5);
+            txtCurrentPw.Focus();
         }
 
         private void btnSignOut_Click(object sender, EventArgs e)
