@@ -127,6 +127,7 @@ namespace AutoCare.Forms
             int count = vehicleTable.DefaultView.Count;
             lblVehicleCount.Text = count == 1 ? "1 vehicle" : count + " vehicles";
             lblNoVehicles.Visible = count == 0;
+            RefreshDashboardStats();
         }
 
         private void ApplyVehicleFilter()
@@ -283,6 +284,12 @@ namespace AutoCare.Forms
             if (selectedVehicleId < 0)
             {
                 ShowVehicleMessage("Select a vehicle from the list first.", true);
+                return;
+            }
+
+            if (VehicleHasJobs(txtReg.Text.Trim()))
+            {
+                ShowVehicleMessage("This vehicle has repair jobs and cannot be deleted.", true);
                 return;
             }
 

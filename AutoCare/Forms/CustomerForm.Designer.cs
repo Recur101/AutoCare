@@ -30,29 +30,57 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CustomerForm));
             this.pnlSidebar = new System.Windows.Forms.Panel();
+            this.btnMenuProfile = new AutoCare.Helpers.NavButton();
+            this.btnMenuHistory = new AutoCare.Helpers.NavButton();
+            this.btnMenuTrack = new AutoCare.Helpers.NavButton();
+            this.btnMenuRequest = new AutoCare.Helpers.NavButton();
+            this.btnMenuVehicles = new AutoCare.Helpers.NavButton();
+            this.btnMenuOverview = new AutoCare.Helpers.NavButton();
             this.pnlBrandLine = new System.Windows.Forms.Panel();
             this.lblWorkspace = new System.Windows.Forms.Label();
             this.picBrand = new System.Windows.Forms.PictureBox();
             this.pnlUser = new System.Windows.Forms.Panel();
+            this.btnSignOut = new AutoCare.Helpers.FlatButton();
             this.lblUserEmail = new System.Windows.Forms.Label();
             this.lblUserName = new System.Windows.Forms.Label();
             this.pnlUserLine = new System.Windows.Forms.Panel();
             this.pnlSidebarLine = new System.Windows.Forms.Panel();
             this.pnlMain = new System.Windows.Forms.Panel();
-            this.pnlVehicles = new System.Windows.Forms.Panel();
             this.pnlOverview = new System.Windows.Forms.Panel();
             this.flowJobs = new System.Windows.Forms.FlowLayoutPanel();
             this.lblRecentTitle = new System.Windows.Forms.Label();
+            this.pnlQuick = new AutoCare.Helpers.CardPanel();
+            this.btnQuickTrack = new AutoCare.Helpers.FlatButton();
+            this.btnQuickRequest = new AutoCare.Helpers.FlatButton();
+            this.btnQuickAddVehicle = new AutoCare.Helpers.FlatButton();
+            this.lblQuick = new System.Windows.Forms.Label();
+            this.cardPaid = new AutoCare.Helpers.StatCard();
+            this.cardDue = new AutoCare.Helpers.StatCard();
+            this.cardCompleted = new AutoCare.Helpers.StatCard();
+            this.cardActive = new AutoCare.Helpers.StatCard();
+            this.cardPending = new AutoCare.Helpers.StatCard();
+            this.cardVehicles = new AutoCare.Helpers.StatCard();
             this.pnlRequest = new System.Windows.Forms.Panel();
-            this.pnlTrack = new System.Windows.Forms.Panel();
-            this.pnlHistory = new System.Windows.Forms.Panel();
-            this.pnlProfile = new System.Windows.Forms.Panel();
-            this.pnlStatus = new System.Windows.Forms.Panel();
-            this.lblStatus = new System.Windows.Forms.Label();
-            this.pnlTopBar = new System.Windows.Forms.Panel();
-            this.lblPageSubtitle = new System.Windows.Forms.Label();
-            this.lblPageTitle = new System.Windows.Forms.Label();
-            this.pnlTopLine = new System.Windows.Forms.Panel();
+            this.pnlRequestForm = new AutoCare.Helpers.CardPanel();
+            this.btnClearRequest = new AutoCare.Helpers.FlatButton();
+            this.btnSubmitRequest = new AutoCare.Helpers.FlatButton();
+            this.lblRequestMessage = new System.Windows.Forms.Label();
+            this.lblEstimate = new System.Windows.Forms.Label();
+            this.lblEstimateCaption = new System.Windows.Forms.Label();
+            this.txtProblem = new System.Windows.Forms.TextBox();
+            this.lblProblemCaption = new System.Windows.Forms.Label();
+            this.cmbRequestVehicle = new AutoCare.Helpers.DarkComboBox();
+            this.lblVehicleCaption = new System.Windows.Forms.Label();
+            this.lblSelectedPrice = new System.Windows.Forms.Label();
+            this.lblSelectedService = new System.Windows.Forms.Label();
+            this.lblSelectedCaption = new System.Windows.Forms.Label();
+            this.lblRequestFormHint = new System.Windows.Forms.Label();
+            this.lblRequestFormTitle = new System.Windows.Forms.Label();
+            this.pnlServiceList = new AutoCare.Helpers.CardPanel();
+            this.dgvServices = new System.Windows.Forms.DataGridView();
+            this.lblServiceCount = new System.Windows.Forms.Label();
+            this.lblServiceListTitle = new System.Windows.Forms.Label();
+            this.pnlVehicles = new System.Windows.Forms.Panel();
             this.pnlVehicleFilter = new AutoCare.Helpers.CardPanel();
             this.lblSearchCaption = new System.Windows.Forms.Label();
             this.txtVehicleSearch = new System.Windows.Forms.TextBox();
@@ -83,38 +111,33 @@
             this.btnUpdateVehicle = new AutoCare.Helpers.FlatButton();
             this.btnDeleteVehicle = new AutoCare.Helpers.FlatButton();
             this.btnClearVehicle = new AutoCare.Helpers.FlatButton();
-            this.pnlQuick = new AutoCare.Helpers.CardPanel();
-            this.btnQuickTrack = new AutoCare.Helpers.FlatButton();
-            this.btnQuickRequest = new AutoCare.Helpers.FlatButton();
-            this.btnQuickAddVehicle = new AutoCare.Helpers.FlatButton();
-            this.lblQuick = new System.Windows.Forms.Label();
-            this.cardPaid = new AutoCare.Helpers.StatCard();
-            this.cardDue = new AutoCare.Helpers.StatCard();
-            this.cardCompleted = new AutoCare.Helpers.StatCard();
-            this.cardActive = new AutoCare.Helpers.StatCard();
-            this.cardPending = new AutoCare.Helpers.StatCard();
-            this.cardVehicles = new AutoCare.Helpers.StatCard();
+            this.pnlTrack = new System.Windows.Forms.Panel();
+            this.pnlHistory = new System.Windows.Forms.Panel();
+            this.pnlProfile = new System.Windows.Forms.Panel();
+            this.pnlStatus = new System.Windows.Forms.Panel();
+            this.lblStatus = new System.Windows.Forms.Label();
+            this.pnlTopBar = new System.Windows.Forms.Panel();
             this.btnChangePassword = new AutoCare.Helpers.FlatButton();
-            this.btnMenuProfile = new AutoCare.Helpers.NavButton();
-            this.btnMenuHistory = new AutoCare.Helpers.NavButton();
-            this.btnMenuTrack = new AutoCare.Helpers.NavButton();
-            this.btnMenuRequest = new AutoCare.Helpers.NavButton();
-            this.btnMenuVehicles = new AutoCare.Helpers.NavButton();
-            this.btnMenuOverview = new AutoCare.Helpers.NavButton();
-            this.btnSignOut = new AutoCare.Helpers.FlatButton();
+            this.lblPageSubtitle = new System.Windows.Forms.Label();
+            this.lblPageTitle = new System.Windows.Forms.Label();
+            this.pnlTopLine = new System.Windows.Forms.Panel();
             this.pnlSidebar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picBrand)).BeginInit();
             this.pnlUser.SuspendLayout();
             this.pnlMain.SuspendLayout();
-            this.pnlVehicles.SuspendLayout();
             this.pnlOverview.SuspendLayout();
-            this.pnlStatus.SuspendLayout();
-            this.pnlTopBar.SuspendLayout();
+            this.pnlQuick.SuspendLayout();
+            this.pnlRequest.SuspendLayout();
+            this.pnlRequestForm.SuspendLayout();
+            this.pnlServiceList.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvServices)).BeginInit();
+            this.pnlVehicles.SuspendLayout();
             this.pnlVehicleFilter.SuspendLayout();
             this.pnlVehicleList.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvVehicles)).BeginInit();
             this.pnlVehicleForm.SuspendLayout();
-            this.pnlQuick.SuspendLayout();
+            this.pnlStatus.SuspendLayout();
+            this.pnlTopBar.SuspendLayout();
             this.SuspendLayout();
             // 
             // pnlSidebar
@@ -133,8 +156,92 @@
             this.pnlSidebar.Dock = System.Windows.Forms.DockStyle.Left;
             this.pnlSidebar.Location = new System.Drawing.Point(0, 0);
             this.pnlSidebar.Name = "pnlSidebar";
-            this.pnlSidebar.Size = new System.Drawing.Size(220, 633);
+            this.pnlSidebar.Size = new System.Drawing.Size(220, 672);
             this.pnlSidebar.TabIndex = 0;
+            // 
+            // btnMenuProfile
+            // 
+            this.btnMenuProfile.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnMenuProfile.IsActive = false;
+            this.btnMenuProfile.Location = new System.Drawing.Point(0, 320);
+            this.btnMenuProfile.Name = "btnMenuProfile";
+            this.btnMenuProfile.Padding = new System.Windows.Forms.Padding(18, 0, 0, 0);
+            this.btnMenuProfile.Size = new System.Drawing.Size(219, 40);
+            this.btnMenuProfile.TabIndex = 10;
+            this.btnMenuProfile.Tag = "menu";
+            this.btnMenuProfile.Text = "Profile";
+            this.btnMenuProfile.UseVisualStyleBackColor = true;
+            this.btnMenuProfile.Click += new System.EventHandler(this.btnMenuProfile_Click);
+            // 
+            // btnMenuHistory
+            // 
+            this.btnMenuHistory.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnMenuHistory.IsActive = false;
+            this.btnMenuHistory.Location = new System.Drawing.Point(0, 276);
+            this.btnMenuHistory.Name = "btnMenuHistory";
+            this.btnMenuHistory.Padding = new System.Windows.Forms.Padding(18, 0, 0, 0);
+            this.btnMenuHistory.Size = new System.Drawing.Size(219, 40);
+            this.btnMenuHistory.TabIndex = 9;
+            this.btnMenuHistory.Tag = "menu";
+            this.btnMenuHistory.Text = "History and Payments";
+            this.btnMenuHistory.UseVisualStyleBackColor = true;
+            this.btnMenuHistory.Click += new System.EventHandler(this.btnMenuHistory_Click);
+            // 
+            // btnMenuTrack
+            // 
+            this.btnMenuTrack.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnMenuTrack.IsActive = false;
+            this.btnMenuTrack.Location = new System.Drawing.Point(0, 232);
+            this.btnMenuTrack.Name = "btnMenuTrack";
+            this.btnMenuTrack.Padding = new System.Windows.Forms.Padding(18, 0, 0, 0);
+            this.btnMenuTrack.Size = new System.Drawing.Size(219, 40);
+            this.btnMenuTrack.TabIndex = 8;
+            this.btnMenuTrack.Tag = "menu";
+            this.btnMenuTrack.Text = "Track Repair";
+            this.btnMenuTrack.UseVisualStyleBackColor = true;
+            this.btnMenuTrack.Click += new System.EventHandler(this.btnMenuTrack_Click);
+            // 
+            // btnMenuRequest
+            // 
+            this.btnMenuRequest.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnMenuRequest.IsActive = false;
+            this.btnMenuRequest.Location = new System.Drawing.Point(0, 188);
+            this.btnMenuRequest.Name = "btnMenuRequest";
+            this.btnMenuRequest.Padding = new System.Windows.Forms.Padding(18, 0, 0, 0);
+            this.btnMenuRequest.Size = new System.Drawing.Size(219, 40);
+            this.btnMenuRequest.TabIndex = 7;
+            this.btnMenuRequest.Tag = "menu";
+            this.btnMenuRequest.Text = "Request Service";
+            this.btnMenuRequest.UseVisualStyleBackColor = true;
+            this.btnMenuRequest.Click += new System.EventHandler(this.btnMenuRequest_Click);
+            // 
+            // btnMenuVehicles
+            // 
+            this.btnMenuVehicles.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnMenuVehicles.IsActive = false;
+            this.btnMenuVehicles.Location = new System.Drawing.Point(0, 144);
+            this.btnMenuVehicles.Name = "btnMenuVehicles";
+            this.btnMenuVehicles.Padding = new System.Windows.Forms.Padding(18, 0, 0, 0);
+            this.btnMenuVehicles.Size = new System.Drawing.Size(219, 40);
+            this.btnMenuVehicles.TabIndex = 6;
+            this.btnMenuVehicles.Tag = "menu";
+            this.btnMenuVehicles.Text = "My Vehicles";
+            this.btnMenuVehicles.UseVisualStyleBackColor = true;
+            this.btnMenuVehicles.Click += new System.EventHandler(this.btnMenuVehicles_Click);
+            // 
+            // btnMenuOverview
+            // 
+            this.btnMenuOverview.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnMenuOverview.IsActive = false;
+            this.btnMenuOverview.Location = new System.Drawing.Point(0, 100);
+            this.btnMenuOverview.Name = "btnMenuOverview";
+            this.btnMenuOverview.Padding = new System.Windows.Forms.Padding(18, 0, 0, 0);
+            this.btnMenuOverview.Size = new System.Drawing.Size(219, 40);
+            this.btnMenuOverview.TabIndex = 5;
+            this.btnMenuOverview.Tag = "menu";
+            this.btnMenuOverview.Text = "Overview";
+            this.btnMenuOverview.UseVisualStyleBackColor = true;
+            this.btnMenuOverview.Click += new System.EventHandler(this.btnMenuOverview_Click);
             // 
             // pnlBrandLine
             // 
@@ -172,10 +279,21 @@
             this.pnlUser.Controls.Add(this.lblUserName);
             this.pnlUser.Controls.Add(this.pnlUserLine);
             this.pnlUser.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.pnlUser.Location = new System.Drawing.Point(0, 515);
+            this.pnlUser.Location = new System.Drawing.Point(0, 554);
             this.pnlUser.Name = "pnlUser";
             this.pnlUser.Size = new System.Drawing.Size(219, 118);
             this.pnlUser.TabIndex = 1;
+            // 
+            // btnSignOut
+            // 
+            this.btnSignOut.Location = new System.Drawing.Point(16, 66);
+            this.btnSignOut.Name = "btnSignOut";
+            this.btnSignOut.Size = new System.Drawing.Size(188, 34);
+            this.btnSignOut.TabIndex = 3;
+            this.btnSignOut.Tag = "outline";
+            this.btnSignOut.Text = "Sign Out";
+            this.btnSignOut.UseVisualStyleBackColor = true;
+            this.btnSignOut.Click += new System.EventHandler(this.btnSignOut_Click);
             // 
             // lblUserEmail
             // 
@@ -212,15 +330,15 @@
             this.pnlSidebarLine.Dock = System.Windows.Forms.DockStyle.Right;
             this.pnlSidebarLine.Location = new System.Drawing.Point(219, 0);
             this.pnlSidebarLine.Name = "pnlSidebarLine";
-            this.pnlSidebarLine.Size = new System.Drawing.Size(1, 633);
+            this.pnlSidebarLine.Size = new System.Drawing.Size(1, 672);
             this.pnlSidebarLine.TabIndex = 0;
             this.pnlSidebarLine.Tag = "line";
             // 
             // pnlMain
             // 
-            this.pnlMain.Controls.Add(this.pnlVehicles);
             this.pnlMain.Controls.Add(this.pnlOverview);
             this.pnlMain.Controls.Add(this.pnlRequest);
+            this.pnlMain.Controls.Add(this.pnlVehicles);
             this.pnlMain.Controls.Add(this.pnlTrack);
             this.pnlMain.Controls.Add(this.pnlHistory);
             this.pnlMain.Controls.Add(this.pnlProfile);
@@ -229,22 +347,9 @@
             this.pnlMain.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlMain.Location = new System.Drawing.Point(220, 0);
             this.pnlMain.Name = "pnlMain";
-            this.pnlMain.Size = new System.Drawing.Size(942, 633);
+            this.pnlMain.Size = new System.Drawing.Size(958, 672);
             this.pnlMain.TabIndex = 1;
             this.pnlMain.Tag = "bg";
-            // 
-            // pnlVehicles
-            // 
-            this.pnlVehicles.Controls.Add(this.pnlVehicleFilter);
-            this.pnlVehicles.Controls.Add(this.pnlVehicleList);
-            this.pnlVehicles.Controls.Add(this.pnlVehicleForm);
-            this.pnlVehicles.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlVehicles.Location = new System.Drawing.Point(0, 72);
-            this.pnlVehicles.Name = "pnlVehicles";
-            this.pnlVehicles.Padding = new System.Windows.Forms.Padding(24, 20, 24, 20);
-            this.pnlVehicles.Size = new System.Drawing.Size(942, 535);
-            this.pnlVehicles.TabIndex = 3;
-            this.pnlVehicles.Tag = "bg";
             // 
             // pnlOverview
             // 
@@ -261,7 +366,7 @@
             this.pnlOverview.Location = new System.Drawing.Point(0, 72);
             this.pnlOverview.Name = "pnlOverview";
             this.pnlOverview.Padding = new System.Windows.Forms.Padding(24, 20, 24, 20);
-            this.pnlOverview.Size = new System.Drawing.Size(942, 535);
+            this.pnlOverview.Size = new System.Drawing.Size(958, 574);
             this.pnlOverview.TabIndex = 2;
             this.pnlOverview.Tag = "bg";
             // 
@@ -271,7 +376,7 @@
             this.flowJobs.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
             this.flowJobs.Location = new System.Drawing.Point(24, 346);
             this.flowJobs.Name = "flowJobs";
-            this.flowJobs.Size = new System.Drawing.Size(912, 185);
+            this.flowJobs.Size = new System.Drawing.Size(912, 200);
             this.flowJobs.TabIndex = 13;
             this.flowJobs.Tag = "bg";
             this.flowJobs.WrapContents = false;
@@ -286,107 +391,364 @@
             this.lblRecentTitle.TabIndex = 12;
             this.lblRecentTitle.Text = "Recent Repair Jobs";
             // 
+            // pnlQuick
+            // 
+            this.pnlQuick.Controls.Add(this.btnQuickTrack);
+            this.pnlQuick.Controls.Add(this.btnQuickRequest);
+            this.pnlQuick.Controls.Add(this.btnQuickAddVehicle);
+            this.pnlQuick.Controls.Add(this.lblQuick);
+            this.pnlQuick.Location = new System.Drawing.Point(24, 236);
+            this.pnlQuick.Name = "pnlQuick";
+            this.pnlQuick.Size = new System.Drawing.Size(912, 64);
+            this.pnlQuick.TabIndex = 11;
+            // 
+            // btnQuickTrack
+            // 
+            this.btnQuickTrack.Location = new System.Drawing.Point(482, 16);
+            this.btnQuickTrack.Name = "btnQuickTrack";
+            this.btnQuickTrack.Size = new System.Drawing.Size(150, 32);
+            this.btnQuickTrack.TabIndex = 3;
+            this.btnQuickTrack.Tag = "outline";
+            this.btnQuickTrack.Text = "Track Repair";
+            this.btnQuickTrack.UseVisualStyleBackColor = true;
+            this.btnQuickTrack.Click += new System.EventHandler(this.btnQuickTrack_Click);
+            // 
+            // btnQuickRequest
+            // 
+            this.btnQuickRequest.Location = new System.Drawing.Point(316, 16);
+            this.btnQuickRequest.Name = "btnQuickRequest";
+            this.btnQuickRequest.Size = new System.Drawing.Size(150, 32);
+            this.btnQuickRequest.TabIndex = 2;
+            this.btnQuickRequest.Tag = "outline";
+            this.btnQuickRequest.Text = "Request Service";
+            this.btnQuickRequest.UseVisualStyleBackColor = true;
+            this.btnQuickRequest.Click += new System.EventHandler(this.btnQuickRequest_Click);
+            // 
+            // btnQuickAddVehicle
+            // 
+            this.btnQuickAddVehicle.Location = new System.Drawing.Point(150, 16);
+            this.btnQuickAddVehicle.Name = "btnQuickAddVehicle";
+            this.btnQuickAddVehicle.Size = new System.Drawing.Size(150, 32);
+            this.btnQuickAddVehicle.TabIndex = 1;
+            this.btnQuickAddVehicle.Text = "Add Vehicle";
+            this.btnQuickAddVehicle.UseVisualStyleBackColor = true;
+            this.btnQuickAddVehicle.Click += new System.EventHandler(this.btnQuickAddVehicle_Click);
+            // 
+            // lblQuick
+            // 
+            this.lblQuick.AutoSize = true;
+            this.lblQuick.Font = new System.Drawing.Font("Segoe UI", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblQuick.Location = new System.Drawing.Point(16, 25);
+            this.lblQuick.Name = "lblQuick";
+            this.lblQuick.Size = new System.Drawing.Size(107, 17);
+            this.lblQuick.TabIndex = 0;
+            this.lblQuick.Tag = "muted";
+            this.lblQuick.Text = "QUICK ACTIONS";
+            // 
+            // cardPaid
+            // 
+            this.cardPaid.AccentLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(211)))), ((int)(((byte)(238)))));
+            this.cardPaid.Caption = "";
+            this.cardPaid.Location = new System.Drawing.Point(648, 128);
+            this.cardPaid.Name = "cardPaid";
+            this.cardPaid.Size = new System.Drawing.Size(288, 92);
+            this.cardPaid.TabIndex = 10;
+            this.cardPaid.Title = "TITLE";
+            this.cardPaid.Value = "0";
+            // 
+            // cardDue
+            // 
+            this.cardDue.AccentLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(211)))), ((int)(((byte)(238)))));
+            this.cardDue.Caption = "";
+            this.cardDue.Location = new System.Drawing.Point(336, 128);
+            this.cardDue.Name = "cardDue";
+            this.cardDue.Size = new System.Drawing.Size(288, 92);
+            this.cardDue.TabIndex = 9;
+            this.cardDue.Title = "TITLE";
+            this.cardDue.Value = "0";
+            // 
+            // cardCompleted
+            // 
+            this.cardCompleted.AccentLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(211)))), ((int)(((byte)(238)))));
+            this.cardCompleted.Caption = "";
+            this.cardCompleted.Location = new System.Drawing.Point(24, 128);
+            this.cardCompleted.Name = "cardCompleted";
+            this.cardCompleted.Size = new System.Drawing.Size(288, 92);
+            this.cardCompleted.TabIndex = 8;
+            this.cardCompleted.Title = "TITLE";
+            this.cardCompleted.Value = "0";
+            // 
+            // cardActive
+            // 
+            this.cardActive.AccentLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(211)))), ((int)(((byte)(238)))));
+            this.cardActive.Caption = "";
+            this.cardActive.Location = new System.Drawing.Point(648, 20);
+            this.cardActive.Name = "cardActive";
+            this.cardActive.Size = new System.Drawing.Size(288, 92);
+            this.cardActive.TabIndex = 7;
+            this.cardActive.Title = "TITLE";
+            this.cardActive.Value = "0";
+            // 
+            // cardPending
+            // 
+            this.cardPending.AccentLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(211)))), ((int)(((byte)(238)))));
+            this.cardPending.Caption = "";
+            this.cardPending.Location = new System.Drawing.Point(336, 20);
+            this.cardPending.Name = "cardPending";
+            this.cardPending.Size = new System.Drawing.Size(288, 92);
+            this.cardPending.TabIndex = 6;
+            this.cardPending.Title = "TITLE";
+            this.cardPending.Value = "0";
+            // 
+            // cardVehicles
+            // 
+            this.cardVehicles.AccentLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(211)))), ((int)(((byte)(238)))));
+            this.cardVehicles.Caption = "";
+            this.cardVehicles.Location = new System.Drawing.Point(24, 20);
+            this.cardVehicles.Name = "cardVehicles";
+            this.cardVehicles.Size = new System.Drawing.Size(288, 92);
+            this.cardVehicles.TabIndex = 5;
+            this.cardVehicles.Title = "TITLE";
+            this.cardVehicles.Value = "0";
+            // 
             // pnlRequest
             // 
+            this.pnlRequest.Controls.Add(this.pnlRequestForm);
+            this.pnlRequest.Controls.Add(this.pnlServiceList);
             this.pnlRequest.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlRequest.Location = new System.Drawing.Point(0, 72);
             this.pnlRequest.Name = "pnlRequest";
             this.pnlRequest.Padding = new System.Windows.Forms.Padding(24, 20, 24, 20);
-            this.pnlRequest.Size = new System.Drawing.Size(942, 535);
+            this.pnlRequest.Size = new System.Drawing.Size(958, 574);
             this.pnlRequest.TabIndex = 4;
             this.pnlRequest.Tag = "bg";
             // 
-            // pnlTrack
+            // pnlRequestForm
             // 
-            this.pnlTrack.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlTrack.Location = new System.Drawing.Point(0, 72);
-            this.pnlTrack.Name = "pnlTrack";
-            this.pnlTrack.Padding = new System.Windows.Forms.Padding(24, 20, 24, 20);
-            this.pnlTrack.Size = new System.Drawing.Size(942, 535);
-            this.pnlTrack.TabIndex = 5;
-            this.pnlTrack.Tag = "bg";
+            this.pnlRequestForm.Controls.Add(this.btnClearRequest);
+            this.pnlRequestForm.Controls.Add(this.btnSubmitRequest);
+            this.pnlRequestForm.Controls.Add(this.lblRequestMessage);
+            this.pnlRequestForm.Controls.Add(this.lblEstimate);
+            this.pnlRequestForm.Controls.Add(this.lblEstimateCaption);
+            this.pnlRequestForm.Controls.Add(this.txtProblem);
+            this.pnlRequestForm.Controls.Add(this.lblProblemCaption);
+            this.pnlRequestForm.Controls.Add(this.cmbRequestVehicle);
+            this.pnlRequestForm.Controls.Add(this.lblVehicleCaption);
+            this.pnlRequestForm.Controls.Add(this.lblSelectedPrice);
+            this.pnlRequestForm.Controls.Add(this.lblSelectedService);
+            this.pnlRequestForm.Controls.Add(this.lblSelectedCaption);
+            this.pnlRequestForm.Controls.Add(this.lblRequestFormHint);
+            this.pnlRequestForm.Controls.Add(this.lblRequestFormTitle);
+            this.pnlRequestForm.Location = new System.Drawing.Point(600, 20);
+            this.pnlRequestForm.Name = "pnlRequestForm";
+            this.pnlRequestForm.Size = new System.Drawing.Size(336, 542);
+            this.pnlRequestForm.TabIndex = 1;
             // 
-            // pnlHistory
+            // btnClearRequest
             // 
-            this.pnlHistory.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlHistory.Location = new System.Drawing.Point(0, 72);
-            this.pnlHistory.Name = "pnlHistory";
-            this.pnlHistory.Padding = new System.Windows.Forms.Padding(24, 20, 24, 20);
-            this.pnlHistory.Size = new System.Drawing.Size(942, 535);
-            this.pnlHistory.TabIndex = 4;
-            this.pnlHistory.Tag = "bg";
+            this.btnClearRequest.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnClearRequest.Location = new System.Drawing.Point(222, 486);
+            this.btnClearRequest.Name = "btnClearRequest";
+            this.btnClearRequest.Size = new System.Drawing.Size(94, 36);
+            this.btnClearRequest.TabIndex = 5;
+            this.btnClearRequest.Tag = "secondary";
+            this.btnClearRequest.Text = "Clear";
+            this.btnClearRequest.UseVisualStyleBackColor = true;
             // 
-            // pnlProfile
+            // btnSubmitRequest
             // 
-            this.pnlProfile.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlProfile.Location = new System.Drawing.Point(0, 72);
-            this.pnlProfile.Name = "pnlProfile";
-            this.pnlProfile.Padding = new System.Windows.Forms.Padding(24, 20, 24, 20);
-            this.pnlProfile.Size = new System.Drawing.Size(942, 535);
-            this.pnlProfile.TabIndex = 4;
-            this.pnlProfile.Tag = "bg";
+            this.btnSubmitRequest.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnSubmitRequest.Location = new System.Drawing.Point(20, 486);
+            this.btnSubmitRequest.Name = "btnSubmitRequest";
+            this.btnSubmitRequest.Size = new System.Drawing.Size(190, 36);
+            this.btnSubmitRequest.TabIndex = 4;
+            this.btnSubmitRequest.Text = "Submit Request";
+            this.btnSubmitRequest.UseVisualStyleBackColor = true;
             // 
-            // pnlStatus
+            // lblRequestMessage
             // 
-            this.pnlStatus.Controls.Add(this.lblStatus);
-            this.pnlStatus.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.pnlStatus.Location = new System.Drawing.Point(0, 607);
-            this.pnlStatus.Name = "pnlStatus";
-            this.pnlStatus.Size = new System.Drawing.Size(942, 26);
-            this.pnlStatus.TabIndex = 1;
+            this.lblRequestMessage.Location = new System.Drawing.Point(20, 438);
+            this.lblRequestMessage.Name = "lblRequestMessage";
+            this.lblRequestMessage.Size = new System.Drawing.Size(296, 40);
+            this.lblRequestMessage.TabIndex = 11;
+            this.lblRequestMessage.Tag = "error";
             // 
-            // lblStatus
+            // lblEstimate
             // 
-            this.lblStatus.AutoSize = true;
-            this.lblStatus.Font = new System.Drawing.Font("Segoe UI", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblStatus.Location = new System.Drawing.Point(12, 5);
-            this.lblStatus.Name = "lblStatus";
-            this.lblStatus.Size = new System.Drawing.Size(42, 17);
-            this.lblStatus.TabIndex = 0;
-            this.lblStatus.Tag = "muted";
-            this.lblStatus.Text = "status";
+            this.lblEstimate.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
+            this.lblEstimate.Location = new System.Drawing.Point(20, 384);
+            this.lblEstimate.Name = "lblEstimate";
+            this.lblEstimate.Size = new System.Drawing.Size(296, 40);
+            this.lblEstimate.TabIndex = 10;
+            this.lblEstimate.Text = "Tk 0";
+            this.lblEstimate.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // pnlTopBar
+            // lblEstimateCaption
             // 
-            this.pnlTopBar.Controls.Add(this.btnChangePassword);
-            this.pnlTopBar.Controls.Add(this.lblPageSubtitle);
-            this.pnlTopBar.Controls.Add(this.lblPageTitle);
-            this.pnlTopBar.Controls.Add(this.pnlTopLine);
-            this.pnlTopBar.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pnlTopBar.Location = new System.Drawing.Point(0, 0);
-            this.pnlTopBar.Name = "pnlTopBar";
-            this.pnlTopBar.Size = new System.Drawing.Size(942, 72);
-            this.pnlTopBar.TabIndex = 0;
+            this.lblEstimateCaption.AutoSize = true;
+            this.lblEstimateCaption.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Bold);
+            this.lblEstimateCaption.Location = new System.Drawing.Point(20, 366);
+            this.lblEstimateCaption.Name = "lblEstimateCaption";
+            this.lblEstimateCaption.Size = new System.Drawing.Size(116, 17);
+            this.lblEstimateCaption.TabIndex = 9;
+            this.lblEstimateCaption.Tag = "muted";
+            this.lblEstimateCaption.Text = "ESTIMATED COST";
             // 
-            // lblPageSubtitle
+            // txtProblem
             // 
-            this.lblPageSubtitle.AutoSize = true;
-            this.lblPageSubtitle.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPageSubtitle.Location = new System.Drawing.Point(25, 44);
-            this.lblPageSubtitle.Name = "lblPageSubtitle";
-            this.lblPageSubtitle.Size = new System.Drawing.Size(58, 20);
-            this.lblPageSubtitle.TabIndex = 2;
-            this.lblPageSubtitle.Tag = "muted";
-            this.lblPageSubtitle.Text = "subtitle";
+            this.txtProblem.AcceptsReturn = true;
+            this.txtProblem.Location = new System.Drawing.Point(20, 240);
+            this.txtProblem.MaxLength = 500;
+            this.txtProblem.Multiline = true;
+            this.txtProblem.Name = "txtProblem";
+            this.txtProblem.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.txtProblem.Size = new System.Drawing.Size(296, 110);
+            this.txtProblem.TabIndex = 3;
             // 
-            // lblPageTitle
+            // lblProblemCaption
             // 
-            this.lblPageTitle.AutoSize = true;
-            this.lblPageTitle.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPageTitle.Location = new System.Drawing.Point(24, 12);
-            this.lblPageTitle.Name = "lblPageTitle";
-            this.lblPageTitle.Size = new System.Drawing.Size(262, 35);
-            this.lblPageTitle.TabIndex = 1;
-            this.lblPageTitle.Text = "Customer Dashboard";
+            this.lblProblemCaption.AutoSize = true;
+            this.lblProblemCaption.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Bold);
+            this.lblProblemCaption.Location = new System.Drawing.Point(20, 222);
+            this.lblProblemCaption.Name = "lblProblemCaption";
+            this.lblProblemCaption.Size = new System.Drawing.Size(236, 17);
+            this.lblProblemCaption.TabIndex = 7;
+            this.lblProblemCaption.Text = "PROBLEM DESCRIPTION (OPTIONAL)";
             // 
-            // pnlTopLine
+            // cmbRequestVehicle
             // 
-            this.pnlTopLine.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.pnlTopLine.Location = new System.Drawing.Point(0, 71);
-            this.pnlTopLine.Name = "pnlTopLine";
-            this.pnlTopLine.Size = new System.Drawing.Size(942, 1);
-            this.pnlTopLine.TabIndex = 0;
-            this.pnlTopLine.Tag = "accentline";
+            this.cmbRequestVehicle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(25)))), ((int)(((byte)(30)))));
+            this.cmbRequestVehicle.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            this.cmbRequestVehicle.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbRequestVehicle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.cmbRequestVehicle.Font = new System.Drawing.Font("Segoe UI", 10.5F);
+            this.cmbRequestVehicle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(232)))), ((int)(((byte)(235)))));
+            this.cmbRequestVehicle.FormattingEnabled = true;
+            this.cmbRequestVehicle.ItemHeight = 21;
+            this.cmbRequestVehicle.Location = new System.Drawing.Point(20, 178);
+            this.cmbRequestVehicle.Name = "cmbRequestVehicle";
+            this.cmbRequestVehicle.Size = new System.Drawing.Size(296, 27);
+            this.cmbRequestVehicle.TabIndex = 2;
+            // 
+            // lblVehicleCaption
+            // 
+            this.lblVehicleCaption.AutoSize = true;
+            this.lblVehicleCaption.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Bold);
+            this.lblVehicleCaption.Location = new System.Drawing.Point(20, 160);
+            this.lblVehicleCaption.Name = "lblVehicleCaption";
+            this.lblVehicleCaption.Size = new System.Drawing.Size(60, 17);
+            this.lblVehicleCaption.TabIndex = 5;
+            this.lblVehicleCaption.Text = "VEHICLE";
+            // 
+            // lblSelectedPrice
+            // 
+            this.lblSelectedPrice.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this.lblSelectedPrice.Location = new System.Drawing.Point(20, 122);
+            this.lblSelectedPrice.Name = "lblSelectedPrice";
+            this.lblSelectedPrice.Size = new System.Drawing.Size(296, 20);
+            this.lblSelectedPrice.TabIndex = 4;
+            this.lblSelectedPrice.Tag = "cyan";
+            this.lblSelectedPrice.Text = "Estimated time: -";
+            // 
+            // lblSelectedService
+            // 
+            this.lblSelectedService.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.lblSelectedService.Location = new System.Drawing.Point(20, 94);
+            this.lblSelectedService.Name = "lblSelectedService";
+            this.lblSelectedService.Size = new System.Drawing.Size(296, 28);
+            this.lblSelectedService.TabIndex = 3;
+            this.lblSelectedService.Tag = "cyan";
+            this.lblSelectedService.Text = "No service selected";
+            this.lblSelectedService.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // lblSelectedCaption
+            // 
+            this.lblSelectedCaption.AutoSize = true;
+            this.lblSelectedCaption.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Bold);
+            this.lblSelectedCaption.Location = new System.Drawing.Point(20, 76);
+            this.lblSelectedCaption.Name = "lblSelectedCaption";
+            this.lblSelectedCaption.Size = new System.Drawing.Size(123, 17);
+            this.lblSelectedCaption.TabIndex = 2;
+            this.lblSelectedCaption.Tag = "muted";
+            this.lblSelectedCaption.Text = "SELECTED SERVICE";
+            // 
+            // lblRequestFormHint
+            // 
+            this.lblRequestFormHint.AutoSize = true;
+            this.lblRequestFormHint.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this.lblRequestFormHint.Location = new System.Drawing.Point(20, 40);
+            this.lblRequestFormHint.Name = "lblRequestFormHint";
+            this.lblRequestFormHint.Size = new System.Drawing.Size(266, 20);
+            this.lblRequestFormHint.TabIndex = 1;
+            this.lblRequestFormHint.Tag = "muted";
+            this.lblRequestFormHint.Text = "Pick a service, then choose your vehicle";
+            // 
+            // lblRequestFormTitle
+            // 
+            this.lblRequestFormTitle.AutoSize = true;
+            this.lblRequestFormTitle.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.lblRequestFormTitle.Location = new System.Drawing.Point(20, 16);
+            this.lblRequestFormTitle.Name = "lblRequestFormTitle";
+            this.lblRequestFormTitle.Size = new System.Drawing.Size(197, 25);
+            this.lblRequestFormTitle.TabIndex = 0;
+            this.lblRequestFormTitle.Text = "New Service Request";
+            // 
+            // pnlServiceList
+            // 
+            this.pnlServiceList.Controls.Add(this.dgvServices);
+            this.pnlServiceList.Controls.Add(this.lblServiceCount);
+            this.pnlServiceList.Controls.Add(this.lblServiceListTitle);
+            this.pnlServiceList.Location = new System.Drawing.Point(24, 20);
+            this.pnlServiceList.Name = "pnlServiceList";
+            this.pnlServiceList.Size = new System.Drawing.Size(560, 542);
+            this.pnlServiceList.TabIndex = 0;
+            // 
+            // dgvServices
+            // 
+            this.dgvServices.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.dgvServices.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvServices.Location = new System.Drawing.Point(1, 48);
+            this.dgvServices.Name = "dgvServices";
+            this.dgvServices.RowHeadersWidth = 51;
+            this.dgvServices.RowTemplate.Height = 27;
+            this.dgvServices.Size = new System.Drawing.Size(558, 493);
+            this.dgvServices.TabIndex = 2;
+            // 
+            // lblServiceCount
+            // 
+            this.lblServiceCount.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblServiceCount.Location = new System.Drawing.Point(444, 17);
+            this.lblServiceCount.Name = "lblServiceCount";
+            this.lblServiceCount.Size = new System.Drawing.Size(100, 20);
+            this.lblServiceCount.TabIndex = 1;
+            this.lblServiceCount.Tag = "muted";
+            this.lblServiceCount.Text = "0 services";
+            this.lblServiceCount.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // lblServiceListTitle
+            // 
+            this.lblServiceListTitle.AutoSize = true;
+            this.lblServiceListTitle.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.lblServiceListTitle.Location = new System.Drawing.Point(16, 14);
+            this.lblServiceListTitle.Name = "lblServiceListTitle";
+            this.lblServiceListTitle.Size = new System.Drawing.Size(169, 25);
+            this.lblServiceListTitle.TabIndex = 0;
+            this.lblServiceListTitle.Text = "Available Services";
+            // 
+            // pnlVehicles
+            // 
+            this.pnlVehicles.Controls.Add(this.pnlVehicleFilter);
+            this.pnlVehicles.Controls.Add(this.pnlVehicleList);
+            this.pnlVehicles.Controls.Add(this.pnlVehicleForm);
+            this.pnlVehicles.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlVehicles.Location = new System.Drawing.Point(0, 72);
+            this.pnlVehicles.Name = "pnlVehicles";
+            this.pnlVehicles.Padding = new System.Windows.Forms.Padding(24, 20, 24, 20);
+            this.pnlVehicles.Size = new System.Drawing.Size(958, 574);
+            this.pnlVehicles.TabIndex = 3;
+            this.pnlVehicles.Tag = "bg";
             // 
             // pnlVehicleFilter
             // 
@@ -741,130 +1103,72 @@
             this.btnClearVehicle.UseVisualStyleBackColor = true;
             this.btnClearVehicle.Click += new System.EventHandler(this.btnClearVehicle_Click);
             // 
-            // pnlQuick
+            // pnlTrack
             // 
-            this.pnlQuick.Controls.Add(this.btnQuickTrack);
-            this.pnlQuick.Controls.Add(this.btnQuickRequest);
-            this.pnlQuick.Controls.Add(this.btnQuickAddVehicle);
-            this.pnlQuick.Controls.Add(this.lblQuick);
-            this.pnlQuick.Location = new System.Drawing.Point(24, 236);
-            this.pnlQuick.Name = "pnlQuick";
-            this.pnlQuick.Size = new System.Drawing.Size(912, 64);
-            this.pnlQuick.TabIndex = 11;
+            this.pnlTrack.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlTrack.Location = new System.Drawing.Point(0, 72);
+            this.pnlTrack.Name = "pnlTrack";
+            this.pnlTrack.Padding = new System.Windows.Forms.Padding(24, 20, 24, 20);
+            this.pnlTrack.Size = new System.Drawing.Size(958, 574);
+            this.pnlTrack.TabIndex = 5;
+            this.pnlTrack.Tag = "bg";
             // 
-            // btnQuickTrack
+            // pnlHistory
             // 
-            this.btnQuickTrack.Location = new System.Drawing.Point(482, 16);
-            this.btnQuickTrack.Name = "btnQuickTrack";
-            this.btnQuickTrack.Size = new System.Drawing.Size(150, 32);
-            this.btnQuickTrack.TabIndex = 3;
-            this.btnQuickTrack.Tag = "outline";
-            this.btnQuickTrack.Text = "Track Repair";
-            this.btnQuickTrack.UseVisualStyleBackColor = true;
-            this.btnQuickTrack.Click += new System.EventHandler(this.btnQuickTrack_Click);
+            this.pnlHistory.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlHistory.Location = new System.Drawing.Point(0, 72);
+            this.pnlHistory.Name = "pnlHistory";
+            this.pnlHistory.Padding = new System.Windows.Forms.Padding(24, 20, 24, 20);
+            this.pnlHistory.Size = new System.Drawing.Size(958, 574);
+            this.pnlHistory.TabIndex = 4;
+            this.pnlHistory.Tag = "bg";
             // 
-            // btnQuickRequest
+            // pnlProfile
             // 
-            this.btnQuickRequest.Location = new System.Drawing.Point(316, 16);
-            this.btnQuickRequest.Name = "btnQuickRequest";
-            this.btnQuickRequest.Size = new System.Drawing.Size(150, 32);
-            this.btnQuickRequest.TabIndex = 2;
-            this.btnQuickRequest.Tag = "outline";
-            this.btnQuickRequest.Text = "Request Service";
-            this.btnQuickRequest.UseVisualStyleBackColor = true;
-            this.btnQuickRequest.Click += new System.EventHandler(this.btnQuickRequest_Click);
+            this.pnlProfile.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlProfile.Location = new System.Drawing.Point(0, 72);
+            this.pnlProfile.Name = "pnlProfile";
+            this.pnlProfile.Padding = new System.Windows.Forms.Padding(24, 20, 24, 20);
+            this.pnlProfile.Size = new System.Drawing.Size(958, 574);
+            this.pnlProfile.TabIndex = 4;
+            this.pnlProfile.Tag = "bg";
             // 
-            // btnQuickAddVehicle
+            // pnlStatus
             // 
-            this.btnQuickAddVehicle.Location = new System.Drawing.Point(150, 16);
-            this.btnQuickAddVehicle.Name = "btnQuickAddVehicle";
-            this.btnQuickAddVehicle.Size = new System.Drawing.Size(150, 32);
-            this.btnQuickAddVehicle.TabIndex = 1;
-            this.btnQuickAddVehicle.Text = "Add Vehicle";
-            this.btnQuickAddVehicle.UseVisualStyleBackColor = true;
-            this.btnQuickAddVehicle.Click += new System.EventHandler(this.btnQuickAddVehicle_Click);
+            this.pnlStatus.Controls.Add(this.lblStatus);
+            this.pnlStatus.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.pnlStatus.Location = new System.Drawing.Point(0, 646);
+            this.pnlStatus.Name = "pnlStatus";
+            this.pnlStatus.Size = new System.Drawing.Size(958, 26);
+            this.pnlStatus.TabIndex = 1;
             // 
-            // lblQuick
+            // lblStatus
             // 
-            this.lblQuick.AutoSize = true;
-            this.lblQuick.Font = new System.Drawing.Font("Segoe UI", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblQuick.Location = new System.Drawing.Point(16, 25);
-            this.lblQuick.Name = "lblQuick";
-            this.lblQuick.Size = new System.Drawing.Size(107, 17);
-            this.lblQuick.TabIndex = 0;
-            this.lblQuick.Tag = "muted";
-            this.lblQuick.Text = "QUICK ACTIONS";
+            this.lblStatus.AutoSize = true;
+            this.lblStatus.Font = new System.Drawing.Font("Segoe UI", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblStatus.Location = new System.Drawing.Point(12, 5);
+            this.lblStatus.Name = "lblStatus";
+            this.lblStatus.Size = new System.Drawing.Size(42, 17);
+            this.lblStatus.TabIndex = 0;
+            this.lblStatus.Tag = "muted";
+            this.lblStatus.Text = "status";
             // 
-            // cardPaid
+            // pnlTopBar
             // 
-            this.cardPaid.AccentLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(211)))), ((int)(((byte)(238)))));
-            this.cardPaid.Caption = "";
-            this.cardPaid.Location = new System.Drawing.Point(648, 128);
-            this.cardPaid.Name = "cardPaid";
-            this.cardPaid.Size = new System.Drawing.Size(288, 92);
-            this.cardPaid.TabIndex = 10;
-            this.cardPaid.Title = "TITLE";
-            this.cardPaid.Value = "0";
-            // 
-            // cardDue
-            // 
-            this.cardDue.AccentLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(211)))), ((int)(((byte)(238)))));
-            this.cardDue.Caption = "";
-            this.cardDue.Location = new System.Drawing.Point(336, 128);
-            this.cardDue.Name = "cardDue";
-            this.cardDue.Size = new System.Drawing.Size(288, 92);
-            this.cardDue.TabIndex = 9;
-            this.cardDue.Title = "TITLE";
-            this.cardDue.Value = "0";
-            // 
-            // cardCompleted
-            // 
-            this.cardCompleted.AccentLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(211)))), ((int)(((byte)(238)))));
-            this.cardCompleted.Caption = "";
-            this.cardCompleted.Location = new System.Drawing.Point(24, 128);
-            this.cardCompleted.Name = "cardCompleted";
-            this.cardCompleted.Size = new System.Drawing.Size(288, 92);
-            this.cardCompleted.TabIndex = 8;
-            this.cardCompleted.Title = "TITLE";
-            this.cardCompleted.Value = "0";
-            // 
-            // cardActive
-            // 
-            this.cardActive.AccentLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(211)))), ((int)(((byte)(238)))));
-            this.cardActive.Caption = "";
-            this.cardActive.Location = new System.Drawing.Point(648, 20);
-            this.cardActive.Name = "cardActive";
-            this.cardActive.Size = new System.Drawing.Size(288, 92);
-            this.cardActive.TabIndex = 7;
-            this.cardActive.Title = "TITLE";
-            this.cardActive.Value = "0";
-            // 
-            // cardPending
-            // 
-            this.cardPending.AccentLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(211)))), ((int)(((byte)(238)))));
-            this.cardPending.Caption = "";
-            this.cardPending.Location = new System.Drawing.Point(336, 20);
-            this.cardPending.Name = "cardPending";
-            this.cardPending.Size = new System.Drawing.Size(288, 92);
-            this.cardPending.TabIndex = 6;
-            this.cardPending.Title = "TITLE";
-            this.cardPending.Value = "0";
-            // 
-            // cardVehicles
-            // 
-            this.cardVehicles.AccentLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(211)))), ((int)(((byte)(238)))));
-            this.cardVehicles.Caption = "";
-            this.cardVehicles.Location = new System.Drawing.Point(24, 20);
-            this.cardVehicles.Name = "cardVehicles";
-            this.cardVehicles.Size = new System.Drawing.Size(288, 92);
-            this.cardVehicles.TabIndex = 5;
-            this.cardVehicles.Title = "TITLE";
-            this.cardVehicles.Value = "0";
+            this.pnlTopBar.Controls.Add(this.btnChangePassword);
+            this.pnlTopBar.Controls.Add(this.lblPageSubtitle);
+            this.pnlTopBar.Controls.Add(this.lblPageTitle);
+            this.pnlTopBar.Controls.Add(this.pnlTopLine);
+            this.pnlTopBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlTopBar.Location = new System.Drawing.Point(0, 0);
+            this.pnlTopBar.Name = "pnlTopBar";
+            this.pnlTopBar.Size = new System.Drawing.Size(958, 72);
+            this.pnlTopBar.TabIndex = 0;
             // 
             // btnChangePassword
             // 
             this.btnChangePassword.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnChangePassword.Location = new System.Drawing.Point(796, 20);
+            this.btnChangePassword.Location = new System.Drawing.Point(812, 20);
             this.btnChangePassword.Name = "btnChangePassword";
             this.btnChangePassword.Size = new System.Drawing.Size(140, 32);
             this.btnChangePassword.TabIndex = 3;
@@ -873,106 +1177,41 @@
             this.btnChangePassword.UseVisualStyleBackColor = true;
             this.btnChangePassword.Click += new System.EventHandler(this.btnChangePassword_Click);
             // 
-            // btnMenuProfile
+            // lblPageSubtitle
             // 
-            this.btnMenuProfile.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnMenuProfile.IsActive = false;
-            this.btnMenuProfile.Location = new System.Drawing.Point(0, 320);
-            this.btnMenuProfile.Name = "btnMenuProfile";
-            this.btnMenuProfile.Padding = new System.Windows.Forms.Padding(18, 0, 0, 0);
-            this.btnMenuProfile.Size = new System.Drawing.Size(219, 40);
-            this.btnMenuProfile.TabIndex = 10;
-            this.btnMenuProfile.Tag = "menu";
-            this.btnMenuProfile.Text = "Profile";
-            this.btnMenuProfile.UseVisualStyleBackColor = true;
-            this.btnMenuProfile.Click += new System.EventHandler(this.btnMenuProfile_Click);
+            this.lblPageSubtitle.AutoSize = true;
+            this.lblPageSubtitle.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblPageSubtitle.Location = new System.Drawing.Point(25, 44);
+            this.lblPageSubtitle.Name = "lblPageSubtitle";
+            this.lblPageSubtitle.Size = new System.Drawing.Size(58, 20);
+            this.lblPageSubtitle.TabIndex = 2;
+            this.lblPageSubtitle.Tag = "muted";
+            this.lblPageSubtitle.Text = "subtitle";
             // 
-            // btnMenuHistory
+            // lblPageTitle
             // 
-            this.btnMenuHistory.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnMenuHistory.IsActive = false;
-            this.btnMenuHistory.Location = new System.Drawing.Point(0, 276);
-            this.btnMenuHistory.Name = "btnMenuHistory";
-            this.btnMenuHistory.Padding = new System.Windows.Forms.Padding(18, 0, 0, 0);
-            this.btnMenuHistory.Size = new System.Drawing.Size(219, 40);
-            this.btnMenuHistory.TabIndex = 9;
-            this.btnMenuHistory.Tag = "menu";
-            this.btnMenuHistory.Text = "History and Payments";
-            this.btnMenuHistory.UseVisualStyleBackColor = true;
-            this.btnMenuHistory.Click += new System.EventHandler(this.btnMenuHistory_Click);
+            this.lblPageTitle.AutoSize = true;
+            this.lblPageTitle.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblPageTitle.Location = new System.Drawing.Point(24, 12);
+            this.lblPageTitle.Name = "lblPageTitle";
+            this.lblPageTitle.Size = new System.Drawing.Size(262, 35);
+            this.lblPageTitle.TabIndex = 1;
+            this.lblPageTitle.Text = "Customer Dashboard";
             // 
-            // btnMenuTrack
+            // pnlTopLine
             // 
-            this.btnMenuTrack.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnMenuTrack.IsActive = false;
-            this.btnMenuTrack.Location = new System.Drawing.Point(0, 232);
-            this.btnMenuTrack.Name = "btnMenuTrack";
-            this.btnMenuTrack.Padding = new System.Windows.Forms.Padding(18, 0, 0, 0);
-            this.btnMenuTrack.Size = new System.Drawing.Size(219, 40);
-            this.btnMenuTrack.TabIndex = 8;
-            this.btnMenuTrack.Tag = "menu";
-            this.btnMenuTrack.Text = "Track Repair";
-            this.btnMenuTrack.UseVisualStyleBackColor = true;
-            this.btnMenuTrack.Click += new System.EventHandler(this.btnMenuTrack_Click);
-            // 
-            // btnMenuRequest
-            // 
-            this.btnMenuRequest.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnMenuRequest.IsActive = false;
-            this.btnMenuRequest.Location = new System.Drawing.Point(0, 188);
-            this.btnMenuRequest.Name = "btnMenuRequest";
-            this.btnMenuRequest.Padding = new System.Windows.Forms.Padding(18, 0, 0, 0);
-            this.btnMenuRequest.Size = new System.Drawing.Size(219, 40);
-            this.btnMenuRequest.TabIndex = 7;
-            this.btnMenuRequest.Tag = "menu";
-            this.btnMenuRequest.Text = "Request Service";
-            this.btnMenuRequest.UseVisualStyleBackColor = true;
-            this.btnMenuRequest.Click += new System.EventHandler(this.btnMenuRequest_Click);
-            // 
-            // btnMenuVehicles
-            // 
-            this.btnMenuVehicles.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnMenuVehicles.IsActive = false;
-            this.btnMenuVehicles.Location = new System.Drawing.Point(0, 144);
-            this.btnMenuVehicles.Name = "btnMenuVehicles";
-            this.btnMenuVehicles.Padding = new System.Windows.Forms.Padding(18, 0, 0, 0);
-            this.btnMenuVehicles.Size = new System.Drawing.Size(219, 40);
-            this.btnMenuVehicles.TabIndex = 6;
-            this.btnMenuVehicles.Tag = "menu";
-            this.btnMenuVehicles.Text = "My Vehicles";
-            this.btnMenuVehicles.UseVisualStyleBackColor = true;
-            this.btnMenuVehicles.Click += new System.EventHandler(this.btnMenuVehicles_Click);
-            // 
-            // btnMenuOverview
-            // 
-            this.btnMenuOverview.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnMenuOverview.IsActive = false;
-            this.btnMenuOverview.Location = new System.Drawing.Point(0, 100);
-            this.btnMenuOverview.Name = "btnMenuOverview";
-            this.btnMenuOverview.Padding = new System.Windows.Forms.Padding(18, 0, 0, 0);
-            this.btnMenuOverview.Size = new System.Drawing.Size(219, 40);
-            this.btnMenuOverview.TabIndex = 5;
-            this.btnMenuOverview.Tag = "menu";
-            this.btnMenuOverview.Text = "Overview";
-            this.btnMenuOverview.UseVisualStyleBackColor = true;
-            this.btnMenuOverview.Click += new System.EventHandler(this.btnMenuOverview_Click);
-            // 
-            // btnSignOut
-            // 
-            this.btnSignOut.Location = new System.Drawing.Point(16, 66);
-            this.btnSignOut.Name = "btnSignOut";
-            this.btnSignOut.Size = new System.Drawing.Size(188, 34);
-            this.btnSignOut.TabIndex = 3;
-            this.btnSignOut.Tag = "outline";
-            this.btnSignOut.Text = "Sign Out";
-            this.btnSignOut.UseVisualStyleBackColor = true;
-            this.btnSignOut.Click += new System.EventHandler(this.btnSignOut_Click);
+            this.pnlTopLine.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.pnlTopLine.Location = new System.Drawing.Point(0, 71);
+            this.pnlTopLine.Name = "pnlTopLine";
+            this.pnlTopLine.Size = new System.Drawing.Size(958, 1);
+            this.pnlTopLine.TabIndex = 0;
+            this.pnlTopLine.Tag = "accentline";
             // 
             // CustomerForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 23F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1162, 633);
+            this.ClientSize = new System.Drawing.Size(1178, 672);
             this.Controls.Add(this.pnlMain);
             this.Controls.Add(this.pnlSidebar);
             this.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -989,13 +1228,17 @@
             this.pnlUser.ResumeLayout(false);
             this.pnlUser.PerformLayout();
             this.pnlMain.ResumeLayout(false);
-            this.pnlVehicles.ResumeLayout(false);
             this.pnlOverview.ResumeLayout(false);
             this.pnlOverview.PerformLayout();
-            this.pnlStatus.ResumeLayout(false);
-            this.pnlStatus.PerformLayout();
-            this.pnlTopBar.ResumeLayout(false);
-            this.pnlTopBar.PerformLayout();
+            this.pnlQuick.ResumeLayout(false);
+            this.pnlQuick.PerformLayout();
+            this.pnlRequest.ResumeLayout(false);
+            this.pnlRequestForm.ResumeLayout(false);
+            this.pnlRequestForm.PerformLayout();
+            this.pnlServiceList.ResumeLayout(false);
+            this.pnlServiceList.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvServices)).EndInit();
+            this.pnlVehicles.ResumeLayout(false);
             this.pnlVehicleFilter.ResumeLayout(false);
             this.pnlVehicleFilter.PerformLayout();
             this.pnlVehicleList.ResumeLayout(false);
@@ -1003,8 +1246,10 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvVehicles)).EndInit();
             this.pnlVehicleForm.ResumeLayout(false);
             this.pnlVehicleForm.PerformLayout();
-            this.pnlQuick.ResumeLayout(false);
-            this.pnlQuick.PerformLayout();
+            this.pnlStatus.ResumeLayout(false);
+            this.pnlStatus.PerformLayout();
+            this.pnlTopBar.ResumeLayout(false);
+            this.pnlTopBar.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -1084,5 +1329,24 @@
         private Helpers.FlatButton btnClearVehicle;
         private Helpers.DarkComboBox cmbYear;
         private Helpers.DarkComboBox cmbType;
+        private Helpers.CardPanel pnlServiceList;
+        private Helpers.CardPanel pnlRequestForm;
+        private System.Windows.Forms.Label lblServiceListTitle;
+        private System.Windows.Forms.Label lblServiceCount;
+        private System.Windows.Forms.Label lblRequestFormHint;
+        private System.Windows.Forms.Label lblRequestFormTitle;
+        private System.Windows.Forms.DataGridView dgvServices;
+        private System.Windows.Forms.Label lblEstimateCaption;
+        private System.Windows.Forms.TextBox txtProblem;
+        private System.Windows.Forms.Label lblProblemCaption;
+        private Helpers.DarkComboBox cmbRequestVehicle;
+        private System.Windows.Forms.Label lblVehicleCaption;
+        private System.Windows.Forms.Label lblSelectedPrice;
+        private System.Windows.Forms.Label lblSelectedService;
+        private System.Windows.Forms.Label lblSelectedCaption;
+        private Helpers.FlatButton btnClearRequest;
+        private Helpers.FlatButton btnSubmitRequest;
+        private System.Windows.Forms.Label lblRequestMessage;
+        private System.Windows.Forms.Label lblEstimate;
     }
 }

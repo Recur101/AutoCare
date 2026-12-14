@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
-using AutoCare.Enums;
 using AutoCare.Helpers;
 
 namespace AutoCare.Forms
@@ -47,9 +46,10 @@ namespace AutoCare.Forms
 
             flowJobs.Resize += FlowJobs_Resize;
 
-            LoadSampleStats();
-            LoadSampleJobs();
             InitializeVehiclesPage();
+            InitializeJobData();
+            InitializeRequestPage();
+            RefreshDashboardStats();
             ShowPage(0);
         }
 
@@ -108,7 +108,7 @@ namespace AutoCare.Forms
         private void btnChangePassword_Click(object sender, EventArgs e)
         {
             MessageBox.Show(
-                "Change password is added in Phase 2.",
+                "Change password is available on the Profile page.",
                 "AutoCare",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information);
@@ -119,59 +119,12 @@ namespace AutoCare.Forms
             Close();
         }
 
-        private void LoadSampleStats()
-        {
-            SetCard(cardVehicles, "MY VEHICLES", "2", "Registered vehicles", ThemeHelper.CyanColor);
-            SetCard(cardPending, "PENDING REQUESTS", "1", "Waiting for assignment", ThemeHelper.AmberColor);
-            SetCard(cardActive, "ACTIVE JOBS", "1", "Being repaired now", ThemeHelper.BlueStatColor);
-            SetCard(cardCompleted, "COMPLETED JOBS", "3", "Finished repairs", ThemeHelper.GreenStatColor);
-            SetCard(cardDue, "PAYMENTS DUE", "1,500", "Tk waiting for payment", ThemeHelper.OrangeColor);
-            SetCard(cardPaid, "TOTAL PAID", "4,300", "Tk paid so far", ThemeHelper.PurpleColor);
-        }
-
         private void SetCard(StatCard card, string title, string value, string caption, Color accent)
         {
             card.Title = title;
             card.Value = value;
             card.Caption = caption;
             card.AccentLineColor = accent;
-        }
-
-        private void LoadSampleJobs()
-        {
-            JobCard[] cards = new JobCard[2];
-
-            cards[0] = CreateJobCard(
-                "Oil Change",
-                "[Service]  DHA-1234  \u2022  Toyota Axio",
-                "Engine oil and filter replacement.",
-                JobStatus.IN_PROGRESS,
-                "Mechanic: Rahim  \u2022  Updated today",
-                "View Details");
-
-            cards[1] = CreateJobCard(
-                "Brake Check",
-                "[Service]  CTG-5678  \u2022  Honda Civic",
-                "Brake pads and brake fluid inspection.",
-                JobStatus.COMPLETED,
-                "Total Tk 1,500  \u2022  Payment due",
-                "Pay Now");
-
-            flowJobs.Controls.AddRange(cards);
-        }
-
-        private JobCard CreateJobCard(string title, string tag, string description, JobStatus status, string progress, string actionText)
-        {
-            JobCard card = new JobCard();
-            card.JobTitle = title;
-            card.JobTag = tag;
-            card.Description = description;
-            card.Status = status;
-            card.ProgressText = progress;
-            card.ActionText = actionText;
-            card.Margin = new Padding(0, 0, 0, 12);
-            card.Width = flowJobs.ClientSize.Width;
-            return card;
         }
 
         private void FlowJobs_Resize(object sender, EventArgs e)
@@ -181,7 +134,5 @@ namespace AutoCare.Forms
                 c.Width = flowJobs.ClientSize.Width - c.Margin.Horizontal;
             }
         }
-
-
     }
 }

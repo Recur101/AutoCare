@@ -60,8 +60,14 @@
     <Compile Include="Forms\CustomerForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Forms\CustomerForm.Data.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Forms\CustomerForm.Designer.cs">
       <DependentUpon>CustomerForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\CustomerForm.Request.cs">
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\CustomerForm.Vehicles.cs">
       <SubType>Form</SubType>
@@ -103,6 +109,9 @@
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Helper\StatCard.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Helper\StatusTracker.cs">
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Helper\ThemeHelper.cs" />
