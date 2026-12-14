@@ -49,6 +49,7 @@ namespace AutoCare.Forms
             InitializeVehiclesPage();
             InitializeJobData();
             InitializeRequestPage();
+            InitializeTrackPage();
             RefreshDashboardStats();
             ShowPage(0);
         }

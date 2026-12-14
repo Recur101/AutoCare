@@ -69,6 +69,9 @@
     <Compile Include="Forms\CustomerForm.Request.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Forms\CustomerForm.Track.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Forms\CustomerForm.Vehicles.cs">
       <SubType>Form</SubType>
     </Compile>

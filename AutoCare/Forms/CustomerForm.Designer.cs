@@ -46,20 +46,27 @@
             this.pnlUserLine = new System.Windows.Forms.Panel();
             this.pnlSidebarLine = new System.Windows.Forms.Panel();
             this.pnlMain = new System.Windows.Forms.Panel();
-            this.pnlOverview = new System.Windows.Forms.Panel();
-            this.flowJobs = new System.Windows.Forms.FlowLayoutPanel();
-            this.lblRecentTitle = new System.Windows.Forms.Label();
-            this.pnlQuick = new AutoCare.Helpers.CardPanel();
-            this.btnQuickTrack = new AutoCare.Helpers.FlatButton();
-            this.btnQuickRequest = new AutoCare.Helpers.FlatButton();
-            this.btnQuickAddVehicle = new AutoCare.Helpers.FlatButton();
-            this.lblQuick = new System.Windows.Forms.Label();
-            this.cardPaid = new AutoCare.Helpers.StatCard();
-            this.cardDue = new AutoCare.Helpers.StatCard();
-            this.cardCompleted = new AutoCare.Helpers.StatCard();
-            this.cardActive = new AutoCare.Helpers.StatCard();
-            this.cardPending = new AutoCare.Helpers.StatCard();
-            this.cardVehicles = new AutoCare.Helpers.StatCard();
+            this.pnlTrack = new System.Windows.Forms.Panel();
+            this.pnlTrackDetail = new AutoCare.Helpers.CardPanel();
+            this.btnCancelRequest = new AutoCare.Helpers.FlatButton();
+            this.lblTrackMessage = new System.Windows.Forms.Label();
+            this.lblTrackInfo = new System.Windows.Forms.Label();
+            this.statusTracker = new AutoCare.Helpers.StatusTracker();
+            this.lblTrackJobTag = new System.Windows.Forms.Label();
+            this.lblTrackJobName = new System.Windows.Forms.Label();
+            this.lblTrackDetailTitle = new System.Windows.Forms.Label();
+            this.pnlTrackList = new AutoCare.Helpers.CardPanel();
+            this.lblNoJobs = new System.Windows.Forms.Label();
+            this.dgvTrack = new System.Windows.Forms.DataGridView();
+            this.lblTrackCount = new System.Windows.Forms.Label();
+            this.lblTrackListTitle = new System.Windows.Forms.Label();
+            this.pnlTrackFilter = new AutoCare.Helpers.CardPanel();
+            this.btnResetTrack = new AutoCare.Helpers.FlatButton();
+            this.btnSearchTrack = new AutoCare.Helpers.FlatButton();
+            this.cmbTrackFilter = new AutoCare.Helpers.DarkComboBox();
+            this.lblTrackStatusCaption = new System.Windows.Forms.Label();
+            this.txtTrackSearch = new System.Windows.Forms.TextBox();
+            this.lblTrackSearchCaption = new System.Windows.Forms.Label();
             this.pnlRequest = new System.Windows.Forms.Panel();
             this.pnlRequestForm = new AutoCare.Helpers.CardPanel();
             this.btnClearRequest = new AutoCare.Helpers.FlatButton();
@@ -80,6 +87,20 @@
             this.dgvServices = new System.Windows.Forms.DataGridView();
             this.lblServiceCount = new System.Windows.Forms.Label();
             this.lblServiceListTitle = new System.Windows.Forms.Label();
+            this.pnlOverview = new System.Windows.Forms.Panel();
+            this.flowJobs = new System.Windows.Forms.FlowLayoutPanel();
+            this.lblRecentTitle = new System.Windows.Forms.Label();
+            this.pnlQuick = new AutoCare.Helpers.CardPanel();
+            this.btnQuickTrack = new AutoCare.Helpers.FlatButton();
+            this.btnQuickRequest = new AutoCare.Helpers.FlatButton();
+            this.btnQuickAddVehicle = new AutoCare.Helpers.FlatButton();
+            this.lblQuick = new System.Windows.Forms.Label();
+            this.cardPaid = new AutoCare.Helpers.StatCard();
+            this.cardDue = new AutoCare.Helpers.StatCard();
+            this.cardCompleted = new AutoCare.Helpers.StatCard();
+            this.cardActive = new AutoCare.Helpers.StatCard();
+            this.cardPending = new AutoCare.Helpers.StatCard();
+            this.cardVehicles = new AutoCare.Helpers.StatCard();
             this.pnlVehicles = new System.Windows.Forms.Panel();
             this.pnlVehicleFilter = new AutoCare.Helpers.CardPanel();
             this.lblSearchCaption = new System.Windows.Forms.Label();
@@ -111,7 +132,6 @@
             this.btnUpdateVehicle = new AutoCare.Helpers.FlatButton();
             this.btnDeleteVehicle = new AutoCare.Helpers.FlatButton();
             this.btnClearVehicle = new AutoCare.Helpers.FlatButton();
-            this.pnlTrack = new System.Windows.Forms.Panel();
             this.pnlHistory = new System.Windows.Forms.Panel();
             this.pnlProfile = new System.Windows.Forms.Panel();
             this.pnlStatus = new System.Windows.Forms.Panel();
@@ -125,12 +145,17 @@
             ((System.ComponentModel.ISupportInitialize)(this.picBrand)).BeginInit();
             this.pnlUser.SuspendLayout();
             this.pnlMain.SuspendLayout();
-            this.pnlOverview.SuspendLayout();
-            this.pnlQuick.SuspendLayout();
+            this.pnlTrack.SuspendLayout();
+            this.pnlTrackDetail.SuspendLayout();
+            this.pnlTrackList.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvTrack)).BeginInit();
+            this.pnlTrackFilter.SuspendLayout();
             this.pnlRequest.SuspendLayout();
             this.pnlRequestForm.SuspendLayout();
             this.pnlServiceList.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvServices)).BeginInit();
+            this.pnlOverview.SuspendLayout();
+            this.pnlQuick.SuspendLayout();
             this.pnlVehicles.SuspendLayout();
             this.pnlVehicleFilter.SuspendLayout();
             this.pnlVehicleList.SuspendLayout();
@@ -336,10 +361,10 @@
             // 
             // pnlMain
             // 
-            this.pnlMain.Controls.Add(this.pnlOverview);
-            this.pnlMain.Controls.Add(this.pnlRequest);
-            this.pnlMain.Controls.Add(this.pnlVehicles);
             this.pnlMain.Controls.Add(this.pnlTrack);
+            this.pnlMain.Controls.Add(this.pnlRequest);
+            this.pnlMain.Controls.Add(this.pnlOverview);
+            this.pnlMain.Controls.Add(this.pnlVehicles);
             this.pnlMain.Controls.Add(this.pnlHistory);
             this.pnlMain.Controls.Add(this.pnlProfile);
             this.pnlMain.Controls.Add(this.pnlStatus);
@@ -351,165 +376,230 @@
             this.pnlMain.TabIndex = 1;
             this.pnlMain.Tag = "bg";
             // 
-            // pnlOverview
+            // pnlTrack
             // 
-            this.pnlOverview.Controls.Add(this.flowJobs);
-            this.pnlOverview.Controls.Add(this.lblRecentTitle);
-            this.pnlOverview.Controls.Add(this.pnlQuick);
-            this.pnlOverview.Controls.Add(this.cardPaid);
-            this.pnlOverview.Controls.Add(this.cardDue);
-            this.pnlOverview.Controls.Add(this.cardCompleted);
-            this.pnlOverview.Controls.Add(this.cardActive);
-            this.pnlOverview.Controls.Add(this.cardPending);
-            this.pnlOverview.Controls.Add(this.cardVehicles);
-            this.pnlOverview.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlOverview.Location = new System.Drawing.Point(0, 72);
-            this.pnlOverview.Name = "pnlOverview";
-            this.pnlOverview.Padding = new System.Windows.Forms.Padding(24, 20, 24, 20);
-            this.pnlOverview.Size = new System.Drawing.Size(958, 574);
-            this.pnlOverview.TabIndex = 2;
-            this.pnlOverview.Tag = "bg";
+            this.pnlTrack.Controls.Add(this.pnlTrackDetail);
+            this.pnlTrack.Controls.Add(this.pnlTrackList);
+            this.pnlTrack.Controls.Add(this.pnlTrackFilter);
+            this.pnlTrack.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlTrack.Location = new System.Drawing.Point(0, 72);
+            this.pnlTrack.Name = "pnlTrack";
+            this.pnlTrack.Padding = new System.Windows.Forms.Padding(24, 20, 24, 20);
+            this.pnlTrack.Size = new System.Drawing.Size(958, 574);
+            this.pnlTrack.TabIndex = 5;
+            this.pnlTrack.Tag = "bg";
             // 
-            // flowJobs
+            // pnlTrackDetail
             // 
-            this.flowJobs.AutoScroll = true;
-            this.flowJobs.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
-            this.flowJobs.Location = new System.Drawing.Point(24, 346);
-            this.flowJobs.Name = "flowJobs";
-            this.flowJobs.Size = new System.Drawing.Size(912, 200);
-            this.flowJobs.TabIndex = 13;
-            this.flowJobs.Tag = "bg";
-            this.flowJobs.WrapContents = false;
+            this.pnlTrackDetail.Controls.Add(this.btnCancelRequest);
+            this.pnlTrackDetail.Controls.Add(this.lblTrackMessage);
+            this.pnlTrackDetail.Controls.Add(this.lblTrackInfo);
+            this.pnlTrackDetail.Controls.Add(this.statusTracker);
+            this.pnlTrackDetail.Controls.Add(this.lblTrackJobTag);
+            this.pnlTrackDetail.Controls.Add(this.lblTrackJobName);
+            this.pnlTrackDetail.Controls.Add(this.lblTrackDetailTitle);
+            this.pnlTrackDetail.Location = new System.Drawing.Point(600, 100);
+            this.pnlTrackDetail.Name = "pnlTrackDetail";
+            this.pnlTrackDetail.Size = new System.Drawing.Size(336, 462);
+            this.pnlTrackDetail.TabIndex = 2;
             // 
-            // lblRecentTitle
+            // btnCancelRequest
             // 
-            this.lblRecentTitle.AutoSize = true;
-            this.lblRecentTitle.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblRecentTitle.Location = new System.Drawing.Point(24, 316);
-            this.lblRecentTitle.Name = "lblRecentTitle";
-            this.lblRecentTitle.Size = new System.Drawing.Size(174, 25);
-            this.lblRecentTitle.TabIndex = 12;
-            this.lblRecentTitle.Text = "Recent Repair Jobs";
+            this.btnCancelRequest.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnCancelRequest.Location = new System.Drawing.Point(20, 406);
+            this.btnCancelRequest.Name = "btnCancelRequest";
+            this.btnCancelRequest.Size = new System.Drawing.Size(296, 36);
+            this.btnCancelRequest.TabIndex = 1;
+            this.btnCancelRequest.Tag = "dangeroutline";
+            this.btnCancelRequest.Text = "Cancel Request";
+            this.btnCancelRequest.UseVisualStyleBackColor = true;
             // 
-            // pnlQuick
+            // lblTrackMessage
             // 
-            this.pnlQuick.Controls.Add(this.btnQuickTrack);
-            this.pnlQuick.Controls.Add(this.btnQuickRequest);
-            this.pnlQuick.Controls.Add(this.btnQuickAddVehicle);
-            this.pnlQuick.Controls.Add(this.lblQuick);
-            this.pnlQuick.Location = new System.Drawing.Point(24, 236);
-            this.pnlQuick.Name = "pnlQuick";
-            this.pnlQuick.Size = new System.Drawing.Size(912, 64);
-            this.pnlQuick.TabIndex = 11;
+            this.lblTrackMessage.Location = new System.Drawing.Point(20, 370);
+            this.lblTrackMessage.Name = "lblTrackMessage";
+            this.lblTrackMessage.Size = new System.Drawing.Size(296, 30);
+            this.lblTrackMessage.TabIndex = 5;
+            this.lblTrackMessage.Tag = "error";
             // 
-            // btnQuickTrack
+            // lblTrackInfo
             // 
-            this.btnQuickTrack.Location = new System.Drawing.Point(482, 16);
-            this.btnQuickTrack.Name = "btnQuickTrack";
-            this.btnQuickTrack.Size = new System.Drawing.Size(150, 32);
-            this.btnQuickTrack.TabIndex = 3;
-            this.btnQuickTrack.Tag = "outline";
-            this.btnQuickTrack.Text = "Track Repair";
-            this.btnQuickTrack.UseVisualStyleBackColor = true;
-            this.btnQuickTrack.Click += new System.EventHandler(this.btnQuickTrack_Click);
+            this.lblTrackInfo.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblTrackInfo.Location = new System.Drawing.Point(20, 302);
+            this.lblTrackInfo.Name = "lblTrackInfo";
+            this.lblTrackInfo.Size = new System.Drawing.Size(296, 58);
+            this.lblTrackInfo.TabIndex = 4;
             // 
-            // btnQuickRequest
+            // statusTracker
             // 
-            this.btnQuickRequest.Location = new System.Drawing.Point(316, 16);
-            this.btnQuickRequest.Name = "btnQuickRequest";
-            this.btnQuickRequest.Size = new System.Drawing.Size(150, 32);
-            this.btnQuickRequest.TabIndex = 2;
-            this.btnQuickRequest.Tag = "outline";
-            this.btnQuickRequest.Text = "Request Service";
-            this.btnQuickRequest.UseVisualStyleBackColor = true;
-            this.btnQuickRequest.Click += new System.EventHandler(this.btnQuickRequest_Click);
+            this.statusTracker.Cancelled = false;
+            this.statusTracker.CurrentStep = -1;
+            this.statusTracker.Location = new System.Drawing.Point(20, 96);
+            this.statusTracker.Name = "statusTracker";
+            this.statusTracker.Size = new System.Drawing.Size(296, 200);
+            this.statusTracker.TabIndex = 3;
             // 
-            // btnQuickAddVehicle
+            // lblTrackJobTag
             // 
-            this.btnQuickAddVehicle.Location = new System.Drawing.Point(150, 16);
-            this.btnQuickAddVehicle.Name = "btnQuickAddVehicle";
-            this.btnQuickAddVehicle.Size = new System.Drawing.Size(150, 32);
-            this.btnQuickAddVehicle.TabIndex = 1;
-            this.btnQuickAddVehicle.Text = "Add Vehicle";
-            this.btnQuickAddVehicle.UseVisualStyleBackColor = true;
-            this.btnQuickAddVehicle.Click += new System.EventHandler(this.btnQuickAddVehicle_Click);
+            this.lblTrackJobTag.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this.lblTrackJobTag.Location = new System.Drawing.Point(20, 68);
+            this.lblTrackJobTag.Name = "lblTrackJobTag";
+            this.lblTrackJobTag.Size = new System.Drawing.Size(296, 18);
+            this.lblTrackJobTag.TabIndex = 2;
+            this.lblTrackJobTag.Tag = "cyan";
             // 
-            // lblQuick
+            // lblTrackJobName
             // 
-            this.lblQuick.AutoSize = true;
-            this.lblQuick.Font = new System.Drawing.Font("Segoe UI", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblQuick.Location = new System.Drawing.Point(16, 25);
-            this.lblQuick.Name = "lblQuick";
-            this.lblQuick.Size = new System.Drawing.Size(107, 17);
-            this.lblQuick.TabIndex = 0;
-            this.lblQuick.Tag = "muted";
-            this.lblQuick.Text = "QUICK ACTIONS";
+            this.lblTrackJobName.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
+            this.lblTrackJobName.Location = new System.Drawing.Point(20, 44);
+            this.lblTrackJobName.Name = "lblTrackJobName";
+            this.lblTrackJobName.Size = new System.Drawing.Size(296, 24);
+            this.lblTrackJobName.TabIndex = 1;
+            this.lblTrackJobName.Text = "No job selected";
             // 
-            // cardPaid
+            // lblTrackDetailTitle
             // 
-            this.cardPaid.AccentLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(211)))), ((int)(((byte)(238)))));
-            this.cardPaid.Caption = "";
-            this.cardPaid.Location = new System.Drawing.Point(648, 128);
-            this.cardPaid.Name = "cardPaid";
-            this.cardPaid.Size = new System.Drawing.Size(288, 92);
-            this.cardPaid.TabIndex = 10;
-            this.cardPaid.Title = "TITLE";
-            this.cardPaid.Value = "0";
+            this.lblTrackDetailTitle.AutoSize = true;
+            this.lblTrackDetailTitle.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.lblTrackDetailTitle.Location = new System.Drawing.Point(20, 16);
+            this.lblTrackDetailTitle.Name = "lblTrackDetailTitle";
+            this.lblTrackDetailTitle.Size = new System.Drawing.Size(127, 25);
+            this.lblTrackDetailTitle.TabIndex = 0;
+            this.lblTrackDetailTitle.Text = "Job Progress";
             // 
-            // cardDue
+            // pnlTrackList
             // 
-            this.cardDue.AccentLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(211)))), ((int)(((byte)(238)))));
-            this.cardDue.Caption = "";
-            this.cardDue.Location = new System.Drawing.Point(336, 128);
-            this.cardDue.Name = "cardDue";
-            this.cardDue.Size = new System.Drawing.Size(288, 92);
-            this.cardDue.TabIndex = 9;
-            this.cardDue.Title = "TITLE";
-            this.cardDue.Value = "0";
+            this.pnlTrackList.Controls.Add(this.lblNoJobs);
+            this.pnlTrackList.Controls.Add(this.dgvTrack);
+            this.pnlTrackList.Controls.Add(this.lblTrackCount);
+            this.pnlTrackList.Controls.Add(this.lblTrackListTitle);
+            this.pnlTrackList.Location = new System.Drawing.Point(24, 100);
+            this.pnlTrackList.Name = "pnlTrackList";
+            this.pnlTrackList.Size = new System.Drawing.Size(560, 462);
+            this.pnlTrackList.TabIndex = 1;
             // 
-            // cardCompleted
+            // lblNoJobs
             // 
-            this.cardCompleted.AccentLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(211)))), ((int)(((byte)(238)))));
-            this.cardCompleted.Caption = "";
-            this.cardCompleted.Location = new System.Drawing.Point(24, 128);
-            this.cardCompleted.Name = "cardCompleted";
-            this.cardCompleted.Size = new System.Drawing.Size(288, 92);
-            this.cardCompleted.TabIndex = 8;
-            this.cardCompleted.Title = "TITLE";
-            this.cardCompleted.Value = "0";
+            this.lblNoJobs.Location = new System.Drawing.Point(16, 150);
+            this.lblNoJobs.Name = "lblNoJobs";
+            this.lblNoJobs.Size = new System.Drawing.Size(528, 60);
+            this.lblNoJobs.TabIndex = 4;
+            this.lblNoJobs.Tag = "muted";
+            this.lblNoJobs.Text = "No repair jobs found.";
+            this.lblNoJobs.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblNoJobs.Visible = false;
             // 
-            // cardActive
+            // dgvTrack
             // 
-            this.cardActive.AccentLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(211)))), ((int)(((byte)(238)))));
-            this.cardActive.Caption = "";
-            this.cardActive.Location = new System.Drawing.Point(648, 20);
-            this.cardActive.Name = "cardActive";
-            this.cardActive.Size = new System.Drawing.Size(288, 92);
-            this.cardActive.TabIndex = 7;
-            this.cardActive.Title = "TITLE";
-            this.cardActive.Value = "0";
+            this.dgvTrack.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.dgvTrack.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvTrack.Location = new System.Drawing.Point(1, 48);
+            this.dgvTrack.Name = "dgvTrack";
+            this.dgvTrack.RowHeadersWidth = 51;
+            this.dgvTrack.RowTemplate.Height = 27;
+            this.dgvTrack.Size = new System.Drawing.Size(558, 413);
+            this.dgvTrack.TabIndex = 1;
             // 
-            // cardPending
+            // lblTrackCount
             // 
-            this.cardPending.AccentLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(211)))), ((int)(((byte)(238)))));
-            this.cardPending.Caption = "";
-            this.cardPending.Location = new System.Drawing.Point(336, 20);
-            this.cardPending.Name = "cardPending";
-            this.cardPending.Size = new System.Drawing.Size(288, 92);
-            this.cardPending.TabIndex = 6;
-            this.cardPending.Title = "TITLE";
-            this.cardPending.Value = "0";
+            this.lblTrackCount.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblTrackCount.Location = new System.Drawing.Point(444, 17);
+            this.lblTrackCount.Name = "lblTrackCount";
+            this.lblTrackCount.Size = new System.Drawing.Size(100, 20);
+            this.lblTrackCount.TabIndex = 1;
+            this.lblTrackCount.Tag = "muted";
+            this.lblTrackCount.Text = "0 jobs";
+            this.lblTrackCount.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // cardVehicles
+            // lblTrackListTitle
             // 
-            this.cardVehicles.AccentLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(211)))), ((int)(((byte)(238)))));
-            this.cardVehicles.Caption = "";
-            this.cardVehicles.Location = new System.Drawing.Point(24, 20);
-            this.cardVehicles.Name = "cardVehicles";
-            this.cardVehicles.Size = new System.Drawing.Size(288, 92);
-            this.cardVehicles.TabIndex = 5;
-            this.cardVehicles.Title = "TITLE";
-            this.cardVehicles.Value = "0";
+            this.lblTrackListTitle.AutoSize = true;
+            this.lblTrackListTitle.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.lblTrackListTitle.Location = new System.Drawing.Point(16, 14);
+            this.lblTrackListTitle.Name = "lblTrackListTitle";
+            this.lblTrackListTitle.Size = new System.Drawing.Size(147, 25);
+            this.lblTrackListTitle.TabIndex = 0;
+            this.lblTrackListTitle.Text = "My Repair Jobs";
+            // 
+            // pnlTrackFilter
+            // 
+            this.pnlTrackFilter.Controls.Add(this.btnResetTrack);
+            this.pnlTrackFilter.Controls.Add(this.btnSearchTrack);
+            this.pnlTrackFilter.Controls.Add(this.cmbTrackFilter);
+            this.pnlTrackFilter.Controls.Add(this.lblTrackStatusCaption);
+            this.pnlTrackFilter.Controls.Add(this.txtTrackSearch);
+            this.pnlTrackFilter.Controls.Add(this.lblTrackSearchCaption);
+            this.pnlTrackFilter.Location = new System.Drawing.Point(24, 20);
+            this.pnlTrackFilter.Name = "pnlTrackFilter";
+            this.pnlTrackFilter.Size = new System.Drawing.Size(912, 64);
+            this.pnlTrackFilter.TabIndex = 0;
+            // 
+            // btnResetTrack
+            // 
+            this.btnResetTrack.Location = new System.Drawing.Point(620, 24);
+            this.btnResetTrack.Name = "btnResetTrack";
+            this.btnResetTrack.Size = new System.Drawing.Size(100, 30);
+            this.btnResetTrack.TabIndex = 4;
+            this.btnResetTrack.Tag = "secondary";
+            this.btnResetTrack.Text = "Reset";
+            this.btnResetTrack.UseVisualStyleBackColor = true;
+            // 
+            // btnSearchTrack
+            // 
+            this.btnSearchTrack.Location = new System.Drawing.Point(508, 24);
+            this.btnSearchTrack.Name = "btnSearchTrack";
+            this.btnSearchTrack.Size = new System.Drawing.Size(100, 30);
+            this.btnSearchTrack.TabIndex = 3;
+            this.btnSearchTrack.Text = "Search";
+            this.btnSearchTrack.UseVisualStyleBackColor = true;
+            // 
+            // cmbTrackFilter
+            // 
+            this.cmbTrackFilter.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(25)))), ((int)(((byte)(30)))));
+            this.cmbTrackFilter.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            this.cmbTrackFilter.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbTrackFilter.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.cmbTrackFilter.Font = new System.Drawing.Font("Segoe UI", 10.5F);
+            this.cmbTrackFilter.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(232)))), ((int)(((byte)(235)))));
+            this.cmbTrackFilter.FormattingEnabled = true;
+            this.cmbTrackFilter.ItemHeight = 21;
+            this.cmbTrackFilter.Location = new System.Drawing.Point(332, 26);
+            this.cmbTrackFilter.Name = "cmbTrackFilter";
+            this.cmbTrackFilter.Size = new System.Drawing.Size(160, 27);
+            this.cmbTrackFilter.TabIndex = 2;
+            // 
+            // lblTrackStatusCaption
+            // 
+            this.lblTrackStatusCaption.AutoSize = true;
+            this.lblTrackStatusCaption.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Bold);
+            this.lblTrackStatusCaption.Location = new System.Drawing.Point(332, 8);
+            this.lblTrackStatusCaption.Name = "lblTrackStatusCaption";
+            this.lblTrackStatusCaption.Size = new System.Drawing.Size(54, 17);
+            this.lblTrackStatusCaption.TabIndex = 2;
+            this.lblTrackStatusCaption.Tag = "muted";
+            this.lblTrackStatusCaption.Text = "STATUS";
+            // 
+            // txtTrackSearch
+            // 
+            this.txtTrackSearch.Font = new System.Drawing.Font("Segoe UI", 10.5F);
+            this.txtTrackSearch.Location = new System.Drawing.Point(16, 26);
+            this.txtTrackSearch.MaxLength = 50;
+            this.txtTrackSearch.Name = "txtTrackSearch";
+            this.txtTrackSearch.Size = new System.Drawing.Size(300, 31);
+            this.txtTrackSearch.TabIndex = 1;
+            // 
+            // lblTrackSearchCaption
+            // 
+            this.lblTrackSearchCaption.AutoSize = true;
+            this.lblTrackSearchCaption.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Bold);
+            this.lblTrackSearchCaption.Location = new System.Drawing.Point(16, 8);
+            this.lblTrackSearchCaption.Name = "lblTrackSearchCaption";
+            this.lblTrackSearchCaption.Size = new System.Drawing.Size(57, 17);
+            this.lblTrackSearchCaption.TabIndex = 0;
+            this.lblTrackSearchCaption.Tag = "muted";
+            this.lblTrackSearchCaption.Text = "SEARCH";
             // 
             // pnlRequest
             // 
@@ -736,6 +826,166 @@
             this.lblServiceListTitle.Size = new System.Drawing.Size(169, 25);
             this.lblServiceListTitle.TabIndex = 0;
             this.lblServiceListTitle.Text = "Available Services";
+            // 
+            // pnlOverview
+            // 
+            this.pnlOverview.Controls.Add(this.flowJobs);
+            this.pnlOverview.Controls.Add(this.lblRecentTitle);
+            this.pnlOverview.Controls.Add(this.pnlQuick);
+            this.pnlOverview.Controls.Add(this.cardPaid);
+            this.pnlOverview.Controls.Add(this.cardDue);
+            this.pnlOverview.Controls.Add(this.cardCompleted);
+            this.pnlOverview.Controls.Add(this.cardActive);
+            this.pnlOverview.Controls.Add(this.cardPending);
+            this.pnlOverview.Controls.Add(this.cardVehicles);
+            this.pnlOverview.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlOverview.Location = new System.Drawing.Point(0, 72);
+            this.pnlOverview.Name = "pnlOverview";
+            this.pnlOverview.Padding = new System.Windows.Forms.Padding(24, 20, 24, 20);
+            this.pnlOverview.Size = new System.Drawing.Size(958, 574);
+            this.pnlOverview.TabIndex = 2;
+            this.pnlOverview.Tag = "bg";
+            // 
+            // flowJobs
+            // 
+            this.flowJobs.AutoScroll = true;
+            this.flowJobs.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+            this.flowJobs.Location = new System.Drawing.Point(24, 346);
+            this.flowJobs.Name = "flowJobs";
+            this.flowJobs.Size = new System.Drawing.Size(912, 200);
+            this.flowJobs.TabIndex = 13;
+            this.flowJobs.Tag = "bg";
+            this.flowJobs.WrapContents = false;
+            // 
+            // lblRecentTitle
+            // 
+            this.lblRecentTitle.AutoSize = true;
+            this.lblRecentTitle.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblRecentTitle.Location = new System.Drawing.Point(24, 316);
+            this.lblRecentTitle.Name = "lblRecentTitle";
+            this.lblRecentTitle.Size = new System.Drawing.Size(174, 25);
+            this.lblRecentTitle.TabIndex = 12;
+            this.lblRecentTitle.Text = "Recent Repair Jobs";
+            // 
+            // pnlQuick
+            // 
+            this.pnlQuick.Controls.Add(this.btnQuickTrack);
+            this.pnlQuick.Controls.Add(this.btnQuickRequest);
+            this.pnlQuick.Controls.Add(this.btnQuickAddVehicle);
+            this.pnlQuick.Controls.Add(this.lblQuick);
+            this.pnlQuick.Location = new System.Drawing.Point(24, 236);
+            this.pnlQuick.Name = "pnlQuick";
+            this.pnlQuick.Size = new System.Drawing.Size(912, 64);
+            this.pnlQuick.TabIndex = 11;
+            // 
+            // btnQuickTrack
+            // 
+            this.btnQuickTrack.Location = new System.Drawing.Point(482, 16);
+            this.btnQuickTrack.Name = "btnQuickTrack";
+            this.btnQuickTrack.Size = new System.Drawing.Size(150, 32);
+            this.btnQuickTrack.TabIndex = 3;
+            this.btnQuickTrack.Tag = "outline";
+            this.btnQuickTrack.Text = "Track Repair";
+            this.btnQuickTrack.UseVisualStyleBackColor = true;
+            this.btnQuickTrack.Click += new System.EventHandler(this.btnQuickTrack_Click);
+            // 
+            // btnQuickRequest
+            // 
+            this.btnQuickRequest.Location = new System.Drawing.Point(316, 16);
+            this.btnQuickRequest.Name = "btnQuickRequest";
+            this.btnQuickRequest.Size = new System.Drawing.Size(150, 32);
+            this.btnQuickRequest.TabIndex = 2;
+            this.btnQuickRequest.Tag = "outline";
+            this.btnQuickRequest.Text = "Request Service";
+            this.btnQuickRequest.UseVisualStyleBackColor = true;
+            this.btnQuickRequest.Click += new System.EventHandler(this.btnQuickRequest_Click);
+            // 
+            // btnQuickAddVehicle
+            // 
+            this.btnQuickAddVehicle.Location = new System.Drawing.Point(150, 16);
+            this.btnQuickAddVehicle.Name = "btnQuickAddVehicle";
+            this.btnQuickAddVehicle.Size = new System.Drawing.Size(150, 32);
+            this.btnQuickAddVehicle.TabIndex = 1;
+            this.btnQuickAddVehicle.Text = "Add Vehicle";
+            this.btnQuickAddVehicle.UseVisualStyleBackColor = true;
+            this.btnQuickAddVehicle.Click += new System.EventHandler(this.btnQuickAddVehicle_Click);
+            // 
+            // lblQuick
+            // 
+            this.lblQuick.AutoSize = true;
+            this.lblQuick.Font = new System.Drawing.Font("Segoe UI", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblQuick.Location = new System.Drawing.Point(16, 25);
+            this.lblQuick.Name = "lblQuick";
+            this.lblQuick.Size = new System.Drawing.Size(107, 17);
+            this.lblQuick.TabIndex = 0;
+            this.lblQuick.Tag = "muted";
+            this.lblQuick.Text = "QUICK ACTIONS";
+            // 
+            // cardPaid
+            // 
+            this.cardPaid.AccentLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(211)))), ((int)(((byte)(238)))));
+            this.cardPaid.Caption = "";
+            this.cardPaid.Location = new System.Drawing.Point(648, 128);
+            this.cardPaid.Name = "cardPaid";
+            this.cardPaid.Size = new System.Drawing.Size(288, 92);
+            this.cardPaid.TabIndex = 10;
+            this.cardPaid.Title = "TITLE";
+            this.cardPaid.Value = "0";
+            // 
+            // cardDue
+            // 
+            this.cardDue.AccentLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(211)))), ((int)(((byte)(238)))));
+            this.cardDue.Caption = "";
+            this.cardDue.Location = new System.Drawing.Point(336, 128);
+            this.cardDue.Name = "cardDue";
+            this.cardDue.Size = new System.Drawing.Size(288, 92);
+            this.cardDue.TabIndex = 9;
+            this.cardDue.Title = "TITLE";
+            this.cardDue.Value = "0";
+            // 
+            // cardCompleted
+            // 
+            this.cardCompleted.AccentLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(211)))), ((int)(((byte)(238)))));
+            this.cardCompleted.Caption = "";
+            this.cardCompleted.Location = new System.Drawing.Point(24, 128);
+            this.cardCompleted.Name = "cardCompleted";
+            this.cardCompleted.Size = new System.Drawing.Size(288, 92);
+            this.cardCompleted.TabIndex = 8;
+            this.cardCompleted.Title = "TITLE";
+            this.cardCompleted.Value = "0";
+            // 
+            // cardActive
+            // 
+            this.cardActive.AccentLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(211)))), ((int)(((byte)(238)))));
+            this.cardActive.Caption = "";
+            this.cardActive.Location = new System.Drawing.Point(648, 20);
+            this.cardActive.Name = "cardActive";
+            this.cardActive.Size = new System.Drawing.Size(288, 92);
+            this.cardActive.TabIndex = 7;
+            this.cardActive.Title = "TITLE";
+            this.cardActive.Value = "0";
+            // 
+            // cardPending
+            // 
+            this.cardPending.AccentLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(211)))), ((int)(((byte)(238)))));
+            this.cardPending.Caption = "";
+            this.cardPending.Location = new System.Drawing.Point(336, 20);
+            this.cardPending.Name = "cardPending";
+            this.cardPending.Size = new System.Drawing.Size(288, 92);
+            this.cardPending.TabIndex = 6;
+            this.cardPending.Title = "TITLE";
+            this.cardPending.Value = "0";
+            // 
+            // cardVehicles
+            // 
+            this.cardVehicles.AccentLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(211)))), ((int)(((byte)(238)))));
+            this.cardVehicles.Caption = "";
+            this.cardVehicles.Location = new System.Drawing.Point(24, 20);
+            this.cardVehicles.Name = "cardVehicles";
+            this.cardVehicles.Size = new System.Drawing.Size(288, 92);
+            this.cardVehicles.TabIndex = 5;
+            this.cardVehicles.Title = "TITLE";
+            this.cardVehicles.Value = "0";
             // 
             // pnlVehicles
             // 
@@ -1103,16 +1353,6 @@
             this.btnClearVehicle.UseVisualStyleBackColor = true;
             this.btnClearVehicle.Click += new System.EventHandler(this.btnClearVehicle_Click);
             // 
-            // pnlTrack
-            // 
-            this.pnlTrack.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlTrack.Location = new System.Drawing.Point(0, 72);
-            this.pnlTrack.Name = "pnlTrack";
-            this.pnlTrack.Padding = new System.Windows.Forms.Padding(24, 20, 24, 20);
-            this.pnlTrack.Size = new System.Drawing.Size(958, 574);
-            this.pnlTrack.TabIndex = 5;
-            this.pnlTrack.Tag = "bg";
-            // 
             // pnlHistory
             // 
             this.pnlHistory.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -1228,16 +1468,24 @@
             this.pnlUser.ResumeLayout(false);
             this.pnlUser.PerformLayout();
             this.pnlMain.ResumeLayout(false);
-            this.pnlOverview.ResumeLayout(false);
-            this.pnlOverview.PerformLayout();
-            this.pnlQuick.ResumeLayout(false);
-            this.pnlQuick.PerformLayout();
+            this.pnlTrack.ResumeLayout(false);
+            this.pnlTrackDetail.ResumeLayout(false);
+            this.pnlTrackDetail.PerformLayout();
+            this.pnlTrackList.ResumeLayout(false);
+            this.pnlTrackList.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvTrack)).EndInit();
+            this.pnlTrackFilter.ResumeLayout(false);
+            this.pnlTrackFilter.PerformLayout();
             this.pnlRequest.ResumeLayout(false);
             this.pnlRequestForm.ResumeLayout(false);
             this.pnlRequestForm.PerformLayout();
             this.pnlServiceList.ResumeLayout(false);
             this.pnlServiceList.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvServices)).EndInit();
+            this.pnlOverview.ResumeLayout(false);
+            this.pnlOverview.PerformLayout();
+            this.pnlQuick.ResumeLayout(false);
+            this.pnlQuick.PerformLayout();
             this.pnlVehicles.ResumeLayout(false);
             this.pnlVehicleFilter.ResumeLayout(false);
             this.pnlVehicleFilter.PerformLayout();
@@ -1348,5 +1596,25 @@
         private Helpers.FlatButton btnSubmitRequest;
         private System.Windows.Forms.Label lblRequestMessage;
         private System.Windows.Forms.Label lblEstimate;
+        private Helpers.CardPanel pnlTrackDetail;
+        private Helpers.CardPanel pnlTrackList;
+        private Helpers.CardPanel pnlTrackFilter;
+        private Helpers.FlatButton btnResetTrack;
+        private Helpers.FlatButton btnSearchTrack;
+        private Helpers.DarkComboBox cmbTrackFilter;
+        private System.Windows.Forms.Label lblTrackStatusCaption;
+        private System.Windows.Forms.TextBox txtTrackSearch;
+        private System.Windows.Forms.Label lblTrackSearchCaption;
+        private System.Windows.Forms.Label lblNoJobs;
+        private System.Windows.Forms.DataGridView dgvTrack;
+        private System.Windows.Forms.Label lblTrackCount;
+        private System.Windows.Forms.Label lblTrackListTitle;
+        private System.Windows.Forms.Label lblTrackJobName;
+        private System.Windows.Forms.Label lblTrackDetailTitle;
+        private System.Windows.Forms.Label lblTrackJobTag;
+        private Helpers.FlatButton btnCancelRequest;
+        private System.Windows.Forms.Label lblTrackMessage;
+        private System.Windows.Forms.Label lblTrackInfo;
+        private Helpers.StatusTracker statusTracker;
     }
 }
