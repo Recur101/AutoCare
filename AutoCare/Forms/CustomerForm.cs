@@ -49,6 +49,7 @@ namespace AutoCare.Forms
 
             LoadSampleStats();
             LoadSampleJobs();
+            InitializeVehiclesPage();
             ShowPage(0);
         }
 
@@ -180,5 +181,7 @@ namespace AutoCare.Forms
                 c.Width = flowJobs.ClientSize.Width - c.Margin.Horizontal;
             }
         }
+
+
     }
 }

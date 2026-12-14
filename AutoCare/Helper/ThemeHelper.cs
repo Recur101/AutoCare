@@ -161,6 +161,14 @@ namespace AutoCare.Helpers
                     button.FlatAppearance.MouseOverBackColor = ColorTranslator.FromHtml("#232830");
                     button.FlatAppearance.MouseDownBackColor = ColorTranslator.FromHtml("#15191E");
                     break;
+                case "dangeroutline":
+                    button.BackColor = PanelColor;
+                    button.ForeColor = ErrorTextColor;
+                    button.FlatAppearance.BorderSize = 1;
+                    button.FlatAppearance.BorderColor = ColorTranslator.FromHtml("#7F1D1D");
+                    button.FlatAppearance.MouseOverBackColor = ColorTranslator.FromHtml("#2A1517");
+                    button.FlatAppearance.MouseDownBackColor = ColorTranslator.FromHtml("#1F1012");
+                    break;
                 case "success":
                     button.BackColor = SuccessColor;
                     button.FlatAppearance.MouseOverBackColor = ColorTranslator.FromHtml("#166534");
@@ -184,20 +192,30 @@ namespace AutoCare.Helpers
             grid.BackgroundColor = PanelColor;
             grid.BorderStyle = BorderStyle.None;
             grid.GridColor = BorderColor;
+            grid.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            grid.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
             grid.EnableHeadersVisualStyles = false;
             grid.RowHeadersVisible = false;
             grid.AllowUserToAddRows = false;
+            grid.AllowUserToDeleteRows = false;
+            grid.AllowUserToResizeRows = false;
             grid.ReadOnly = true;
+            grid.MultiSelect = false;
             grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            grid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            grid.ColumnHeadersHeight = 36;
+            grid.RowTemplate.Height = 36;
             grid.ColumnHeadersDefaultCellStyle.BackColor = BorderColor;
             grid.ColumnHeadersDefaultCellStyle.ForeColor = MutedColor;
             grid.ColumnHeadersDefaultCellStyle.SelectionBackColor = BorderColor;
             grid.ColumnHeadersDefaultCellStyle.SelectionForeColor = MutedColor;
+            grid.ColumnHeadersDefaultCellStyle.Padding = new Padding(8, 0, 8, 0);
             grid.DefaultCellStyle.BackColor = PanelColor;
             grid.DefaultCellStyle.ForeColor = TextColor;
             grid.DefaultCellStyle.SelectionBackColor = SelectionColor;
             grid.DefaultCellStyle.SelectionForeColor = TextColor;
+            grid.DefaultCellStyle.Padding = new Padding(8, 0, 8, 0);
         }
 
         public static Color StatusColor(JobStatus status)

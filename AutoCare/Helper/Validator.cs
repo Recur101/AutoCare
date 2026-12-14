@@ -71,5 +71,25 @@ namespace AutoCare.Helpers
 
             return hasLetter && hasDigit;
         }
+
+        public static bool IsValidRegistration(string text)
+        {
+            if (IsEmpty(text))
+            {
+                return false;
+            }
+
+            return Regex.IsMatch(text.Trim(), @"^[A-Za-z0-9][A-Za-z0-9 \-]{3,19}$");
+        }
+
+        public static bool IsValidBrandOrModel(string text)
+        {
+            if (IsEmpty(text))
+            {
+                return false;
+            }
+
+            return Regex.IsMatch(text.Trim(), @"^[A-Za-z0-9][A-Za-z0-9 .\-]{1,49}$");
+        }
     }
 }

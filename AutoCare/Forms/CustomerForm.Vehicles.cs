@@ -1,0 +1,410 @@
+﻿using System;
+using System.Data;
+using System.Text;
+using System.Windows.Forms;
+using AutoCare.Enums;
+using AutoCare.Helpers;
+
+namespace AutoCare.Forms
+{
+    public partial class CustomerForm
+    {
+        private DataTable vehicleTable;
+        private int selectedVehicleId = -1;
+        private int nextVehicleId = 4;
+
+        private void InitializeVehiclesPage()
+        {
+            vehicleTable = new DataTable();
+            vehicleTable.Columns.Add("ID", typeof(int));
+            vehicleTable.Columns.Add("Registration", typeof(string));
+            vehicleTable.Columns.Add("Type", typeof(string));
+            vehicleTable.Columns.Add("Brand", typeof(string));
+            vehicleTable.Columns.Add("Model", typeof(string));
+            vehicleTable.Columns.Add("Year", typeof(int));
+
+            vehicleTable.Rows.Add(1, "DHA-1234", "CAR", "Toyota", "Axio", 2018);
+            vehicleTable.Rows.Add(2, "CTG-5678", "CAR", "Honda", "Civic", 2020);
+            vehicleTable.Rows.Add(3, "DHA-9001", "MOTORCYCLE", "Yamaha", "FZ", 2021);
+
+            string[] typeNames = Enum.GetNames(typeof(VehicleType));
+
+            cmbType.DataSource = typeNames;
+            cmbType.SelectedIndex = -1;
+
+            string[] filterItems = new string[typeNames.Length + 1];
+            filterItems[0] = "All Types";
+            Array.Copy(typeNames, 0, filterItems, 1, typeNames.Length);
+
+            cmbVehicleFilter.DataSource = filterItems;
+            cmbVehicleFilter.SelectedIndex = 0;
+
+            int firstYear = 1980;
+            int lastYear = DateTime.Now.Year + 1;
+            string[] years = new string[lastYear - firstYear + 1];
+
+            for (int i = 0; i < years.Length; i++)
+            {
+                years[i] = (lastYear - i).ToString();
+            }
+
+            cmbYear.DataSource = years;
+            cmbYear.SelectedIndex = -1;
+
+            dgvVehicles.DataSource = vehicleTable.DefaultView;
+            dgvVehicles.Columns["ID"].Visible = false;
+            dgvVehicles.Columns["Year"].FillWeight = 60;
+
+            pnlVehicleFilter.Dock = DockStyle.None;
+            pnlVehicleList.Dock = DockStyle.None;
+            pnlVehicleForm.Dock = DockStyle.None;
+            pnlVehicleFilter.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            pnlVehicleList.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            pnlVehicleForm.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+
+            pnlVehicles.Resize += pnlVehicles_Resize;
+            dgvVehicles.VisibleChanged += dgvVehicles_VisibleChanged;
+
+            LayoutVehiclesPage();
+
+            lblNoVehicles.BringToFront();
+            lblVehicleMessage.Text = "";
+            RefreshVehicleCount();
+        }
+
+        private void pnlVehicles_Resize(object sender, EventArgs e)
+        {
+            LayoutVehiclesPage();
+        }
+
+        private void LayoutVehiclesPage()
+        {
+            int width = pnlVehicles.ClientSize.Width;
+            int height = pnlVehicles.ClientSize.Height;
+
+            if (width < 600 || height < 300)
+            {
+                return;
+            }
+
+            int margin = 24;
+            int top = 20;
+            int gap = 16;
+            int filterHeight = 64;
+            int formWidth = 336;
+            int cardTop = top + filterHeight + gap;
+            int cardHeight = height - cardTop - top;
+            int listWidth = width - margin * 2 - formWidth - gap;
+
+            pnlVehicleFilter.SetBounds(margin, top, width - margin * 2, filterHeight);
+            pnlVehicleList.SetBounds(margin, cardTop, listWidth, cardHeight);
+            pnlVehicleForm.SetBounds(margin + listWidth + gap, cardTop, formWidth, cardHeight);
+
+            int lastRow = pnlVehicleForm.Height - 20 - btnDeleteVehicle.Height;
+            btnDeleteVehicle.Top = lastRow;
+            btnClearVehicle.Top = lastRow;
+            btnAddVehicle.Top = lastRow - btnAddVehicle.Height - 8;
+            btnUpdateVehicle.Top = lastRow - btnUpdateVehicle.Height - 8;
+            lblVehicleMessage.Top = btnAddVehicle.Top - lblVehicleMessage.Height - 8;
+        }
+
+        private void dgvVehicles_VisibleChanged(object sender, EventArgs e)
+        {
+            if (dgvVehicles.Visible && selectedVehicleId < 0)
+            {
+                BeginInvoke(new MethodInvoker(ClearVehicleSelection));
+            }
+        }
+
+        private void ClearVehicleSelection()
+        {
+            dgvVehicles.CurrentCell = null;
+            dgvVehicles.ClearSelection();
+        }
+
+        private void RefreshVehicleCount()
+        {
+            int count = vehicleTable.DefaultView.Count;
+            lblVehicleCount.Text = count == 1 ? "1 vehicle" : count + " vehicles";
+            lblNoVehicles.Visible = count == 0;
+        }
+
+        private void ApplyVehicleFilter()
+        {
+            string text = EscapeFilterText(txtVehicleSearch.Text.Trim());
+            string type = cmbVehicleFilter.SelectedItem.ToString();
+            string filter = "";
+
+            if (text.Length > 0)
+            {
+                filter = "(Registration LIKE '%" + text + "%' OR Brand LIKE '%" + text + "%' OR Model LIKE '%" + text + "%')";
+            }
+
+            if (type != "All Types")
+            {
+                if (filter.Length > 0)
+                {
+                    filter += " AND ";
+                }
+
+                filter += "Type = '" + type + "'";
+            }
+
+            vehicleTable.DefaultView.RowFilter = filter;
+            ClearVehicleForm();
+            RefreshVehicleCount();
+        }
+
+        private string EscapeFilterText(string text)
+        {
+            StringBuilder builder = new StringBuilder();
+
+            foreach (char c in text)
+            {
+                if (c == '\'')
+                {
+                    builder.Append("''");
+                }
+                else if (c == '[' || c == ']' || c == '*' || c == '%')
+                {
+                    builder.Append('[').Append(c).Append(']');
+                }
+                else
+                {
+                    builder.Append(c);
+                }
+            }
+
+            return builder.ToString();
+        }
+
+        private void btnSearchVehicle_Click(object sender, EventArgs e)
+        {
+            ApplyVehicleFilter();
+        }
+
+        private void btnResetVehicle_Click(object sender, EventArgs e)
+        {
+            txtVehicleSearch.Clear();
+            cmbVehicleFilter.SelectedIndex = 0;
+            ApplyVehicleFilter();
+        }
+
+        private void txtVehicleSearch_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                e.SuppressKeyPress = true;
+                ApplyVehicleFilter();
+            }
+        }
+
+        private void dgvVehicles_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0)
+            {
+                return;
+            }
+
+            DataRowView view = (DataRowView)dgvVehicles.Rows[e.RowIndex].DataBoundItem;
+
+            selectedVehicleId = (int)view["ID"];
+            txtReg.Text = view["Registration"].ToString();
+            cmbType.SelectedItem = view["Type"].ToString();
+            txtBrand.Text = view["Brand"].ToString();
+            txtModel.Text = view["Model"].ToString();
+            cmbYear.SelectedItem = view["Year"].ToString();
+            lblVehicleFormHint.Text = "Editing " + view["Registration"].ToString();
+            lblVehicleMessage.Text = "";
+        }
+
+        private void dgvVehicles_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.ColumnIndex >= 0 && dgvVehicles.Columns[e.ColumnIndex].Name == "Registration")
+            {
+                e.CellStyle.ForeColor = ThemeHelper.CyanColor;
+            }
+        }
+
+        private void btnAddVehicle_Click(object sender, EventArgs e)
+        {
+            string error = ValidateVehicleForm(-1);
+
+            if (error.Length > 0)
+            {
+                ShowVehicleMessage(error, true);
+                return;
+            }
+
+            vehicleTable.Rows.Add(
+                nextVehicleId,
+                txtReg.Text.Trim().ToUpper(),
+                cmbType.SelectedItem.ToString(),
+                txtBrand.Text.Trim(),
+                txtModel.Text.Trim(),
+                int.Parse(cmbYear.SelectedItem.ToString()));
+
+            nextVehicleId++;
+            ClearVehicleForm();
+            RefreshVehicleCount();
+            ShowVehicleMessage("Vehicle added.", false);
+        }
+
+        private void btnUpdateVehicle_Click(object sender, EventArgs e)
+        {
+            if (selectedVehicleId < 0)
+            {
+                ShowVehicleMessage("Select a vehicle from the list first.", true);
+                return;
+            }
+
+            string error = ValidateVehicleForm(selectedVehicleId);
+
+            if (error.Length > 0)
+            {
+                ShowVehicleMessage(error, true);
+                return;
+            }
+
+            DataRow row = FindVehicleRow(selectedVehicleId);
+
+            row["Registration"] = txtReg.Text.Trim().ToUpper();
+            row["Type"] = cmbType.SelectedItem.ToString();
+            row["Brand"] = txtBrand.Text.Trim();
+            row["Model"] = txtModel.Text.Trim();
+            row["Year"] = int.Parse(cmbYear.SelectedItem.ToString());
+
+            RefreshVehicleCount();
+            ShowVehicleMessage("Vehicle updated.", false);
+        }
+
+        private void btnDeleteVehicle_Click(object sender, EventArgs e)
+        {
+            if (selectedVehicleId < 0)
+            {
+                ShowVehicleMessage("Select a vehicle from the list first.", true);
+                return;
+            }
+
+            DialogResult answer = MessageBox.Show(
+                "Delete vehicle " + txtReg.Text + "?",
+                "AutoCare",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning);
+
+            if (answer != DialogResult.Yes)
+            {
+                return;
+            }
+
+            DataRow row = FindVehicleRow(selectedVehicleId);
+            vehicleTable.Rows.Remove(row);
+
+            ClearVehicleForm();
+            RefreshVehicleCount();
+            ShowVehicleMessage("Vehicle deleted.", false);
+        }
+
+        private void btnClearVehicle_Click(object sender, EventArgs e)
+        {
+            ClearVehicleForm();
+        }
+
+        private void ClearVehicleForm()
+        {
+            selectedVehicleId = -1;
+            txtReg.Clear();
+            cmbType.SelectedIndex = -1;
+            txtBrand.Clear();
+            txtModel.Clear();
+            cmbYear.SelectedIndex = -1;
+            lblVehicleFormHint.Text = "Select a row to edit, or fill the form to add";
+            lblVehicleMessage.Text = "";
+            ClearVehicleSelection();
+        }
+
+        private string ValidateVehicleForm(int ignoreId)
+        {
+            string reg = txtReg.Text.Trim();
+            string brand = txtBrand.Text.Trim();
+            string model = txtModel.Text.Trim();
+
+            if (Validator.IsEmpty(reg))
+            {
+                txtReg.Focus();
+                return "Enter the registration number.";
+            }
+
+            if (!Validator.IsValidRegistration(reg))
+            {
+                txtReg.Focus();
+                return "Registration number: 4 to 20 letters, digits, spaces or hyphens.";
+            }
+
+            if (cmbType.SelectedIndex < 0)
+            {
+                cmbType.Focus();
+                return "Select the vehicle type.";
+            }
+
+            if (!Validator.IsValidBrandOrModel(brand))
+            {
+                txtBrand.Focus();
+                return "Brand must be 2 to 50 characters.";
+            }
+
+            if (!Validator.IsValidBrandOrModel(model))
+            {
+                txtModel.Focus();
+                return "Model must be 2 to 50 characters.";
+            }
+
+            if (cmbYear.SelectedIndex < 0)
+            {
+                cmbYear.Focus();
+                return "Select the model year.";
+            }
+
+            if (RegistrationExists(reg, ignoreId))
+            {
+                txtReg.Focus();
+                return "This registration number is already registered.";
+            }
+
+            return "";
+        }
+
+        private bool RegistrationExists(string reg, int ignoreId)
+        {
+            foreach (DataRow row in vehicleTable.Rows)
+            {
+                if ((int)row["ID"] != ignoreId &&
+                    string.Equals(row["Registration"].ToString(), reg, StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private DataRow FindVehicleRow(int id)
+        {
+            foreach (DataRow row in vehicleTable.Rows)
+            {
+                if ((int)row["ID"] == id)
+                {
+                    return row;
+                }
+            }
+
+            return null;
+        }
+
+        private void ShowVehicleMessage(string text, bool isError)
+        {
+            lblVehicleMessage.ForeColor = isError ? ThemeHelper.ErrorTextColor : ThemeHelper.GreenStatColor;
+            lblVehicleMessage.Text = text;
+        }
+    }
+}
