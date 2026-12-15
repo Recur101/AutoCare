@@ -90,8 +90,20 @@
     <Compile Include="Forms\MechanicForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Forms\MechanicForm.Data.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Forms\MechanicForm.Designer.cs">
       <DependentUpon>MechanicForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\MechanicForm.History.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\MechanicForm.Jobs.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\MechanicForm.Profile.cs">
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\RegisterForm.cs">
       <SubType>Form</SubType>
@@ -135,6 +147,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\LoginForm.resx">
       <DependentUpon>LoginForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\MechanicForm.resx">
+      <DependentUpon>MechanicForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\RegisterForm.resx">
       <DependentUpon>RegisterForm.cs</DependentUpon>
