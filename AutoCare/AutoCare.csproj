@@ -54,8 +54,17 @@
     <Compile Include="Forms\AdminForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Forms\AdminForm.Customers.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\AdminForm.Data.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Forms\AdminForm.Designer.cs">
       <DependentUpon>AdminForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\AdminForm.Mechanics.cs">
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\CustomerForm.cs">
       <SubType>Form</SubType>
