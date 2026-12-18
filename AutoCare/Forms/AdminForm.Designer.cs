@@ -108,35 +108,17 @@
             this.lblJobMessage = new System.Windows.Forms.Label();
             this.btnAssignJob = new AutoCare.Helpers.FlatButton();
             this.btnCancelJob = new AutoCare.Helpers.FlatButton();
-            this.cardPanel1 = new AutoCare.Helpers.CardPanel();
-            this.label1 = new System.Windows.Forms.Label();
-            this.textBox1 = new System.Windows.Forms.TextBox();
-            this.label2 = new System.Windows.Forms.Label();
-            this.darkComboBox1 = new AutoCare.Helpers.DarkComboBox();
-            this.flatButton1 = new AutoCare.Helpers.FlatButton();
-            this.flatButton2 = new AutoCare.Helpers.FlatButton();
-            this.cardPanel2 = new AutoCare.Helpers.CardPanel();
-            this.label3 = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
-            this.label5 = new System.Windows.Forms.Label();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.cardPanel3 = new AutoCare.Helpers.CardPanel();
-            this.checkBox1 = new System.Windows.Forms.CheckBox();
-            this.label6 = new System.Windows.Forms.Label();
-            this.darkComboBox2 = new AutoCare.Helpers.DarkComboBox();
-            this.label7 = new System.Windows.Forms.Label();
-            this.textBox2 = new System.Windows.Forms.TextBox();
-            this.textBox3 = new System.Windows.Forms.TextBox();
-            this.label8 = new System.Windows.Forms.Label();
-            this.label9 = new System.Windows.Forms.Label();
-            this.label10 = new System.Windows.Forms.Label();
-            this.textBox4 = new System.Windows.Forms.TextBox();
-            this.label11 = new System.Windows.Forms.Label();
-            this.label12 = new System.Windows.Forms.Label();
-            this.flatButton3 = new AutoCare.Helpers.FlatButton();
-            this.flatButton4 = new AutoCare.Helpers.FlatButton();
-            this.flatButton5 = new AutoCare.Helpers.FlatButton();
-            this.flatButton6 = new AutoCare.Helpers.FlatButton();
+            this.pnlReportFilter = new AutoCare.Helpers.CardPanel();
+            this.lblReportTypeCaption = new System.Windows.Forms.Label();
+            this.lblReportPeriodCaption = new System.Windows.Forms.Label();
+            this.cmbReportPeriod = new AutoCare.Helpers.DarkComboBox();
+            this.btnRefreshReport = new AutoCare.Helpers.FlatButton();
+            this.btnExportReport = new AutoCare.Helpers.FlatButton();
+            this.pnlReportCard = new AutoCare.Helpers.CardPanel();
+            this.lblNoReport = new System.Windows.Forms.Label();
+            this.lblReportTitle = new System.Windows.Forms.Label();
+            this.lblReportSummary = new System.Windows.Forms.Label();
+            this.dgvReport = new System.Windows.Forms.DataGridView();
             this.pnlSvcFilter = new AutoCare.Helpers.CardPanel();
             this.lblSvcSearchCaption = new System.Windows.Forms.Label();
             this.txtSvcSearch = new System.Windows.Forms.TextBox();
@@ -279,6 +261,8 @@
             this.lblJobInfo = new System.Windows.Forms.Label();
             this.cmbAssignMech = new AutoCare.Helpers.DarkComboBox();
             this.lblAssignHint = new System.Windows.Forms.Label();
+            this.cmbReportType = new AutoCare.Helpers.DarkComboBox();
+            this.lblReportNote = new System.Windows.Forms.Label();
             this.pnlSidebar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picBrand)).BeginInit();
             this.pnlUser.SuspendLayout();
@@ -301,10 +285,9 @@
             this.pnlJobList.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvJobs)).BeginInit();
             this.pnlJobDetail.SuspendLayout();
-            this.cardPanel1.SuspendLayout();
-            this.cardPanel2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
-            this.cardPanel3.SuspendLayout();
+            this.pnlReportFilter.SuspendLayout();
+            this.pnlReportCard.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvReport)).BeginInit();
             this.pnlSvcFilter.SuspendLayout();
             this.pnlSvcList.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvServices)).BeginInit();
@@ -426,9 +409,9 @@
             // 
             // pnlMain
             // 
+            this.pnlMain.Controls.Add(this.pnlReports);
             this.pnlMain.Controls.Add(this.pnlJobs);
             this.pnlMain.Controls.Add(this.pnlParts);
-            this.pnlMain.Controls.Add(this.pnlReports);
             this.pnlMain.Controls.Add(this.pnlServices);
             this.pnlMain.Controls.Add(this.pnlMechanics);
             this.pnlMain.Controls.Add(this.pnlCustomers);
@@ -471,9 +454,8 @@
             // 
             // pnlReports
             // 
-            this.pnlReports.Controls.Add(this.cardPanel1);
-            this.pnlReports.Controls.Add(this.cardPanel2);
-            this.pnlReports.Controls.Add(this.cardPanel3);
+            this.pnlReports.Controls.Add(this.pnlReportFilter);
+            this.pnlReports.Controls.Add(this.pnlReportCard);
             this.pnlReports.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlReports.Location = new System.Drawing.Point(0, 72);
             this.pnlReports.Name = "pnlReports";
@@ -1232,339 +1214,132 @@
             this.btnCancelJob.Text = "Cancel Job";
             this.btnCancelJob.UseVisualStyleBackColor = true;
             // 
-            // cardPanel1
+            // pnlReportFilter
             // 
-            this.cardPanel1.Controls.Add(this.label1);
-            this.cardPanel1.Controls.Add(this.textBox1);
-            this.cardPanel1.Controls.Add(this.label2);
-            this.cardPanel1.Controls.Add(this.darkComboBox1);
-            this.cardPanel1.Controls.Add(this.flatButton1);
-            this.cardPanel1.Controls.Add(this.flatButton2);
-            this.cardPanel1.Location = new System.Drawing.Point(24, 20);
-            this.cardPanel1.Name = "cardPanel1";
-            this.cardPanel1.Size = new System.Drawing.Size(912, 64);
-            this.cardPanel1.TabIndex = 0;
+            this.pnlReportFilter.Controls.Add(this.cmbReportType);
+            this.pnlReportFilter.Controls.Add(this.lblReportTypeCaption);
+            this.pnlReportFilter.Controls.Add(this.lblReportPeriodCaption);
+            this.pnlReportFilter.Controls.Add(this.cmbReportPeriod);
+            this.pnlReportFilter.Controls.Add(this.btnRefreshReport);
+            this.pnlReportFilter.Controls.Add(this.btnExportReport);
+            this.pnlReportFilter.Location = new System.Drawing.Point(24, 20);
+            this.pnlReportFilter.Name = "pnlReportFilter";
+            this.pnlReportFilter.Size = new System.Drawing.Size(912, 64);
+            this.pnlReportFilter.TabIndex = 0;
             // 
-            // label1
+            // lblReportTypeCaption
             // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Bold);
-            this.label1.Location = new System.Drawing.Point(16, 8);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(57, 17);
-            this.label1.TabIndex = 0;
-            this.label1.Tag = "muted";
-            this.label1.Text = "SEARCH";
+            this.lblReportTypeCaption.AutoSize = true;
+            this.lblReportTypeCaption.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Bold);
+            this.lblReportTypeCaption.Location = new System.Drawing.Point(16, 8);
+            this.lblReportTypeCaption.Name = "lblReportTypeCaption";
+            this.lblReportTypeCaption.Size = new System.Drawing.Size(57, 17);
+            this.lblReportTypeCaption.TabIndex = 0;
+            this.lblReportTypeCaption.Tag = "muted";
+            this.lblReportTypeCaption.Text = "REPORT";
             // 
-            // textBox1
+            // lblReportPeriodCaption
             // 
-            this.textBox1.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-            this.textBox1.Location = new System.Drawing.Point(16, 26);
-            this.textBox1.MaxLength = 50;
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(300, 31);
-            this.textBox1.TabIndex = 1;
+            this.lblReportPeriodCaption.AutoSize = true;
+            this.lblReportPeriodCaption.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Bold);
+            this.lblReportPeriodCaption.Location = new System.Drawing.Point(292, 8);
+            this.lblReportPeriodCaption.Name = "lblReportPeriodCaption";
+            this.lblReportPeriodCaption.Size = new System.Drawing.Size(55, 17);
+            this.lblReportPeriodCaption.TabIndex = 2;
+            this.lblReportPeriodCaption.Tag = "muted";
+            this.lblReportPeriodCaption.Text = "PERIOD";
             // 
-            // label2
+            // cmbReportPeriod
             // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Bold);
-            this.label2.Location = new System.Drawing.Point(332, 8);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(54, 17);
-            this.label2.TabIndex = 2;
-            this.label2.Tag = "muted";
-            this.label2.Text = "STATUS";
+            this.cmbReportPeriod.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(25)))), ((int)(((byte)(30)))));
+            this.cmbReportPeriod.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            this.cmbReportPeriod.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbReportPeriod.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.cmbReportPeriod.Font = new System.Drawing.Font("Segoe UI", 10.5F);
+            this.cmbReportPeriod.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(232)))), ((int)(((byte)(235)))));
+            this.cmbReportPeriod.FormattingEnabled = true;
+            this.cmbReportPeriod.ItemHeight = 21;
+            this.cmbReportPeriod.Location = new System.Drawing.Point(292, 26);
+            this.cmbReportPeriod.Name = "cmbReportPeriod";
+            this.cmbReportPeriod.Size = new System.Drawing.Size(160, 27);
+            this.cmbReportPeriod.TabIndex = 2;
             // 
-            // darkComboBox1
+            // btnRefreshReport
             // 
-            this.darkComboBox1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(25)))), ((int)(((byte)(30)))));
-            this.darkComboBox1.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
-            this.darkComboBox1.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.darkComboBox1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.darkComboBox1.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-            this.darkComboBox1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(232)))), ((int)(((byte)(235)))));
-            this.darkComboBox1.FormattingEnabled = true;
-            this.darkComboBox1.ItemHeight = 21;
-            this.darkComboBox1.Location = new System.Drawing.Point(332, 26);
-            this.darkComboBox1.Name = "darkComboBox1";
-            this.darkComboBox1.Size = new System.Drawing.Size(160, 27);
-            this.darkComboBox1.TabIndex = 2;
+            this.btnRefreshReport.Location = new System.Drawing.Point(468, 24);
+            this.btnRefreshReport.Name = "btnRefreshReport";
+            this.btnRefreshReport.Size = new System.Drawing.Size(100, 30);
+            this.btnRefreshReport.TabIndex = 3;
+            this.btnRefreshReport.Text = "Refresh";
+            this.btnRefreshReport.UseVisualStyleBackColor = true;
             // 
-            // flatButton1
+            // btnExportReport
             // 
-            this.flatButton1.Location = new System.Drawing.Point(508, 24);
-            this.flatButton1.Name = "flatButton1";
-            this.flatButton1.Size = new System.Drawing.Size(100, 30);
-            this.flatButton1.TabIndex = 3;
-            this.flatButton1.Text = "Search";
-            this.flatButton1.UseVisualStyleBackColor = true;
+            this.btnExportReport.Location = new System.Drawing.Point(580, 24);
+            this.btnExportReport.Name = "btnExportReport";
+            this.btnExportReport.Size = new System.Drawing.Size(110, 30);
+            this.btnExportReport.TabIndex = 4;
+            this.btnExportReport.Tag = "secondary";
+            this.btnExportReport.Text = "Export CSV";
+            this.btnExportReport.UseVisualStyleBackColor = true;
             // 
-            // flatButton2
+            // pnlReportCard
             // 
-            this.flatButton2.Location = new System.Drawing.Point(620, 24);
-            this.flatButton2.Name = "flatButton2";
-            this.flatButton2.Size = new System.Drawing.Size(100, 30);
-            this.flatButton2.TabIndex = 4;
-            this.flatButton2.Tag = "secondary";
-            this.flatButton2.Text = "Reset";
-            this.flatButton2.UseVisualStyleBackColor = true;
+            this.pnlReportCard.Controls.Add(this.lblReportNote);
+            this.pnlReportCard.Controls.Add(this.lblNoReport);
+            this.pnlReportCard.Controls.Add(this.lblReportTitle);
+            this.pnlReportCard.Controls.Add(this.lblReportSummary);
+            this.pnlReportCard.Controls.Add(this.dgvReport);
+            this.pnlReportCard.Location = new System.Drawing.Point(24, 100);
+            this.pnlReportCard.Name = "pnlReportCard";
+            this.pnlReportCard.Size = new System.Drawing.Size(912, 462);
+            this.pnlReportCard.TabIndex = 2;
             // 
-            // cardPanel2
+            // lblNoReport
             // 
-            this.cardPanel2.Controls.Add(this.label3);
-            this.cardPanel2.Controls.Add(this.label4);
-            this.cardPanel2.Controls.Add(this.label5);
-            this.cardPanel2.Controls.Add(this.dataGridView1);
-            this.cardPanel2.Location = new System.Drawing.Point(24, 100);
-            this.cardPanel2.Name = "cardPanel2";
-            this.cardPanel2.Size = new System.Drawing.Size(560, 462);
-            this.cardPanel2.TabIndex = 2;
+            this.lblNoReport.Location = new System.Drawing.Point(16, 200);
+            this.lblNoReport.Name = "lblNoReport";
+            this.lblNoReport.RightToLeft = System.Windows.Forms.RightToLeft.No;
+            this.lblNoReport.Size = new System.Drawing.Size(878, 60);
+            this.lblNoReport.TabIndex = 3;
+            this.lblNoReport.Tag = "muted";
+            this.lblNoReport.Text = "No data for this period.";
+            this.lblNoReport.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblNoReport.Visible = false;
             // 
-            // label3
+            // lblReportTitle
             // 
-            this.label3.Location = new System.Drawing.Point(16, 150);
-            this.label3.Name = "label3";
-            this.label3.RightToLeft = System.Windows.Forms.RightToLeft.No;
-            this.label3.Size = new System.Drawing.Size(528, 60);
-            this.label3.TabIndex = 3;
-            this.label3.Tag = "muted";
-            this.label3.Text = "No services found.";
-            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.label3.Visible = false;
+            this.lblReportTitle.AutoSize = true;
+            this.lblReportTitle.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.lblReportTitle.Location = new System.Drawing.Point(16, 12);
+            this.lblReportTitle.Name = "lblReportTitle";
+            this.lblReportTitle.Size = new System.Drawing.Size(180, 25);
+            this.lblReportTitle.TabIndex = 0;
+            this.lblReportTitle.Text = "Revenue by Month";
             // 
-            // label4
+            // lblReportSummary
             // 
-            this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-            this.label4.Location = new System.Drawing.Point(16, 14);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(149, 25);
-            this.label4.TabIndex = 0;
-            this.label4.Text = "Service Catalog";
+            this.lblReportSummary.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblReportSummary.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblReportSummary.Location = new System.Drawing.Point(520, 14);
+            this.lblReportSummary.Name = "lblReportSummary";
+            this.lblReportSummary.Size = new System.Drawing.Size(376, 22);
+            this.lblReportSummary.TabIndex = 1;
+            this.lblReportSummary.Tag = "cyan";
+            this.lblReportSummary.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // label5
+            // dgvReport
             // 
-            this.label5.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.label5.Location = new System.Drawing.Point(444, 17);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(100, 20);
-            this.label5.TabIndex = 1;
-            this.label5.Tag = "muted";
-            this.label5.Text = "0 services";
-            this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
-            // dataGridView1
-            // 
-            this.dataGridView1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            this.dgvReport.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(1, 48);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.RowHeadersWidth = 51;
-            this.dataGridView1.RowTemplate.Height = 27;
-            this.dataGridView1.Size = new System.Drawing.Size(558, 413);
-            this.dataGridView1.TabIndex = 2;
-            // 
-            // cardPanel3
-            // 
-            this.cardPanel3.Controls.Add(this.checkBox1);
-            this.cardPanel3.Controls.Add(this.label6);
-            this.cardPanel3.Controls.Add(this.darkComboBox2);
-            this.cardPanel3.Controls.Add(this.label7);
-            this.cardPanel3.Controls.Add(this.textBox2);
-            this.cardPanel3.Controls.Add(this.textBox3);
-            this.cardPanel3.Controls.Add(this.label8);
-            this.cardPanel3.Controls.Add(this.label9);
-            this.cardPanel3.Controls.Add(this.label10);
-            this.cardPanel3.Controls.Add(this.textBox4);
-            this.cardPanel3.Controls.Add(this.label11);
-            this.cardPanel3.Controls.Add(this.label12);
-            this.cardPanel3.Controls.Add(this.flatButton3);
-            this.cardPanel3.Controls.Add(this.flatButton4);
-            this.cardPanel3.Controls.Add(this.flatButton5);
-            this.cardPanel3.Controls.Add(this.flatButton6);
-            this.cardPanel3.Location = new System.Drawing.Point(600, 100);
-            this.cardPanel3.Name = "cardPanel3";
-            this.cardPanel3.Size = new System.Drawing.Size(336, 462);
-            this.cardPanel3.TabIndex = 1;
-            // 
-            // checkBox1
-            // 
-            this.checkBox1.AutoSize = true;
-            this.checkBox1.Checked = true;
-            this.checkBox1.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.checkBox1.Location = new System.Drawing.Point(20, 276);
-            this.checkBox1.Name = "checkBox1";
-            this.checkBox1.Size = new System.Drawing.Size(204, 27);
-            this.checkBox1.TabIndex = 6;
-            this.checkBox1.Text = "Available to customers";
-            this.checkBox1.UseVisualStyleBackColor = true;
-            // 
-            // label6
-            // 
-            this.label6.AutoSize = true;
-            this.label6.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Bold);
-            this.label6.Location = new System.Drawing.Point(174, 214);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(127, 17);
-            this.label6.TabIndex = 23;
-            this.label6.Tag = "muted";
-            this.label6.Text = "ESTIMATED HOURS";
-            // 
-            // darkComboBox2
-            // 
-            this.darkComboBox2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(25)))), ((int)(((byte)(30)))));
-            this.darkComboBox2.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
-            this.darkComboBox2.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.darkComboBox2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.darkComboBox2.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-            this.darkComboBox2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(232)))), ((int)(((byte)(235)))));
-            this.darkComboBox2.FormattingEnabled = true;
-            this.darkComboBox2.ItemHeight = 21;
-            this.darkComboBox2.Location = new System.Drawing.Point(174, 232);
-            this.darkComboBox2.Name = "darkComboBox2";
-            this.darkComboBox2.Size = new System.Drawing.Size(142, 27);
-            this.darkComboBox2.TabIndex = 4;
-            // 
-            // label7
-            // 
-            this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Bold);
-            this.label7.Location = new System.Drawing.Point(20, 214);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(73, 17);
-            this.label7.TabIndex = 18;
-            this.label7.Tag = "muted";
-            this.label7.Text = "PRICE (TK)";
-            // 
-            // textBox2
-            // 
-            this.textBox2.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
-            this.textBox2.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-            this.textBox2.Location = new System.Drawing.Point(20, 232);
-            this.textBox2.MaxLength = 9;
-            this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(142, 31);
-            this.textBox2.TabIndex = 3;
-            // 
-            // textBox3
-            // 
-            this.textBox3.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
-            this.textBox3.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-            this.textBox3.Location = new System.Drawing.Point(20, 138);
-            this.textBox3.MaxLength = 300;
-            this.textBox3.Multiline = true;
-            this.textBox3.Name = "textBox3";
-            this.textBox3.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.textBox3.Size = new System.Drawing.Size(296, 66);
-            this.textBox3.TabIndex = 2;
-            // 
-            // label8
-            // 
-            this.label8.AutoSize = true;
-            this.label8.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-            this.label8.Location = new System.Drawing.Point(20, 14);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(140, 25);
-            this.label8.TabIndex = 0;
-            this.label8.Text = "Service Details";
-            // 
-            // label9
-            // 
-            this.label9.AutoSize = true;
-            this.label9.Font = new System.Drawing.Font("Segoe UI", 8.5F);
-            this.label9.Location = new System.Drawing.Point(20, 38);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(289, 20);
-            this.label9.TabIndex = 1;
-            this.label9.Tag = "muted";
-            this.label9.Text = "Select a row to edit, or fill the form to add";
-            // 
-            // label10
-            // 
-            this.label10.AutoSize = true;
-            this.label10.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Bold);
-            this.label10.Location = new System.Drawing.Point(20, 66);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(100, 17);
-            this.label10.TabIndex = 2;
-            this.label10.Tag = "muted";
-            this.label10.Text = "SERVICE NAME";
-            // 
-            // textBox4
-            // 
-            this.textBox4.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
-            this.textBox4.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-            this.textBox4.Location = new System.Drawing.Point(20, 84);
-            this.textBox4.MaxLength = 100;
-            this.textBox4.Name = "textBox4";
-            this.textBox4.Size = new System.Drawing.Size(296, 31);
-            this.textBox4.TabIndex = 1;
-            // 
-            // label11
-            // 
-            this.label11.AutoSize = true;
-            this.label11.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Bold);
-            this.label11.Location = new System.Drawing.Point(20, 120);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(92, 17);
-            this.label11.TabIndex = 4;
-            this.label11.Tag = "muted";
-            this.label11.Text = "DESCRIPTION";
-            // 
-            // label12
-            // 
-            this.label12.Font = new System.Drawing.Font("Segoe UI", 8.5F);
-            this.label12.Location = new System.Drawing.Point(20, 334);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(296, 26);
-            this.label12.TabIndex = 12;
-            this.label12.Tag = "error";
-            // 
-            // flatButton3
-            // 
-            this.flatButton3.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.flatButton3.Location = new System.Drawing.Point(20, 364);
-            this.flatButton3.Name = "flatButton3";
-            this.flatButton3.Size = new System.Drawing.Size(142, 36);
-            this.flatButton3.TabIndex = 7;
-            this.flatButton3.Text = "Add Service";
-            this.flatButton3.UseVisualStyleBackColor = true;
-            // 
-            // flatButton4
-            // 
-            this.flatButton4.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.flatButton4.Location = new System.Drawing.Point(174, 364);
-            this.flatButton4.Name = "flatButton4";
-            this.flatButton4.Size = new System.Drawing.Size(142, 36);
-            this.flatButton4.TabIndex = 8;
-            this.flatButton4.Tag = "outline";
-            this.flatButton4.Text = "Update";
-            this.flatButton4.UseVisualStyleBackColor = true;
-            // 
-            // flatButton5
-            // 
-            this.flatButton5.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.flatButton5.Location = new System.Drawing.Point(20, 406);
-            this.flatButton5.Name = "flatButton5";
-            this.flatButton5.Size = new System.Drawing.Size(142, 36);
-            this.flatButton5.TabIndex = 9;
-            this.flatButton5.Tag = "dangeroutline";
-            this.flatButton5.Text = "Delete";
-            this.flatButton5.UseVisualStyleBackColor = true;
-            // 
-            // flatButton6
-            // 
-            this.flatButton6.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.flatButton6.Location = new System.Drawing.Point(174, 406);
-            this.flatButton6.Name = "flatButton6";
-            this.flatButton6.Size = new System.Drawing.Size(142, 36);
-            this.flatButton6.TabIndex = 10;
-            this.flatButton6.Tag = "secondary";
-            this.flatButton6.Text = "Clear";
-            this.flatButton6.UseVisualStyleBackColor = true;
+            this.dgvReport.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvReport.Location = new System.Drawing.Point(1, 64);
+            this.dgvReport.Name = "dgvReport";
+            this.dgvReport.RowHeadersWidth = 51;
+            this.dgvReport.RowTemplate.Height = 27;
+            this.dgvReport.Size = new System.Drawing.Size(910, 397);
+            this.dgvReport.TabIndex = 2;
             // 
             // pnlSvcFilter
             // 
@@ -3166,6 +2941,30 @@
             this.lblAssignHint.Tag = "muted";
             this.lblAssignHint.Text = "A mechanic must be active, not on leave, and have fewer than 3 active jobs.";
             // 
+            // cmbReportType
+            // 
+            this.cmbReportType.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(25)))), ((int)(((byte)(30)))));
+            this.cmbReportType.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            this.cmbReportType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbReportType.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.cmbReportType.Font = new System.Drawing.Font("Segoe UI", 10.5F);
+            this.cmbReportType.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(232)))), ((int)(((byte)(235)))));
+            this.cmbReportType.FormattingEnabled = true;
+            this.cmbReportType.ItemHeight = 21;
+            this.cmbReportType.Location = new System.Drawing.Point(16, 26);
+            this.cmbReportType.Name = "cmbReportType";
+            this.cmbReportType.Size = new System.Drawing.Size(260, 27);
+            this.cmbReportType.TabIndex = 5;
+            // 
+            // lblReportNote
+            // 
+            this.lblReportNote.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this.lblReportNote.Location = new System.Drawing.Point(16, 34);
+            this.lblReportNote.Name = "lblReportNote";
+            this.lblReportNote.Size = new System.Drawing.Size(500, 18);
+            this.lblReportNote.TabIndex = 4;
+            this.lblReportNote.Tag = "muted";
+            // 
             // AdminForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 23F);
@@ -3213,13 +3012,11 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvJobs)).EndInit();
             this.pnlJobDetail.ResumeLayout(false);
             this.pnlJobDetail.PerformLayout();
-            this.cardPanel1.ResumeLayout(false);
-            this.cardPanel1.PerformLayout();
-            this.cardPanel2.ResumeLayout(false);
-            this.cardPanel2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
-            this.cardPanel3.ResumeLayout(false);
-            this.cardPanel3.PerformLayout();
+            this.pnlReportFilter.ResumeLayout(false);
+            this.pnlReportFilter.PerformLayout();
+            this.pnlReportCard.ResumeLayout(false);
+            this.pnlReportCard.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvReport)).EndInit();
             this.pnlSvcFilter.ResumeLayout(false);
             this.pnlSvcFilter.PerformLayout();
             this.pnlSvcList.ResumeLayout(false);
@@ -3464,35 +3261,17 @@
         private Helpers.FlatButton btnAssignJob;
         private Helpers.FlatButton btnCancelJob;
         private System.Windows.Forms.Panel pnlReports;
-        private Helpers.CardPanel cardPanel1;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.TextBox textBox1;
-        private System.Windows.Forms.Label label2;
-        private Helpers.DarkComboBox darkComboBox1;
-        private Helpers.FlatButton flatButton1;
-        private Helpers.FlatButton flatButton2;
-        private Helpers.CardPanel cardPanel2;
-        private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.DataGridView dataGridView1;
-        private Helpers.CardPanel cardPanel3;
-        private System.Windows.Forms.CheckBox checkBox1;
-        private System.Windows.Forms.Label label6;
-        private Helpers.DarkComboBox darkComboBox2;
-        private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.TextBox textBox2;
-        private System.Windows.Forms.TextBox textBox3;
-        private System.Windows.Forms.Label label8;
-        private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.Label label10;
-        private System.Windows.Forms.TextBox textBox4;
-        private System.Windows.Forms.Label label11;
-        private System.Windows.Forms.Label label12;
-        private Helpers.FlatButton flatButton3;
-        private Helpers.FlatButton flatButton4;
-        private Helpers.FlatButton flatButton5;
-        private Helpers.FlatButton flatButton6;
+        private Helpers.CardPanel pnlReportFilter;
+        private System.Windows.Forms.Label lblReportTypeCaption;
+        private System.Windows.Forms.Label lblReportPeriodCaption;
+        private Helpers.DarkComboBox cmbReportPeriod;
+        private Helpers.FlatButton btnRefreshReport;
+        private Helpers.FlatButton btnExportReport;
+        private Helpers.CardPanel pnlReportCard;
+        private System.Windows.Forms.Label lblNoReport;
+        private System.Windows.Forms.Label lblReportTitle;
+        private System.Windows.Forms.Label lblReportSummary;
+        private System.Windows.Forms.DataGridView dgvReport;
         private System.Windows.Forms.Label lblPartSearchCaption;
         private System.Windows.Forms.TextBox txtPartRestock;
         private System.Windows.Forms.Label lblPartRestockCaption;
@@ -3504,5 +3283,7 @@
         private System.Windows.Forms.Label lblAssignHint;
         private Helpers.DarkComboBox cmbAssignMech;
         private System.Windows.Forms.Label lblJobInfo;
+        private Helpers.DarkComboBox cmbReportType;
+        private System.Windows.Forms.Label lblReportNote;
     }
 }

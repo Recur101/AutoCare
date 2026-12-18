@@ -70,7 +70,7 @@ namespace AutoCare.Forms
             InitializeServicesPage();
             InitializePartsPage();
             InitializeJobsPage();
-            //InitializeReportsPage();
+            InitializeReportsPage();
             //InitializeAccountPage();
             ApplyUserHeader();
             RefreshDashboardStats();

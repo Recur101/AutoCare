@@ -72,6 +72,9 @@
     <Compile Include="Forms\AdminForm.Parts.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Forms\AdminForm.Reports.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Forms\AdminForm.Services.cs">
       <SubType>Form</SubType>
     </Compile>
