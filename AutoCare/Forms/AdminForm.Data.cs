@@ -19,6 +19,7 @@ namespace AutoCare.Forms
         private DataTable partTable;
         private DataTable jobTable;
         private DataTable paymentTable;
+        private DataTable jobPartTable;
 
         private int focusJobId = -1;
         private bool focusPending = false;
@@ -153,6 +154,16 @@ namespace AutoCare.Forms
             paymentTable.Rows.Add(4, 10, 1500m, "MOBILE_BANKING", new DateTime(2026, 10, 3));
             paymentTable.Rows.Add(5, 11, 1500m, "CARD", new DateTime(2026, 10, 22));
             paymentTable.Rows.Add(6, 12, 1500m, "CASH", new DateTime(2026, 9, 10));
+
+            jobPartTable = new DataTable();
+            jobPartTable.Columns.Add("JobID", typeof(int));
+            jobPartTable.Columns.Add("Part", typeof(string));
+            jobPartTable.Columns.Add("Quantity", typeof(int));
+            jobPartTable.Columns.Add("UnitPrice", typeof(decimal));
+
+            jobPartTable.Rows.Add(1, "Oil Filter", 1, 300m);
+            jobPartTable.Rows.Add(2, "Brake Pad Set", 1, 700m);
+            jobPartTable.Rows.Add(6, "Air Filter", 1, 450m);
         }
 
         private void ApplyUserHeader()

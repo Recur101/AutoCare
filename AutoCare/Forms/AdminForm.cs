@@ -67,6 +67,11 @@ namespace AutoCare.Forms
             InitializeAdminData();
             InitializeMechanicsPage();
             InitializeCustomersPage();
+            InitializeServicesPage();
+            InitializePartsPage();
+            InitializeJobsPage();
+            //InitializeReportsPage();
+            //InitializeAccountPage();
             ApplyUserHeader();
             RefreshDashboardStats();
             ShowPage(0);
