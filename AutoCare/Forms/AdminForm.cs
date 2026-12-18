@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Windows.Forms;
 using AutoCare.Helpers;
+using AutoCare.Models;
 
 namespace AutoCare.Forms
 {
@@ -10,9 +11,16 @@ namespace AutoCare.Forms
         private Button[] menu;
         private string[] titles;
         private string[] subtitles;
+        private readonly User currentUser;
 
-        public AdminForm()
+        public AdminForm() : this(null)
         {
+        }
+
+        public AdminForm(User user)
+        {
+            currentUser = user;
+
             InitializeComponent();
             ThemeHelper.Apply(this);
 
@@ -87,7 +95,6 @@ namespace AutoCare.Forms
         private void Menu_Click(object sender, EventArgs e)
         {
             int index = Array.IndexOf(menu, sender);
-
             if (index >= 0)
             {
                 ShowPage(index);

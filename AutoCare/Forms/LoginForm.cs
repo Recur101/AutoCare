@@ -1,12 +1,16 @@
 ﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
+using AutoCare.Data;
 using AutoCare.Helpers;
+using AutoCare.Models;
 
 namespace AutoCare.Forms
 {
     public partial class LoginForm : Form
     {
+        private readonly UserData userData = new UserData();
+
         public LoginForm()
         {
             InitializeComponent();
@@ -38,32 +42,32 @@ namespace AutoCare.Forms
                 return;
             }
 
-            Form next = GetTemporaryForm(email);
-
-            if (next == null)
+            try
             {
-                ShowError("For now, use admin, mechanic or customer as the email.", txtEmail);
-                return;
+                bool isInactive;
+                User user = userData.Login(email, password, out isInactive);
+
+                if (isInactive)
+                {
+                    ShowError("This account is deactivated. Contact the administrator.", txtEmail);
+                    return;
+                }
+
+                if (user == null)
+                {
+                    ShowError("Invalid email or password.", txtPassword);
+                    return;
+                }
+
+                Form next = user.CreateDashboard();
+                lblError.Text = "";
+                Hide();
+                next.FormClosed += NextForm_FormClosed;
+                next.Show();
             }
-
-            lblError.Text = "";
-            Hide();
-            next.FormClosed += NextForm_FormClosed;
-            next.Show();
-        }
-
-        private Form GetTemporaryForm(string email)
-        {
-            switch (email.ToLower())
+            catch (Exception ex)
             {
-                case "admin":
-                    return new AdminForm();
-                case "mechanic":
-                    return new MechanicForm();
-                case "customer":
-                    return new CustomerForm();
-                default:
-                    return null;
+                ShowError("Database error: " + ex.Message, txtEmail);
             }
         }
 

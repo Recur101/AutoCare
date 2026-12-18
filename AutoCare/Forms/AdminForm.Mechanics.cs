@@ -9,7 +9,6 @@ namespace AutoCare.Forms
     {
         private DataView mechView;
         private int selectedMechId = -1;
-        private int nextMechanicId = 6;
 
         private void InitializeMechanicsPage()
         {
@@ -358,19 +357,23 @@ namespace AutoCare.Forms
             }
 
             string name = txtMechName.Text.Trim();
+            string email = txtMechEmail.Text.Trim();
+            string phone = txtMechPhone.Text.Trim();
+            string spec = txtMechSpec.Text.Trim();
+            int exp = int.Parse(cmbMechExp.SelectedItem.ToString());
+            int newId;
 
-            mechanicTable.Rows.Add(
-                nextMechanicId,
-                name,
-                txtMechEmail.Text.Trim(),
-                txtMechPhone.Text.Trim(),
-                txtMechSpec.Text.Trim(),
-                int.Parse(cmbMechExp.SelectedItem.ToString()),
-                "AVAILABLE",
-                true,
-                0);
+            try
+            {
+                newId = adminData.AddMechanic(name, email, phone, spec, exp, txtMechPw.Text);
+            }
+            catch (Exception ex)
+            {
+                ShowMessage(lblMechMessage, "Database error: " + ex.Message, true);
+                return;
+            }
 
-            nextMechanicId++;
+            mechanicTable.Rows.Add(newId, name, email, phone, spec, exp, "AVAILABLE", true, 0);
             ClearMechanicForm();
             RefreshDashboardStats();
             RefreshMechanicCount();
@@ -393,12 +396,26 @@ namespace AutoCare.Forms
                 return;
             }
 
-            DataRow row = FindMechanicRow(selectedMechId);
+            string name = txtMechName.Text.Trim();
+            string phone = txtMechPhone.Text.Trim();
+            string spec = txtMechSpec.Text.Trim();
+            int exp = int.Parse(cmbMechExp.SelectedItem.ToString());
 
-            row["Name"] = txtMechName.Text.Trim();
-            row["Phone"] = txtMechPhone.Text.Trim();
-            row["Specialization"] = txtMechSpec.Text.Trim();
-            row["Experience"] = int.Parse(cmbMechExp.SelectedItem.ToString());
+            try
+            {
+                adminData.UpdateMechanic(selectedMechId, name, phone, spec, exp);
+            }
+            catch (Exception ex)
+            {
+                ShowMessage(lblMechMessage, "Database error: " + ex.Message, true);
+                return;
+            }
+
+            DataRow row = FindMechanicRow(selectedMechId);
+            row["Name"] = name;
+            row["Phone"] = phone;
+            row["Specialization"] = spec;
+            row["Experience"] = exp;
 
             RefreshDashboardStats();
             ShowMessage(lblMechMessage, "Mechanic updated.", false);
@@ -436,6 +453,16 @@ namespace AutoCare.Forms
                 {
                     return;
                 }
+            }
+
+            try
+            {
+                adminData.SetUserActive(selectedMechId, !isActive);
+            }
+            catch (Exception ex)
+            {
+                ShowMessage(lblMechMessage, "Database error: " + ex.Message, true);
+                return;
             }
 
             row["IsActive"] = !isActive;

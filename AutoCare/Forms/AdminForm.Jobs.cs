@@ -389,6 +389,16 @@ namespace AutoCare.Forms
 
             bool reassign = status == "ASSIGNED";
 
+            try
+            {
+                adminData.AssignMechanic(jobId, mechId, adminId, reassign);
+            }
+            catch (Exception ex)
+            {
+                ShowMessage(lblJobMessage, "Database error: " + ex.Message, true);
+                return;
+            }
+
             job["MechanicID"] = mechId;
             job["Mechanic"] = name;
             job["Status"] = "ASSIGNED";
@@ -428,6 +438,16 @@ namespace AutoCare.Forms
 
             if (answer != DialogResult.Yes)
             {
+                return;
+            }
+
+            try
+            {
+                adminData.CancelJob(jobId, adminId);
+            }
+            catch (Exception ex)
+            {
+                ShowMessage(lblJobMessage, "Database error: " + ex.Message, true);
                 return;
             }
 

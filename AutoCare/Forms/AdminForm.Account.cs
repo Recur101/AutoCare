@@ -111,6 +111,16 @@ namespace AutoCare.Forms
                 return;
             }
 
+            try
+            {
+                userData.UpdateProfile(adminId, name, phone);
+            }
+            catch (Exception ex)
+            {
+                ShowMessage(lblProfileMessage, "Database error: " + ex.Message, true);
+                return;
+            }
+
             adminName = name;
             adminPhone = phone;
 
@@ -147,7 +157,18 @@ namespace AutoCare.Forms
                 return;
             }
 
-            if (current != adminPassword)
+            bool matches;
+            try
+            {
+                matches = userData.CheckPassword(adminId, current);
+            }
+            catch (Exception ex)
+            {
+                ShowMessage(lblPasswordMessage, "Database error: " + ex.Message, true);
+                return;
+            }
+
+            if (!matches)
             {
                 txtCurrentPw.Focus();
                 ShowMessage(lblPasswordMessage, "The current password is incorrect.", true);
@@ -175,7 +196,15 @@ namespace AutoCare.Forms
                 return;
             }
 
-            adminPassword = newPassword;
+            try
+            {
+                userData.ChangePassword(adminId, newPassword);
+            }
+            catch (Exception ex)
+            {
+                ShowMessage(lblPasswordMessage, "Database error: " + ex.Message, true);
+                return;
+            }
             txtCurrentPw.Clear();
             txtNewPw.Clear();
             txtConfirmPw.Clear();

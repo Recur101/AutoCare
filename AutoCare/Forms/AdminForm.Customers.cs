@@ -285,6 +285,16 @@ namespace AutoCare.Forms
                 }
             }
 
+            try
+            {
+                adminData.SetUserActive(id, !active);
+            }
+            catch (Exception ex)
+            {
+                ShowMessage(lblCustMessage, "Database error: " + ex.Message, true);
+                return;
+            }
+
             row["IsActive"] = !active;
             RefreshDashboardStats();
             RefreshCustomerCount();

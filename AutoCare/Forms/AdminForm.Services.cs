@@ -10,7 +10,6 @@ namespace AutoCare.Forms
     {
         private DataView svcView;
         private int selectedSvcId = -1;
-        private int nextServiceId = 8;
 
         private void InitializeServicesPage()
         {
@@ -359,16 +358,20 @@ namespace AutoCare.Forms
             TryParsePrice(txtSvcPrice.Text, out price);
             decimal hours = decimal.Parse(cmbSvcHours.SelectedItem.ToString(), CultureInfo.InvariantCulture);
             string name = txtSvcName.Text.Trim();
+            string desc = txtSvcDesc.Text.Trim();
+            int newId;
 
-            serviceTable.Rows.Add(
-                nextServiceId,
-                name,
-                txtSvcDesc.Text.Trim(),
-                hours,
-                price,
-                chkSvcAvailable.Checked);
+            try
+            {
+                newId = adminData.AddService(name, desc, hours, price, chkSvcAvailable.Checked);
+            }
+            catch (Exception ex)
+            {
+                ShowMessage(lblSvcMessage, "Database error: " + ex.Message, true);
+                return;
+            }
 
-            nextServiceId++;
+            serviceTable.Rows.Add(newId, name, desc, hours, price, chkSvcAvailable.Checked);
             ClearServiceForm();
             RefreshServiceCount();
             ShowMessage(lblSvcMessage, name + " added to the catalog.", false);
@@ -395,11 +398,22 @@ namespace AutoCare.Forms
             decimal hours = decimal.Parse(cmbSvcHours.SelectedItem.ToString(), CultureInfo.InvariantCulture);
             string newName = txtSvcName.Text.Trim();
 
+            string desc = txtSvcDesc.Text.Trim();
+            try
+            {
+                adminData.UpdateService(selectedSvcId, newName, desc, hours, price, chkSvcAvailable.Checked);
+            }
+            catch (Exception ex)
+            {
+                ShowMessage(lblSvcMessage, "Database error: " + ex.Message, true);
+                return;
+            }
+
             DataRow row = FindServiceRow(selectedSvcId);
             string oldName = row["Service"].ToString();
 
             row["Service"] = newName;
-            row["Description"] = txtSvcDesc.Text.Trim();
+            row["Description"] = desc;
             row["Hours"] = hours;
             row["Price"] = price;
             row["IsAvailable"] = chkSvcAvailable.Checked;
@@ -445,6 +459,16 @@ namespace AutoCare.Forms
 
             if (answer != DialogResult.Yes)
             {
+                return;
+            }
+
+            try
+            {
+                adminData.DeleteService(selectedSvcId);
+            }
+            catch (Exception ex)
+            {
+                ShowMessage(lblSvcMessage, "Database error: " + ex.Message, true);
                 return;
             }
 

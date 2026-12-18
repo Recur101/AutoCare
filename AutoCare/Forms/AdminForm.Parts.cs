@@ -10,7 +10,6 @@ namespace AutoCare.Forms
     {
         private DataView partView;
         private int selectedPartId = -1;
-        private int nextPartId = 8;
 
         private void InitializePartsPage()
         {
@@ -340,16 +339,22 @@ namespace AutoCare.Forms
             decimal price;
             TryParsePrice(txtPartPrice.Text, out price);
             string name = txtPartName.Text.Trim();
+            string desc = txtPartDesc.Text.Trim();
+            int stock = int.Parse(txtPartStock.Text.Trim());
+            int reorder = int.Parse(txtPartReorder.Text.Trim());
+            int newId;
 
-            partTable.Rows.Add(
-                nextPartId,
-                name,
-                txtPartDesc.Text.Trim(),
-                price,
-                int.Parse(txtPartStock.Text.Trim()),
-                int.Parse(txtPartReorder.Text.Trim()));
+            try
+            {
+                newId = adminData.AddPart(name, desc, price, stock, reorder, adminId);
+            }
+            catch (Exception ex)
+            {
+                ShowMessage(lblPartMessage, "Database error: " + ex.Message, true);
+                return;
+            }
 
-            nextPartId++;
+            partTable.Rows.Add(newId, name, desc, price, stock, reorder);
             ClearPartForm();
             RefreshDashboardStats();
             RefreshPartCount();
@@ -376,13 +381,26 @@ namespace AutoCare.Forms
             TryParsePrice(txtPartPrice.Text, out price);
             string newName = txtPartName.Text.Trim();
 
+            string desc = txtPartDesc.Text.Trim();
+            int reorder = int.Parse(txtPartReorder.Text.Trim());
+
+            try
+            {
+                adminData.UpdatePart(selectedPartId, newName, desc, price, reorder);
+            }
+            catch (Exception ex)
+            {
+                ShowMessage(lblPartMessage, "Database error: " + ex.Message, true);
+                return;
+            }
+
             DataRow row = FindPartRow(selectedPartId);
             string oldName = row["Part"].ToString();
 
             row["Part"] = newName;
-            row["Description"] = txtPartDesc.Text.Trim();
+            row["Description"] = desc;
             row["Price"] = price;
-            row["ReorderLevel"] = int.Parse(txtPartReorder.Text.Trim());
+            row["ReorderLevel"] = reorder;
 
             if (oldName != newName)
             {
@@ -424,8 +442,18 @@ namespace AutoCare.Forms
                 return;
             }
 
+            int newStock;
+            try
+            {
+                newStock = adminData.RestockPart(selectedPartId, quantity, adminId);
+            }
+            catch (Exception ex)
+            {
+                ShowMessage(lblPartMessage, "Database error: " + ex.Message, true);
+                return;
+            }
+
             DataRow row = FindPartRow(selectedPartId);
-            int newStock = (int)row["Stock"] + quantity;
             row["Stock"] = newStock;
 
             txtPartStock.Text = newStock.ToString();
@@ -460,6 +488,16 @@ namespace AutoCare.Forms
 
             if (answer != DialogResult.Yes)
             {
+                return;
+            }
+
+            try
+            {
+                adminData.DeletePart(selectedPartId);
+            }
+            catch (Exception ex)
+            {
+                ShowMessage(lblPartMessage, "Database error: " + ex.Message, true);
                 return;
             }
 
