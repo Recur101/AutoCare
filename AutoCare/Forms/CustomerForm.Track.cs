@@ -283,7 +283,16 @@ namespace AutoCare.Forms
                 return;
             }
 
-            row["Status"] = "CANCELLED";
+            bool cancelled = customerData.CancelJob(jobId);
+            ReloadJobs();
+            SelectGridRow(dgvTrack, jobId);
+
+            if (!cancelled)
+            {
+                ShowMessage(lblTrackMessage, "The workshop already started this job, so it cannot be cancelled.", true);
+                return;
+            }
+
             RefreshDashboardStats();
             RefreshTrackDetail();
             ShowMessage(lblTrackMessage, "Request #" + jobId + " cancelled.", false);

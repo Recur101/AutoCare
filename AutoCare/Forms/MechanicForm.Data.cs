@@ -31,11 +31,7 @@ namespace AutoCare.Forms
             jobTable.Columns.Add("ServicePrice", typeof(decimal));
             jobTable.Columns.Add("Total", typeof(decimal));
 
-            jobTable.Rows.Add(1, "Karim Uddin", "DHA-1234", "Toyota Axio", "Oil Change", "IN_PROGRESS", new DateTime(2026, 12, 8), DBNull.Value, 1200m, 0m);
-            jobTable.Rows.Add(2, "Karim Uddin", "CTG-5678", "Honda Civic", "Brake Check", "COMPLETED", new DateTime(2026, 12, 1), new DateTime(2026, 12, 2), 800m, 0m);
-            jobTable.Rows.Add(5, "Nadia Rahman", "DHK-4521", "Nissan Sunny", "AC Service", "ASSIGNED", new DateTime(2026, 12, 11), DBNull.Value, 1800m, 0m);
-            jobTable.Rows.Add(6, "Tanvir Ahmed", "DHA-3380", "Honda CR-V", "Engine Tune-up", "PAID", new DateTime(2026, 11, 25), new DateTime(2026, 11, 26), 2500m, 0m);
-            jobTable.Rows.Add(7, "Imran Hossain", "CTG-7712", "Suzuki Gixxer", "Tire Rotation", "PAID", new DateTime(2026, 11, 18), new DateTime(2026, 11, 18), 600m, 0m);
+            mechanicData.LoadJobs(jobTable);
 
             partTable = new DataTable();
             partTable.Columns.Add("PartID", typeof(int));
@@ -43,12 +39,7 @@ namespace AutoCare.Forms
             partTable.Columns.Add("Price", typeof(decimal));
             partTable.Columns.Add("Stock", typeof(int));
 
-            partTable.Rows.Add(1, "Oil Filter", 300m, 20);
-            partTable.Rows.Add(2, "Brake Pad Set", 700m, 8);
-            partTable.Rows.Add(3, "Air Filter", 450m, 12);
-            partTable.Rows.Add(4, "Spark Plug Set", 650m, 15);
-            partTable.Rows.Add(5, "AC Gas Refill", 900m, 6);
-            partTable.Rows.Add(6, "Wiper Blade", 350m, 3);
+            mechanicData.LoadParts(partTable);
 
             jobPartTable = new DataTable();
             jobPartTable.Columns.Add("JobID", typeof(int));
@@ -57,26 +48,7 @@ namespace AutoCare.Forms
             jobPartTable.Columns.Add("UnitPrice", typeof(decimal));
             jobPartTable.Columns.Add("LineTotal", typeof(decimal), "Quantity * UnitPrice");
 
-            jobPartTable.Rows.Add(1, "Oil Filter", 1, 300m);
-            jobPartTable.Rows.Add(2, "Brake Pad Set", 1, 700m);
-            jobPartTable.Rows.Add(6, "Air Filter", 1, 450m);
-
-            foreach (DataRow row in jobTable.Rows)
-            {
-                RecalculateTotal(row);
-            }
-        }
-
-        private decimal PartsTotal(int jobId)
-        {
-            object sum = jobPartTable.Compute("SUM(LineTotal)", "JobID = " + jobId);
-
-            if (sum == null || sum == DBNull.Value)
-            {
-                return 0m;
-            }
-
-            return Convert.ToDecimal(sum);
+            mechanicData.LoadJobParts(jobPartTable);
         }
 
         private int PartsCount(int jobId)
@@ -89,11 +61,6 @@ namespace AutoCare.Forms
             }
 
             return Convert.ToInt32(sum);
-        }
-
-        private void RecalculateTotal(DataRow job)
-        {
-            job["Total"] = (decimal)job["ServicePrice"] + PartsTotal((int)job["JobID"]);
         }
 
         private int ActiveJobCount()

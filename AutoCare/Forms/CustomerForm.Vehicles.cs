@@ -4,6 +4,7 @@ using System.Text;
 using System.Windows.Forms;
 using AutoCare.Enums;
 using AutoCare.Helpers;
+using AutoCare.Models;
 
 namespace AutoCare.Forms
 {
@@ -11,7 +12,6 @@ namespace AutoCare.Forms
     {
         private DataTable vehicleTable;
         private int selectedVehicleId = -1;
-        private int nextVehicleId = 4;
 
         private void InitializeVehiclesPage()
         {
@@ -23,9 +23,7 @@ namespace AutoCare.Forms
             vehicleTable.Columns.Add("Model", typeof(string));
             vehicleTable.Columns.Add("Year", typeof(int));
 
-            vehicleTable.Rows.Add(1, "DHA-1234", "CAR", "Toyota", "Axio", 2018);
-            vehicleTable.Rows.Add(2, "CTG-5678", "CAR", "Honda", "Civic", 2020);
-            vehicleTable.Rows.Add(3, "DHA-9001", "MOTORCYCLE", "Yamaha", "FZ", 2021);
+            customerData.LoadVehicles(vehicleTable);
 
             string[] typeNames = Enum.GetNames(typeof(VehicleType));
 
@@ -64,6 +62,7 @@ namespace AutoCare.Forms
 
             pnlVehicles.Resize += pnlVehicles_Resize;
             dgvVehicles.VisibleChanged += dgvVehicles_VisibleChanged;
+            dgvVehicles.KeyUp += dgvVehicles_KeyUp;
 
             LayoutVehiclesPage();
 
@@ -110,7 +109,7 @@ namespace AutoCare.Forms
 
         private void dgvVehicles_VisibleChanged(object sender, EventArgs e)
         {
-            if (dgvVehicles.Visible && selectedVehicleId < 0)
+            if (dgvVehicles.Visible && selectedVehicleId < 0 && IsHandleCreated)
             {
                 BeginInvoke(new MethodInvoker(ClearVehicleSelection));
             }
@@ -219,6 +218,28 @@ namespace AutoCare.Forms
             lblVehicleMessage.Text = "";
         }
 
+        private void dgvVehicles_KeyUp(object sender, KeyEventArgs e)
+        {
+            bool arrow = e.KeyCode == Keys.Up || e.KeyCode == Keys.Down;
+
+            if (arrow && dgvVehicles.CurrentRow != null)
+            {
+                dgvVehicles_CellClick(dgvVehicles, new DataGridViewCellEventArgs(0, dgvVehicles.CurrentRow.Index));
+            }
+        }
+
+        private Vehicle ReadVehicleForm()
+        {
+            Vehicle vehicle = new Vehicle();
+            vehicle.VehicleId = selectedVehicleId;
+            vehicle.Registration = txtReg.Text.Trim().ToUpper();
+            vehicle.VehicleType = cmbType.SelectedItem.ToString();
+            vehicle.Brand = txtBrand.Text.Trim();
+            vehicle.Model = txtModel.Text.Trim();
+            vehicle.VehicleYear = int.Parse(cmbYear.SelectedItem.ToString());
+            return vehicle;
+        }
+
         private void dgvVehicles_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
             if (e.ColumnIndex >= 0 && dgvVehicles.Columns[e.ColumnIndex].Name == "Registration")
@@ -237,15 +258,8 @@ namespace AutoCare.Forms
                 return;
             }
 
-            vehicleTable.Rows.Add(
-                nextVehicleId,
-                txtReg.Text.Trim().ToUpper(),
-                cmbType.SelectedItem.ToString(),
-                txtBrand.Text.Trim(),
-                txtModel.Text.Trim(),
-                int.Parse(cmbYear.SelectedItem.ToString()));
-
-            nextVehicleId++;
+            customerData.AddVehicle(ReadVehicleForm());
+            customerData.LoadVehicles(vehicleTable);
             ClearVehicleForm();
             RefreshVehicleCount();
             ShowVehicleMessage("Vehicle added.", false);
@@ -267,6 +281,8 @@ namespace AutoCare.Forms
                 return;
             }
 
+            customerData.UpdateVehicle(ReadVehicleForm());
+
             DataRow row = FindVehicleRow(selectedVehicleId);
 
             row["Registration"] = txtReg.Text.Trim().ToUpper();
@@ -287,14 +303,16 @@ namespace AutoCare.Forms
                 return;
             }
 
-            if (VehicleHasJobs(txtReg.Text.Trim()))
+            if (customerData.VehicleHasJobs(selectedVehicleId))
             {
                 ShowVehicleMessage("This vehicle has repair jobs and cannot be deleted.", true);
                 return;
             }
 
+            DataRow row = FindVehicleRow(selectedVehicleId);
+
             DialogResult answer = MessageBox.Show(
-                "Delete vehicle " + txtReg.Text + "?",
+                "Delete vehicle " + row["Registration"] + "?",
                 "AutoCare",
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Warning);
@@ -304,7 +322,7 @@ namespace AutoCare.Forms
                 return;
             }
 
-            DataRow row = FindVehicleRow(selectedVehicleId);
+            customerData.DeleteVehicle(selectedVehicleId);
             vehicleTable.Rows.Remove(row);
 
             ClearVehicleForm();
@@ -372,27 +390,13 @@ namespace AutoCare.Forms
                 return "Select the model year.";
             }
 
-            if (RegistrationExists(reg, ignoreId))
+            if (customerData.RegistrationExists(reg.ToUpper(), ignoreId))
             {
                 txtReg.Focus();
                 return "This registration number is already registered.";
             }
 
             return "";
-        }
-
-        private bool RegistrationExists(string reg, int ignoreId)
-        {
-            foreach (DataRow row in vehicleTable.Rows)
-            {
-                if ((int)row["ID"] != ignoreId &&
-                    string.Equals(row["Registration"].ToString(), reg, StringComparison.OrdinalIgnoreCase))
-                {
-                    return true;
-                }
-            }
-
-            return false;
         }
 
         private DataRow FindVehicleRow(int id)

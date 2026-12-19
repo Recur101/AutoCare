@@ -6,12 +6,6 @@ namespace AutoCare.Forms
 {
     public partial class CustomerForm
     {
-        private string profileName = "Karim Uddin";
-        private string profileEmail = "karim@mail.com";
-        private string profilePhone = "01712345678";
-        private string profileAddress = "House 12, Road 5, Dhanmondi, Dhaka";
-        private string profilePassword = "karim1234";
-
         private void InitializeProfilePage()
         {
             txtProfEmail.ReadOnly = true;
@@ -56,18 +50,18 @@ namespace AutoCare.Forms
 
         private void LoadProfileFields()
         {
-            txtProfName.Text = profileName;
-            txtProfEmail.Text = profileEmail;
-            txtProfPhone.Text = profilePhone;
-            txtProfAddress.Text = profileAddress;
+            txtProfName.Text = currentUser.FullName;
+            txtProfEmail.Text = currentUser.Email;
+            txtProfPhone.Text = currentUser.Phone;
+            txtProfAddress.Text = currentUser.Address;
             lblProfileMessage.Text = "";
         }
 
         private void ApplyUserHeader()
         {
-            lblUserName.Text = profileName;
-            lblUserEmail.Text = profileEmail;
-            lblStatus.Text = "User: " + profileName + "  |  Role: Customer  |  Database: AutoCareDB";
+            lblUserName.Text = currentUser.FullName;
+            lblUserEmail.Text = currentUser.Email;
+            lblStatus.Text = "User: " + currentUser.FullName + "  |  Role: Customer  |  Database: AutoCareDB";
         }
 
         private void txtProfPhone_KeyPress(object sender, KeyPressEventArgs e)
@@ -119,14 +113,13 @@ namespace AutoCare.Forms
                 return;
             }
 
-            profileName = name;
-            profilePhone = phone;
-            profileAddress = address;
+            userData.UpdateProfile(currentUser.UserId, name, phone, address);
 
-            txtProfName.Text = profileName;
-            txtProfPhone.Text = profilePhone;
-            txtProfAddress.Text = profileAddress;
+            currentUser.FullName = name;
+            currentUser.Phone = phone;
+            currentUser.Address = address;
 
+            LoadProfileFields();
             ApplyUserHeader();
             ShowMessage(lblProfileMessage, "Profile updated.", false);
         }
@@ -157,7 +150,7 @@ namespace AutoCare.Forms
                 return;
             }
 
-            if (current != profilePassword)
+            if (!userData.CheckPassword(currentUser.UserId, current))
             {
                 txtCurrentPw.Focus();
                 ShowMessage(lblPasswordMessage, "The current password is incorrect.", true);
@@ -185,7 +178,7 @@ namespace AutoCare.Forms
                 return;
             }
 
-            profilePassword = newPassword;
+            userData.ChangePassword(currentUser.UserId, newPassword);
             txtCurrentPw.Clear();
             txtNewPw.Clear();
             txtConfirmPw.Clear();

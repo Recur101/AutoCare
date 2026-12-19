@@ -132,7 +132,7 @@ namespace AutoCare.Forms
 
         private void dgvServices_VisibleChanged(object sender, EventArgs e)
         {
-            if (dgvServices.Visible && selectedSvcId < 0)
+            if (dgvServices.Visible && selectedSvcId < 0 && IsHandleCreated)
             {
                 BeginInvoke(new MethodInvoker(ClearSvcSelection));
             }

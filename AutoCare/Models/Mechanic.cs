@@ -11,7 +11,7 @@ namespace AutoCare.Models
 
         public override Form CreateDashboard()
         {
-            return new MechanicForm();
+            return new MechanicForm(this);
         }
     }
 }

@@ -342,13 +342,16 @@ namespace AutoCare.Forms
                 return;
             }
 
-            int receipt = nextPaymentId;
-            paymentTable.Rows.Add(receipt, jobId, remaining, method, DateTime.Now);
-            nextPaymentId++;
-            job["Status"] = "PAID";
+            int receipt = customerData.PayJob(jobId, method, reference);
+            ReloadJobs();
+
+            if (receipt == 0)
+            {
+                ShowMessage(lblPayMessage, "This job cannot be paid any more. The list has been refreshed.", true);
+                return;
+            }
 
             RefreshDashboardStats();
-            RefreshInvoiceCount();
             SelectGridRow(dgvInvoices, jobId);
 
             cmbPayMethod.SelectedIndex = -1;

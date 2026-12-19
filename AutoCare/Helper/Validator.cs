@@ -11,20 +11,32 @@ namespace AutoCare.Helpers
 
         public static bool IsValidName(string text)
         {
-            if (IsEmpty(text) || text.Trim().Length < 3)
+            if (IsEmpty(text))
             {
                 return false;
             }
 
+            int letters = 0;
+
             foreach (char c in text)
             {
-                if (!char.IsLetter(c) && c != ' ' && c != '.' && c != '-' && c != '\'')
+                if (char.IsLetter(c))
+                {
+                    letters++;
+                }
+
+                if (char.IsDigit(c) || char.IsSymbol(c))
+                {
+                    return false;
+                }
+
+                if (char.IsPunctuation(c) && c != '.' && c != '-' && c != '\'')
                 {
                     return false;
                 }
             }
 
-            return true;
+            return letters >= 3;
         }
 
         public static bool IsValidEmail(string text)

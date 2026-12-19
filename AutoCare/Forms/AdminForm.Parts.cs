@@ -94,7 +94,7 @@ namespace AutoCare.Forms
 
         private void dgvParts_VisibleChanged(object sender, EventArgs e)
         {
-            if (dgvParts.Visible && selectedPartId < 0)
+            if (dgvParts.Visible && selectedPartId < 0 && IsHandleCreated)
             {
                 BeginInvoke(new MethodInvoker(ClearPartSelection));
             }

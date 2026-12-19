@@ -92,7 +92,7 @@ namespace AutoCare.Forms
 
         private void dgvMechanics_VisibleChanged(object sender, EventArgs e)
         {
-            if (dgvMechanics.Visible && selectedMechId < 0)
+            if (dgvMechanics.Visible && selectedMechId < 0 && IsHandleCreated)
             {
                 BeginInvoke(new MethodInvoker(ClearMechSelection));
             }

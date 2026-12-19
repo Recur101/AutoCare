@@ -7,7 +7,7 @@ namespace AutoCare.Models
     {
         public override Form CreateDashboard()
         {
-            return new CustomerForm();
+            return new CustomerForm(this);
         }
     }
 }

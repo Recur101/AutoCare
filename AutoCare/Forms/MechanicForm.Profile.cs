@@ -6,14 +6,6 @@ namespace AutoCare.Forms
 {
     public partial class MechanicForm
     {
-        private string profileName = "Rahim Khan";
-        private string profileEmail = "rahim@autocare.com";
-        private string profilePhone = "01811223344";
-        private string profileAddress = "Mirpur 10, Dhaka";
-        private string profileSpecialization = "Engine and Brakes";
-        private string profileExperience = "6 years";
-        private string profilePassword = "rahim1234";
-        private string profileAvailability = "AVAILABLE";
         private string[] availabilityNames = new string[] { "AVAILABLE", "BUSY", "ON_LEAVE" };
 
         private void InitializeProfilePage()
@@ -98,21 +90,21 @@ namespace AutoCare.Forms
 
         private void LoadProfileFields()
         {
-            txtProfName.Text = profileName;
-            txtProfEmail.Text = profileEmail;
-            txtProfPhone.Text = profilePhone;
-            txtProfAddress.Text = profileAddress;
-            txtProfSpec.Text = profileSpecialization;
-            txtProfExp.Text = profileExperience;
-            cmbAvailability.SelectedIndex = Array.IndexOf(availabilityNames, profileAvailability);
+            txtProfName.Text = currentUser.FullName;
+            txtProfEmail.Text = currentUser.Email;
+            txtProfPhone.Text = currentUser.Phone;
+            txtProfAddress.Text = currentUser.Address;
+            txtProfSpec.Text = currentUser.Specialization;
+            txtProfExp.Text = currentUser.Experience + " years";
+            cmbAvailability.SelectedIndex = Array.IndexOf(availabilityNames, currentUser.Availability);
             lblProfileMessage.Text = "";
         }
 
         private void ApplyUserHeader()
         {
-            lblUserName.Text = profileName;
-            lblUserEmail.Text = profileEmail;
-            lblStatus.Text = "User: " + profileName + "  |  Role: Mechanic  |  Database: AutoCareDB";
+            lblUserName.Text = currentUser.FullName;
+            lblUserEmail.Text = currentUser.Email;
+            lblStatus.Text = "User: " + currentUser.FullName + "  |  Role: Mechanic  |  Database: AutoCareDB";
         }
 
         private void RefreshSlotInfo()
@@ -186,15 +178,15 @@ namespace AutoCare.Forms
                 return;
             }
 
-            profileName = name;
-            profilePhone = phone;
-            profileAddress = address;
-            profileAvailability = availability;
+            userData.UpdateProfile(currentUser.UserId, name, phone, address);
+            mechanicData.UpdateAvailability(availability);
 
-            txtProfName.Text = profileName;
-            txtProfPhone.Text = profilePhone;
-            txtProfAddress.Text = profileAddress;
+            currentUser.FullName = name;
+            currentUser.Phone = phone;
+            currentUser.Address = address;
+            currentUser.Availability = availability;
 
+            LoadProfileFields();
             ApplyUserHeader();
             ShowMessage(lblProfileMessage, "Profile updated.", false);
         }
@@ -225,7 +217,7 @@ namespace AutoCare.Forms
                 return;
             }
 
-            if (current != profilePassword)
+            if (!userData.CheckPassword(currentUser.UserId, current))
             {
                 txtCurrentPw.Focus();
                 ShowMessage(lblPasswordMessage, "The current password is incorrect.", true);
@@ -253,7 +245,7 @@ namespace AutoCare.Forms
                 return;
             }
 
-            profilePassword = newPassword;
+            userData.ChangePassword(currentUser.UserId, newPassword);
             txtCurrentPw.Clear();
             txtNewPw.Clear();
             txtConfirmPw.Clear();

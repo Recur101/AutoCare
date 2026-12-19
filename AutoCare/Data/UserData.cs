@@ -100,6 +100,42 @@ namespace AutoCare.Data
             }
         }
 
+        public void RegisterCustomer(string name, string email, string phone, string address, string password)
+        {
+            string hash = BCrypt.Net.BCrypt.HashPassword(password);
+            string query = "INSERT INTO Users (FullName, Email, Phone, Address, PasswordHash, Role) " +
+                           "VALUES (@Name, @Email, @Phone, @Address, @Hash, 'CUSTOMER')";
+
+            using (SqlConnection con = GetConnection())
+            {
+                con.Open();
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@Name", name);
+                cmd.Parameters.AddWithValue("@Email", email);
+                cmd.Parameters.AddWithValue("@Phone", phone);
+                cmd.Parameters.AddWithValue("@Address", address);
+                cmd.Parameters.AddWithValue("@Hash", hash);
+                cmd.ExecuteNonQuery();
+            }
+        }
+
+        public void UpdateProfile(int userId, string name, string phone, string address)
+        {
+            string query = "UPDATE Users SET FullName = @Name, Phone = @Phone, Address = @Address " +
+                           "WHERE UserID = @UserID";
+
+            using (SqlConnection con = GetConnection())
+            {
+                con.Open();
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@Name", name);
+                cmd.Parameters.AddWithValue("@Phone", phone);
+                cmd.Parameters.AddWithValue("@Address", address);
+                cmd.Parameters.AddWithValue("@UserID", userId);
+                cmd.ExecuteNonQuery();
+            }
+        }
+
         public void UpdateProfile(int userId, string name, string phone)
         {
             const string query = @"

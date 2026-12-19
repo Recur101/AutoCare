@@ -1,6 +1,8 @@
 ﻿using System;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Windows.Forms;
+using AutoCare.Data;
 using AutoCare.Helpers;
 
 namespace AutoCare.Forms
@@ -85,10 +87,28 @@ namespace AutoCare.Forms
                 return;
             }
 
+            try
+            {
+                UserData userData = new UserData();
+
+                if (userData.EmailExists(email))
+                {
+                    ShowError("This email is already registered.", txtEmail);
+                    return;
+                }
+
+                userData.RegisterCustomer(name, email, phone, address, password);
+            }
+            catch (SqlException)
+            {
+                ShowError("Cannot connect to the database.", txtEmail);
+                return;
+            }
+
             lblError.Text = "";
 
             MessageBox.Show(
-                "Account created. You can log in now.\nSaving to the database is added in Phase 2.",
+                "Account created. You can log in now.",
                 "AutoCare",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information);

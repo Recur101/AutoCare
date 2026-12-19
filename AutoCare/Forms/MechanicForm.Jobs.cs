@@ -75,6 +75,7 @@ namespace AutoCare.Forms
 
             dgvJobs.CellFormatting += dgvJobs_CellFormatting;
             dgvJobs.SelectionChanged += dgvJobs_SelectionChanged;
+            dgvJobs.CellDoubleClick += dgvJobs_CellDoubleClick;
             btnSearchJob.Click += btnSearchJob_Click;
             btnResetJob.Click += btnResetJob_Click;
             txtJobSearch.KeyDown += txtJobSearch_KeyDown;
@@ -252,6 +253,25 @@ namespace AutoCare.Forms
             RefreshJobDetail();
         }
 
+        private void dgvJobs_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            int jobId = GetSelectedJobId(dgvJobs);
+
+            if (e.RowIndex < 0 || jobId < 0)
+            {
+                return;
+            }
+
+            string problem = mechanicData.GetProblem(jobId);
+
+            if (problem == "")
+            {
+                problem = "The customer did not describe a problem.";
+            }
+
+            MessageBox.Show(problem, "Job #" + jobId, MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
         private void RefreshJobDetail()
         {
             int jobId = GetSelectedJobId(dgvJobs);
@@ -303,19 +323,6 @@ namespace AutoCare.Forms
             return null;
         }
 
-        private DataRow FindJobPartRow(int jobId, string partName)
-        {
-            foreach (DataRow row in jobPartTable.Rows)
-            {
-                if ((int)row["JobID"] == jobId && row["Part"].ToString() == partName)
-                {
-                    return row;
-                }
-            }
-
-            return null;
-        }
-
         private void btnStartJob_Click(object sender, EventArgs e)
         {
             int jobId = GetSelectedJobId(dgvJobs);
@@ -333,15 +340,23 @@ namespace AutoCare.Forms
                 return;
             }
 
-            if (profileAvailability == "ON_LEAVE")
+            if (currentUser.Availability == "ON_LEAVE")
             {
                 ShowMessage(lblJobMessage, "You are set to ON LEAVE. Change your availability on the Profile page first.", true);
                 return;
             }
 
-            job["Status"] = "IN_PROGRESS";
+            bool started = mechanicData.StartJob(jobId);
+            ReloadJobs();
             RefreshDashboardStats();
             SelectGridRow(dgvJobs, jobId);
+
+            if (!started)
+            {
+                ShowMessage(lblJobMessage, "This job changed. The list has been refreshed.", true);
+                return;
+            }
+
             RefreshJobDetail();
             ShowMessage(lblJobMessage, "Job #" + jobId + " started.", false);
         }
@@ -363,7 +378,6 @@ namespace AutoCare.Forms
                 return;
             }
 
-            RecalculateTotal(job);
             decimal total = (decimal)job["Total"];
 
             DialogResult answer = MessageBox.Show(
@@ -377,12 +391,17 @@ namespace AutoCare.Forms
                 return;
             }
 
-            job["Status"] = "COMPLETED";
-            job["Finished"] = DateTime.Now;
-
+            bool completed = mechanicData.CompleteJob(jobId);
+            ReloadJobs();
             RefreshDashboardStats();
-            RefreshJobCount();
             RefreshJobDetail();
+
+            if (!completed)
+            {
+                ShowMessage(lblJobMessage, "This job changed. The list has been refreshed.", true);
+                return;
+            }
+
             ShowMessage(lblJobMessage, "Job #" + jobId + " completed. Total " + FormatMoney(total) + ".", false);
         }
 
@@ -434,26 +453,23 @@ namespace AutoCare.Forms
                 return;
             }
 
-            part["Stock"] = stock - quantity;
+            int partId = partIds[cmbPart.SelectedIndex];
+            bool added = mechanicData.AddPart(jobId, partId, quantity);
 
-            DataRow line = FindJobPartRow(jobId, partName);
-
-            if (line == null)
-            {
-                jobPartTable.Rows.Add(jobId, partName, quantity, part["Price"]);
-            }
-            else
-            {
-                line["Quantity"] = (int)line["Quantity"] + quantity;
-            }
-
-            RecalculateTotal(job);
-
-            int left = stock - quantity;
+            ReloadJobs();
             LoadPartChoices();
+            RefreshDashboardStats();
+            SelectGridRow(dgvJobs, jobId);
             cmbQty.SelectedIndex = 0;
             RefreshJobDetail();
-            RefreshDashboardStats();
+
+            if (!added)
+            {
+                ShowMessage(lblJobMessage, "Not enough stock left. The list has been refreshed.", true);
+                return;
+            }
+
+            int left = (int)FindPartRow(partId)["Stock"];
 
             string note = "Added " + quantity + " x " + partName + ". Stock left: " + left + ".";
 

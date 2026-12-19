@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Data;
 using System.Windows.Forms;
+using AutoCare.Data;
 using AutoCare.Helpers;
+using AutoCare.Models;
 
 namespace AutoCare.Forms
 {
@@ -12,10 +14,17 @@ namespace AutoCare.Forms
         private string[] titles;
         private string[] subtitles;
 
-        public MechanicForm()
+        private Mechanic currentUser;
+        private MechanicData mechanicData;
+        private UserData userData = new UserData();
+
+        public MechanicForm(Mechanic mechanic)
         {
             InitializeComponent();
             ThemeHelper.Apply(this);
+
+            currentUser = mechanic;
+            mechanicData = new MechanicData(mechanic.UserId);
 
             pages = new Panel[] { pnlOverview, pnlJobs, pnlHistory, pnlProfile };
             menu = new Button[] { btnMenuOverview, btnMenuJobs, btnMenuHistory, btnMenuProfile };
@@ -55,8 +64,23 @@ namespace AutoCare.Forms
             ShowPage(0);
         }
 
+        private void ReloadJobs()
+        {
+            mechanicData.LoadJobs(jobTable);
+            mechanicData.LoadParts(partTable);
+            mechanicData.LoadJobParts(jobPartTable);
+            RefreshJobCount();
+        }
+
         private void ShowPage(int index)
         {
+            ReloadJobs();
+
+            if (index == 0)
+            {
+                RefreshDashboardStats();
+            }
+
             ThemeHelper.ShowPage(pages, menu, index);
             lblPageTitle.Text = titles[index];
             lblPageSubtitle.Text = subtitles[index];

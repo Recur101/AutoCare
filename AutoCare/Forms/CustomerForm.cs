@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
+using AutoCare.Data;
 using AutoCare.Helpers;
+using AutoCare.Models;
 
 namespace AutoCare.Forms
 {
@@ -12,10 +14,17 @@ namespace AutoCare.Forms
         private string[] titles;
         private string[] subtitles;
 
-        public CustomerForm()
+        private Customer currentUser;
+        private CustomerData customerData;
+        private UserData userData = new UserData();
+
+        public CustomerForm(Customer customer)
         {
             InitializeComponent();
             ThemeHelper.Apply(this);
+
+            currentUser = customer;
+            customerData = new CustomerData(customer.UserId);
 
             pages = new Panel[] { pnlOverview, pnlVehicles, pnlRequest, pnlTrack, pnlHistory, pnlProfile };
             menu = new Button[] { btnMenuOverview, btnMenuVehicles, btnMenuRequest, btnMenuTrack, btnMenuHistory, btnMenuProfile };
@@ -40,10 +49,6 @@ namespace AutoCare.Forms
                 "Your account details"
             };
 
-            lblUserName.Text = "Karim Uddin";
-            lblUserEmail.Text = "karim@mail.com";
-            lblStatus.Text = "User: Karim Uddin  |  Role: Customer  |  Database: AutoCareDB";
-
             flowJobs.Resize += FlowJobs_Resize;
 
             InitializeVehiclesPage();
@@ -56,8 +61,23 @@ namespace AutoCare.Forms
             ShowPage(0);
         }
 
+        private void ReloadJobs()
+        {
+            customerData.LoadJobs(jobTable);
+            customerData.LoadPayments(paymentTable);
+            RefreshTrackCount();
+            RefreshInvoiceCount();
+        }
+
         private void ShowPage(int index)
         {
+            ReloadJobs();
+
+            if (index == 0)
+            {
+                RefreshDashboardStats();
+            }
+
             ThemeHelper.ShowPage(pages, menu, index);
             lblPageTitle.Text = titles[index];
             lblPageSubtitle.Text = subtitles[index];

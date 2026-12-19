@@ -11,8 +11,6 @@ namespace AutoCare.Forms
         private DataTable serviceTable;
         private DataTable jobTable;
         private DataTable paymentTable;
-        private int nextJobId = 5;
-        private int nextPaymentId = 2;
         private int focusJobId = -1;
 
         private void InitializeJobData()
@@ -24,12 +22,7 @@ namespace AutoCare.Forms
             serviceTable.Columns.Add("Time", typeof(string));
             serviceTable.Columns.Add("Price", typeof(decimal));
 
-            serviceTable.Rows.Add(1, "Oil Change", "Engine oil and filter replacement", "1 hour", 1200m);
-            serviceTable.Rows.Add(2, "Brake Check", "Brake pads and brake fluid inspection", "1 hour", 800m);
-            serviceTable.Rows.Add(3, "Engine Tune-up", "Spark plugs, filters and engine diagnostics", "3 hours", 2500m);
-            serviceTable.Rows.Add(4, "AC Service", "Cooling check, gas refill and filter cleaning", "2 hours", 1800m);
-            serviceTable.Rows.Add(5, "Tire Rotation", "Rotate and balance all four tires", "1 hour", 600m);
-            serviceTable.Rows.Add(6, "Full Inspection", "Complete 40-point vehicle inspection", "2 hours", 1500m);
+            customerData.LoadServices(serviceTable);
 
             jobTable = new DataTable();
             jobTable.Columns.Add("JobID", typeof(int));
@@ -43,10 +36,7 @@ namespace AutoCare.Forms
             jobTable.Columns.Add("Payment", typeof(string),
                 "IIF(Status = 'PAID', 'PAID', IIF(Status = 'COMPLETED', 'DUE', '-'))");
 
-            jobTable.Rows.Add(1, "DHA-1234", "Toyota Axio", "Oil Change", "Rahim", "IN_PROGRESS", new DateTime(2026, 12, 8), 1200m);
-            jobTable.Rows.Add(2, "CTG-5678", "Honda Civic", "Brake Check", "Rahim", "COMPLETED", new DateTime(2026, 12, 1), 1500m);
-            jobTable.Rows.Add(3, "DHA-9001", "Yamaha FZ", "Full Inspection", "Not assigned", "PENDING", new DateTime(2026, 12, 10), 1500m);
-            jobTable.Rows.Add(4, "DHA-1234", "Toyota Axio", "AC Service", "Sadia", "PAID", new DateTime(2026, 11, 20), 1800m);
+            customerData.LoadJobs(jobTable);
 
             paymentTable = new DataTable();
             paymentTable.Columns.Add("PaymentID", typeof(int));
@@ -55,7 +45,7 @@ namespace AutoCare.Forms
             paymentTable.Columns.Add("Method", typeof(string));
             paymentTable.Columns.Add("Date", typeof(DateTime));
 
-            paymentTable.Rows.Add(1, 4, 1800m, "CASH", new DateTime(2026, 11, 22));
+            customerData.LoadPayments(paymentTable);
         }
 
         private void RefreshDashboardStats()
@@ -212,19 +202,6 @@ namespace AutoCare.Forms
             }
 
             return null;
-        }
-
-        private bool VehicleHasJobs(string registration)
-        {
-            foreach (DataRow row in jobTable.Rows)
-            {
-                if (string.Equals(row["Registration"].ToString(), registration, StringComparison.OrdinalIgnoreCase))
-                {
-                    return true;
-                }
-            }
-
-            return false;
         }
 
         private int GetSelectedJobId(DataGridView grid)

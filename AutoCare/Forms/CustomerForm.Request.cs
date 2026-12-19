@@ -7,6 +7,7 @@ namespace AutoCare.Forms
 {
     public partial class CustomerForm
     {
+        private int[] requestVehicleIds = new int[0];
         private string[] requestVehicleRegs = new string[0];
         private string[] requestVehicleNames = new string[0];
 
@@ -70,6 +71,7 @@ namespace AutoCare.Forms
             }
 
             int count = vehicleTable.Rows.Count;
+            requestVehicleIds = new int[count];
             requestVehicleRegs = new string[count];
             requestVehicleNames = new string[count];
             string[] labels = new string[count];
@@ -78,6 +80,7 @@ namespace AutoCare.Forms
             for (int i = 0; i < count; i++)
             {
                 DataRow row = vehicleTable.Rows[i];
+                requestVehicleIds[i] = (int)row["ID"];
                 requestVehicleRegs[i] = row["Registration"].ToString();
                 requestVehicleNames[i] = row["Brand"] + " " + row["Model"];
                 labels[i] = requestVehicleRegs[i] + "  -  " + requestVehicleNames[i];
@@ -124,24 +127,6 @@ namespace AutoCare.Forms
             lblEstimate.Text = FormatMoney((decimal)service["Price"]);
         }
 
-        private bool HasActiveJob(string registration, string serviceName)
-        {
-            foreach (DataRow row in jobTable.Rows)
-            {
-                string status = row["Status"].ToString();
-                bool active = status == "PENDING" || status == "ASSIGNED" || status == "IN_PROGRESS";
-
-                if (active &&
-                    string.Equals(row["Registration"].ToString(), registration, StringComparison.OrdinalIgnoreCase) &&
-                    row["Service"].ToString() == serviceName)
-                {
-                    return true;
-                }
-            }
-
-            return false;
-        }
-
         private void btnSubmitRequest_Click(object sender, EventArgs e)
         {
             DataRowView service = GetSelectedServiceRow();
@@ -174,29 +159,24 @@ namespace AutoCare.Forms
                 return;
             }
 
-            string registration = requestVehicleRegs[cmbRequestVehicle.SelectedIndex];
-            string vehicleName = requestVehicleNames[cmbRequestVehicle.SelectedIndex];
-            string serviceName = service["Service"].ToString();
+            int vehicleId = requestVehicleIds[cmbRequestVehicle.SelectedIndex];
+            int serviceId = (int)service["ServiceID"];
 
-            if (HasActiveJob(registration, serviceName))
+            if (customerData.HasActiveJob(vehicleId, serviceId))
             {
                 ShowMessage(lblRequestMessage, "This vehicle already has an active request for this service.", true);
                 return;
             }
 
-            int jobId = nextJobId;
+            int jobId = customerData.RequestService(vehicleId, serviceId, problem);
 
-            jobTable.Rows.Add(
-                jobId,
-                registration,
-                vehicleName,
-                serviceName,
-                "Not assigned",
-                "PENDING",
-                DateTime.Now,
-                (decimal)service["Price"]);
+            if (jobId == 0)
+            {
+                ShowMessage(lblRequestMessage, "The request was not saved. Please try again.", true);
+                return;
+            }
 
-            nextJobId++;
+            ReloadJobs();
             txtProblem.Clear();
             cmbRequestVehicle.SelectedIndex = -1;
             RefreshDashboardStats();
