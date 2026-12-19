@@ -283,7 +283,9 @@ BEGIN
     INSERT INTO dbo.JobParts (JobID, PartID, Quantity, UnitPrice) VALUES
     (1, 1, 1, 300),
     (2, 2, 1, 700),
-    (6, 3, 1, 450);
+    (6, 3, 1, 450),
+    (10, 1, 1, 300),
+    (11, 2, 1, 700);
 END;
 GO
 
