@@ -34,6 +34,17 @@ CREATE TABLE dbo.Users (
 );
 GO
 
+-- Upgrade databases created by earlier AutoCare script versions.
+IF COL_LENGTH('dbo.Users', 'IsActive') IS NULL
+    ALTER TABLE dbo.Users ADD IsActive BIT NOT NULL CONSTRAINT DF_Users_IsActive_Upgrade DEFAULT 1 WITH VALUES;
+GO
+IF COL_LENGTH('dbo.Parts', 'Description') IS NULL
+    ALTER TABLE dbo.Parts ADD Description NVARCHAR(250) NULL;
+GO
+IF COL_LENGTH('dbo.Parts', 'ReorderLevel') IS NULL
+    ALTER TABLE dbo.Parts ADD ReorderLevel INT NOT NULL CONSTRAINT DF_Parts_ReorderLevel_Upgrade DEFAULT 5 WITH VALUES;
+GO
+
 -- 2. Vehicles
 IF OBJECT_ID('dbo.Vehicles', 'U') IS NULL
 CREATE TABLE dbo.Vehicles (
