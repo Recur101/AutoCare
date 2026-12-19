@@ -1,10 +1,5 @@
 /*
   AutoCare Database Script (SQL Server / SSMS 22)
-  Based on AutoCare-main/Database/AutoCareDB.sql with:
-    - Missing Admin UI columns added: Users.IsActive, Parts.Description, Parts.ReorderLevel
-    - Fixed dbo.vw_AutoCareJobReport view column names
-    - Complete sample data matching the AutoCare Admin screenshots
-    - Sample account password (BCrypt hash from AUTOCARE_extra): AutoCare123
 */
 
 IF DB_ID(N'AutoCareDB') IS NULL
