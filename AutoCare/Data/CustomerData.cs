@@ -154,10 +154,16 @@ namespace AutoCare.Data
 
         public int RequestService(int vehicleId, int serviceId, string problem)
         {
-            string query = "INSERT INTO Jobs (CustomerID, VehicleID, ServiceID, ProblemDescription, ServicePrice, TotalAmount) " +
+            string query = "SET XACT_ABORT ON; BEGIN TRANSACTION; " +
+                           "INSERT INTO Jobs (CustomerID, VehicleID, ServiceID, ProblemDescription, ServicePrice, TotalAmount) " +
                            "SELECT CustomerID, VehicleID, ServiceID, @Problem, Price, Price FROM Vehicles, Services " +
                            "WHERE VehicleID = @VehicleID AND CustomerID = @CustomerID AND ServiceID = @ServiceID AND IsActive = 1; " +
-                           "SELECT SCOPE_IDENTITY();";
+                           "DECLARE @NewJobID INT = CAST(SCOPE_IDENTITY() AS INT); " +
+                           "IF @NewJobID IS NOT NULL " +
+                           "INSERT INTO JobStatusLog (JobID, ChangedBy, Status, Note) " +
+                           "VALUES (@NewJobID, @CustomerID, 'PENDING', N'Requested by customer'); " +
+                           "COMMIT TRANSACTION; " +
+                           "SELECT @NewJobID;";
 
             using (SqlConnection con = GetConnection())
             {
@@ -200,8 +206,13 @@ namespace AutoCare.Data
 
         public bool CancelJob(int jobId)
         {
-            string query = "UPDATE Jobs SET Status = 'CANCELLED' " +
-                           "WHERE JobID = @JobID AND CustomerID = @CustomerID AND Status IN ('PENDING', 'ASSIGNED')";
+            string query = "SET XACT_ABORT ON; BEGIN TRANSACTION; " +
+                           "UPDATE Jobs SET Status = 'CANCELLED' " +
+                           "WHERE JobID = @JobID AND CustomerID = @CustomerID AND Status IN ('PENDING', 'ASSIGNED'); " +
+                           "IF @@ROWCOUNT > 0 " +
+                           "INSERT INTO JobStatusLog (JobID, ChangedBy, Status, Note) " +
+                           "VALUES (@JobID, @CustomerID, 'CANCELLED', N'Cancelled by customer'); " +
+                           "COMMIT TRANSACTION;";
 
             using (SqlConnection con = GetConnection())
             {
@@ -264,6 +275,15 @@ namespace AutoCare.Data
                 insertCmd.Parameters.AddWithValue("@Method", method);
                 insertCmd.Parameters.AddWithValue("@Reference", reference);
                 int receipt = Convert.ToInt32(insertCmd.ExecuteScalar());
+
+                string logQuery = "INSERT INTO JobStatusLog (JobID, ChangedBy, Status, Note) " +
+                                  "VALUES (@JobID, @CustomerID, 'PAID', N'Paid by customer: ' + @Method)";
+
+                SqlCommand logCmd = new SqlCommand(logQuery, con, transaction);
+                logCmd.Parameters.AddWithValue("@JobID", jobId);
+                logCmd.Parameters.AddWithValue("@CustomerID", customerId);
+                logCmd.Parameters.AddWithValue("@Method", method);
+                logCmd.ExecuteNonQuery();
 
                 transaction.Commit();
                 return receipt;

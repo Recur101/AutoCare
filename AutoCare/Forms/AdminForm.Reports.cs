@@ -93,6 +93,7 @@ namespace AutoCare.Forms
 
         private void btnRefreshReport_Click(object sender, EventArgs e)
         {
+            ReloadAdminData();
             RunReport();
         }
 

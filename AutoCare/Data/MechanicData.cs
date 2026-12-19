@@ -91,8 +91,13 @@ namespace AutoCare.Data
 
         public bool StartJob(int jobId)
         {
-            string query = "UPDATE Jobs SET Status = 'IN_PROGRESS' " +
-                           "WHERE JobID = @JobID AND MechanicID = @MechanicID AND Status = 'ASSIGNED'";
+            string query = "SET XACT_ABORT ON; BEGIN TRANSACTION; " +
+                           "UPDATE Jobs SET Status = 'IN_PROGRESS' " +
+                           "WHERE JobID = @JobID AND MechanicID = @MechanicID AND Status = 'ASSIGNED'; " +
+                           "IF @@ROWCOUNT > 0 " +
+                           "INSERT INTO JobStatusLog (JobID, ChangedBy, Status, Note) " +
+                           "VALUES (@JobID, @MechanicID, 'IN_PROGRESS', N'Started by mechanic'); " +
+                           "COMMIT TRANSACTION;";
 
             using (SqlConnection con = GetConnection())
             {
@@ -108,8 +113,13 @@ namespace AutoCare.Data
 
         public bool CompleteJob(int jobId)
         {
-            string query = "UPDATE Jobs SET Status = 'COMPLETED', FinishedAt = GETDATE() " +
-                           "WHERE JobID = @JobID AND MechanicID = @MechanicID AND Status = 'IN_PROGRESS'";
+            string query = "SET XACT_ABORT ON; BEGIN TRANSACTION; " +
+                           "UPDATE Jobs SET Status = 'COMPLETED', FinishedAt = GETDATE() " +
+                           "WHERE JobID = @JobID AND MechanicID = @MechanicID AND Status = 'IN_PROGRESS'; " +
+                           "IF @@ROWCOUNT > 0 " +
+                           "INSERT INTO JobStatusLog (JobID, ChangedBy, Status, Note) " +
+                           "VALUES (@JobID, @MechanicID, 'COMPLETED', N'Completed by mechanic'); " +
+                           "COMMIT TRANSACTION;";
 
             using (SqlConnection con = GetConnection())
             {
