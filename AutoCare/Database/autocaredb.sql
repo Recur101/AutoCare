@@ -34,7 +34,7 @@ CREATE TABLE dbo.Users (
 );
 GO
 
--- Upgrade databases created by earlier AutoCare script versions.
+
 IF COL_LENGTH('dbo.Users', 'IsActive') IS NULL
     ALTER TABLE dbo.Users ADD IsActive BIT NOT NULL CONSTRAINT DF_Users_IsActive_Upgrade DEFAULT 1 WITH VALUES;
 GO
@@ -45,7 +45,6 @@ IF COL_LENGTH('dbo.Parts', 'ReorderLevel') IS NULL
     ALTER TABLE dbo.Parts ADD ReorderLevel INT NOT NULL CONSTRAINT DF_Parts_ReorderLevel_Upgrade DEFAULT 5 WITH VALUES;
 GO
 
--- 2. Vehicles
 IF OBJECT_ID('dbo.Vehicles', 'U') IS NULL
 CREATE TABLE dbo.Vehicles (
     VehicleID    INT IDENTITY(1,1) PRIMARY KEY,
@@ -72,7 +71,6 @@ CREATE TABLE dbo.Services (
 );
 GO
 
--- 4. Jobs
 IF OBJECT_ID('dbo.Jobs', 'U') IS NULL
 CREATE TABLE dbo.Jobs (
     JobID              INT IDENTITY(1,1) PRIMARY KEY,
@@ -95,7 +93,6 @@ CREATE TABLE dbo.Jobs (
 );
 GO
 
--- 5. Spare Parts
 IF OBJECT_ID('dbo.Parts', 'U') IS NULL
 CREATE TABLE dbo.Parts (
     PartID       INT IDENTITY(1,1) PRIMARY KEY,
@@ -107,7 +104,6 @@ CREATE TABLE dbo.Parts (
 );
 GO
 
--- 6. Parts used per Job
 IF OBJECT_ID('dbo.JobParts', 'U') IS NULL
 CREATE TABLE dbo.JobParts (
     JobPartID INT IDENTITY(1,1) PRIMARY KEY,
@@ -121,7 +117,6 @@ CREATE TABLE dbo.JobParts (
 );
 GO
 
--- 7. Payments
 IF OBJECT_ID('dbo.Payments', 'U') IS NULL
 CREATE TABLE dbo.Payments (
     PaymentID            INT IDENTITY(1,1) PRIMARY KEY,
@@ -134,7 +129,6 @@ CREATE TABLE dbo.Payments (
 );
 GO
 
--- 8. Job Status Audit Log
 IF OBJECT_ID('dbo.JobStatusLog', 'U') IS NULL
 BEGIN
     CREATE TABLE dbo.JobStatusLog (
@@ -150,7 +144,6 @@ BEGIN
 END;
 GO
 
--- 9. Spare Parts Stock Movement Audit Log
 IF OBJECT_ID('dbo.StockMovements', 'U') IS NULL
 BEGIN
     CREATE TABLE dbo.StockMovements (
@@ -166,7 +159,6 @@ BEGIN
 END;
 GO
 
--- 10. Fixed Job Report View
 CREATE OR ALTER VIEW dbo.vw_AutoCareJobReport
 AS
 SELECT
@@ -193,14 +185,9 @@ LEFT JOIN dbo.Services s ON j.ServiceID  = s.ServiceID
 LEFT JOIN dbo.Users    m ON j.MechanicID = m.UserID;
 GO
 
-/* =====================================================================
-   SAMPLE DATA (matches AutoCare Admin screenshots)
-   Password for ALL sample accounts: AutoCare123
-   ===================================================================== */
 
 DECLARE @Hash NVARCHAR(500) = N'$2a$11$DaBJq6bBd11CaswoDPnEleT/0Ju9vpiGt94ReJHpqRMxwWIcrK/Nu';
 
--- Seed Users (IDs 1..10)
 IF NOT EXISTS (SELECT 1 FROM dbo.Users)
 BEGIN
     SET IDENTITY_INSERT dbo.Users ON;
@@ -219,7 +206,6 @@ BEGIN
 END;
 GO
 
--- Seed Vehicles (IDs 1..7)
 IF NOT EXISTS (SELECT 1 FROM dbo.Vehicles)
 BEGIN
     SET IDENTITY_INSERT dbo.Vehicles ON;
@@ -235,7 +221,6 @@ BEGIN
 END;
 GO
 
--- Seed Services (IDs 1..7)
 IF NOT EXISTS (SELECT 1 FROM dbo.Services)
 BEGIN
     SET IDENTITY_INSERT dbo.Services ON;
@@ -251,7 +236,6 @@ BEGIN
 END;
 GO
 
--- Seed Spare Parts (IDs 1..7)
 IF NOT EXISTS (SELECT 1 FROM dbo.Parts)
 BEGIN
     SET IDENTITY_INSERT dbo.Parts ON;
@@ -267,7 +251,6 @@ BEGIN
 END;
 GO
 
--- Seed Jobs (IDs 1..12)
 IF NOT EXISTS (SELECT 1 FROM dbo.Jobs)
 BEGIN
     SET IDENTITY_INSERT dbo.Jobs ON;
@@ -288,7 +271,6 @@ BEGIN
 END;
 GO
 
--- Seed JobParts
 IF NOT EXISTS (SELECT 1 FROM dbo.JobParts)
 BEGIN
     INSERT INTO dbo.JobParts (JobID, PartID, Quantity, UnitPrice) VALUES
@@ -298,7 +280,6 @@ BEGIN
 END;
 GO
 
--- Seed Payments (Total revenue = 9,850 Tk)
 IF NOT EXISTS (SELECT 1 FROM dbo.Payments)
 BEGIN
     INSERT INTO dbo.Payments (JobID, Amount, PaymentMethod, PaidAt) VALUES
@@ -311,7 +292,6 @@ BEGIN
 END;
 GO
 
--- Quick verification output
 SELECT 'Users'    AS TableName, COUNT(*) AS [RowCount] FROM dbo.Users
 UNION ALL SELECT 'Vehicles', COUNT(*) FROM dbo.Vehicles
 UNION ALL SELECT 'Services', COUNT(*) FROM dbo.Services
