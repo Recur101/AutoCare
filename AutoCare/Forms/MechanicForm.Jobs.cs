@@ -346,9 +346,20 @@ namespace AutoCare.Forms
                 return;
             }
 
-            bool started = mechanicData.StartJob(jobId);
-            ReloadJobs();
-            RefreshDashboardStats();
+            bool started;
+
+            try
+            {
+                started = mechanicData.StartJob(jobId);
+                ReloadJobs();
+                RefreshDashboardStats();
+            }
+            catch (Exception ex)
+            {
+                ShowMessage(lblJobMessage, "Database error: " + ex.Message, true);
+                return;
+            }
+
             SelectGridRow(dgvJobs, jobId);
 
             if (!started)
@@ -391,9 +402,20 @@ namespace AutoCare.Forms
                 return;
             }
 
-            bool completed = mechanicData.CompleteJob(jobId);
-            ReloadJobs();
-            RefreshDashboardStats();
+            bool completed;
+
+            try
+            {
+                completed = mechanicData.CompleteJob(jobId);
+                ReloadJobs();
+                RefreshDashboardStats();
+            }
+            catch (Exception ex)
+            {
+                ShowMessage(lblJobMessage, "Database error: " + ex.Message, true);
+                return;
+            }
+
             RefreshJobDetail();
 
             if (!completed)
@@ -454,11 +476,21 @@ namespace AutoCare.Forms
             }
 
             int partId = partIds[cmbPart.SelectedIndex];
-            bool added = mechanicData.AddPart(jobId, partId, quantity);
+            bool added;
 
-            ReloadJobs();
-            LoadPartChoices();
-            RefreshDashboardStats();
+            try
+            {
+                added = mechanicData.AddPart(jobId, partId, quantity);
+                ReloadJobs();
+                LoadPartChoices();
+                RefreshDashboardStats();
+            }
+            catch (Exception ex)
+            {
+                ShowMessage(lblJobMessage, "Database error: " + ex.Message, true);
+                return;
+            }
+
             SelectGridRow(dgvJobs, jobId);
             cmbQty.SelectedIndex = 0;
             RefreshJobDetail();

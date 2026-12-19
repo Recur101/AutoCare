@@ -22,8 +22,6 @@ namespace AutoCare.Data
             return table;
         }
 
-        // =================== LOADERS ===================
-
         public DataTable LoadMechanics()
         {
             DataTable table = new DataTable();
@@ -296,8 +294,6 @@ namespace AutoCare.Data
             return table;
         }
 
-        // =================== MECHANICS CRUD ===================
-
         public int AddMechanic(string name, string email, string phone, string specialization, int experienceYears, string password)
         {
             string hash = BCrypt.Net.BCrypt.HashPassword(password);
@@ -360,8 +356,6 @@ namespace AutoCare.Data
             }
         }
 
-        // =================== SERVICES CRUD ===================
-
         public int AddService(string name, string description, decimal hours, decimal price, bool isAvailable)
         {
             const string query = @"
@@ -421,8 +415,6 @@ namespace AutoCare.Data
                 }
             }
         }
-
-        // =================== SPARE PARTS CRUD ===================
 
         public int AddPart(string name, string description, decimal price, int stock, int reorderLevel, int adminId)
         {
@@ -551,9 +543,7 @@ namespace AutoCare.Data
             }
         }
 
-        // =================== REPAIR JOBS ACTIONS ===================
-
-        public void AssignMechanic(int jobId, int mechanicId, int adminId, bool isReassign)
+        public bool AssignMechanic(int jobId, int mechanicId, int adminId, bool isReassign)
         {
             using (SqlConnection con = GetConnection())
             {
@@ -563,13 +553,23 @@ namespace AutoCare.Data
                     const string updateJob = @"
                         UPDATE dbo.Jobs
                         SET MechanicID = @MechID, Status = 'ASSIGNED', AssignedAt = SYSDATETIME()
-                        WHERE JobID = @JobID AND Status IN ('PENDING', 'ASSIGNED')";
+                        WHERE JobID = @JobID AND Status IN ('PENDING', 'ASSIGNED')
+                          AND EXISTS (SELECT 1 FROM dbo.Users
+                                      WHERE UserID = @MechID AND Role = 'MECHANIC' AND IsActive = 1)";
+
+                    int rows;
 
                     using (SqlCommand cmd = new SqlCommand(updateJob, con, tx))
                     {
                         cmd.Parameters.AddWithValue("@JobID", jobId);
                         cmd.Parameters.AddWithValue("@MechID", mechanicId);
-                        cmd.ExecuteNonQuery();
+                        rows = cmd.ExecuteNonQuery();
+                    }
+
+                    if (rows == 0)
+                    {
+                        tx.Rollback();
+                        return false;
                     }
 
                     const string insertLog = @"
@@ -585,11 +585,12 @@ namespace AutoCare.Data
                     }
 
                     tx.Commit();
+                    return true;
                 }
             }
         }
 
-        public void CancelJob(int jobId, int adminId)
+        public bool CancelJob(int jobId, int adminId)
         {
             using (SqlConnection con = GetConnection())
             {
@@ -601,10 +602,18 @@ namespace AutoCare.Data
                         SET Status = 'CANCELLED'
                         WHERE JobID = @JobID AND Status IN ('PENDING', 'ASSIGNED')";
 
+                    int rows;
+
                     using (SqlCommand cmd = new SqlCommand(updateJob, con, tx))
                     {
                         cmd.Parameters.AddWithValue("@JobID", jobId);
-                        cmd.ExecuteNonQuery();
+                        rows = cmd.ExecuteNonQuery();
+                    }
+
+                    if (rows == 0)
+                    {
+                        tx.Rollback();
+                        return false;
                     }
 
                     const string insertLog = @"
@@ -619,6 +628,7 @@ namespace AutoCare.Data
                     }
 
                     tx.Commit();
+                    return true;
                 }
             }
         }

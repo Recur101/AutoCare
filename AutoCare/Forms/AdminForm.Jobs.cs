@@ -389,13 +389,24 @@ namespace AutoCare.Forms
 
             bool reassign = status == "ASSIGNED";
 
+            bool assigned;
+
             try
             {
-                adminData.AssignMechanic(jobId, mechId, adminId, reassign);
+                assigned = adminData.AssignMechanic(jobId, mechId, adminId, reassign);
             }
             catch (Exception ex)
             {
                 ShowMessage(lblJobMessage, "Database error: " + ex.Message, true);
+                return;
+            }
+
+            if (!assigned)
+            {
+                ReloadAdminData();
+                SelectGridRow(dgvJobs, "JobID", jobId);
+                RefreshJobDetail();
+                ShowMessage(lblJobMessage, "This job changed or the mechanic is unavailable. The list has been refreshed.", true);
                 return;
             }
 
@@ -441,13 +452,24 @@ namespace AutoCare.Forms
                 return;
             }
 
+            bool cancelled;
+
             try
             {
-                adminData.CancelJob(jobId, adminId);
+                cancelled = adminData.CancelJob(jobId, adminId);
             }
             catch (Exception ex)
             {
                 ShowMessage(lblJobMessage, "Database error: " + ex.Message, true);
+                return;
+            }
+
+            if (!cancelled)
+            {
+                ReloadAdminData();
+                SelectGridRow(dgvJobs, "JobID", jobId);
+                RefreshJobDetail();
+                ShowMessage(lblJobMessage, "This job can no longer be cancelled. The list has been refreshed.", true);
                 return;
             }
 

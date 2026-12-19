@@ -12,6 +12,7 @@ namespace AutoCare.Forms
         private string[] titles;
         private string[] subtitles;
         private readonly User currentUser;
+        private bool ready = false;
 
         public AdminForm() : this(null)
         {
@@ -83,10 +84,16 @@ namespace AutoCare.Forms
             ApplyUserHeader();
             RefreshDashboardStats();
             ShowPage(0);
+            ready = true;
         }
 
         private void ShowPage(int index)
         {
+            if (ready)
+            {
+                ReloadAdminData();
+            }
+
             ThemeHelper.ShowPage(pages, menu, index);
             lblPageTitle.Text = titles[index];
             lblPageSubtitle.Text = subtitles[index];

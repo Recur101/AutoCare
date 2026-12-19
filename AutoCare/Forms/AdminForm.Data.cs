@@ -51,6 +51,110 @@ namespace AutoCare.Forms
             jobTable = adminData.LoadJobs();
             paymentTable = adminData.LoadPayments();
             jobPartTable = adminData.LoadJobParts();
+
+            SetKey(mechanicTable, "MechanicID");
+            SetKey(customerTable, "CustomerID");
+            SetKey(vehicleTable, "VehicleID");
+            SetKey(serviceTable, "ServiceID");
+            SetKey(partTable, "PartID");
+            SetKey(jobTable, "JobID");
+            SetKey(paymentTable, "PaymentID");
+        }
+
+        private void SetKey(DataTable table, string column)
+        {
+            table.PrimaryKey = new DataColumn[] { table.Columns[column] };
+        }
+
+        private void ReloadAdminData()
+        {
+            try
+            {
+                SyncTable(mechanicTable, adminData.LoadMechanics(), "ActiveJobs");
+                SyncTable(customerTable, adminData.LoadCustomers(), "Vehicles", "Jobs");
+                SyncTable(vehicleTable, adminData.LoadVehicles());
+                SyncTable(serviceTable, adminData.LoadServices());
+                SyncTable(partTable, adminData.LoadParts());
+                SyncTable(jobTable, adminData.LoadJobs());
+                SyncTable(paymentTable, adminData.LoadPayments());
+                ReplaceRows(jobPartTable, adminData.LoadJobParts());
+            }
+            catch (Exception ex)
+            {
+                lblStatus.Text = "Refresh failed: " + ex.Message;
+                return;
+            }
+
+            ApplyUserHeader();
+            RefreshDashboardStats();
+            LoadAssignChoices();
+            RefreshMechanicCount();
+            RefreshCustomerCount();
+            RefreshServiceCount();
+            RefreshPartCount();
+            RefreshJobCount();
+            RefreshCustomerDetail();
+            RefreshJobDetail();
+        }
+
+        private void SyncTable(DataTable target, DataTable fresh, params string[] skipColumns)
+        {
+            string keyName = target.PrimaryKey[0].ColumnName;
+            fresh.PrimaryKey = new DataColumn[] { fresh.Columns[keyName] };
+
+            for (int i = target.Rows.Count - 1; i >= 0; i--)
+            {
+                if (fresh.Rows.Find(target.Rows[i][keyName]) == null)
+                {
+                    target.Rows.RemoveAt(i);
+                }
+            }
+
+            foreach (DataRow source in fresh.Rows)
+            {
+                DataRow existing = target.Rows.Find(source[keyName]);
+
+                if (existing == null)
+                {
+                    object[] values = new object[target.Columns.Count];
+
+                    for (int c = 0; c < target.Columns.Count; c++)
+                    {
+                        if (target.Columns[c].Expression.Length == 0)
+                        {
+                            values[c] = source[target.Columns[c].ColumnName];
+                        }
+                    }
+
+                    target.Rows.Add(values);
+                    continue;
+                }
+
+                foreach (DataColumn column in target.Columns)
+                {
+                    if (column.Expression.Length > 0 || Array.IndexOf(skipColumns, column.ColumnName) >= 0)
+                    {
+                        continue;
+                    }
+
+                    object newValue = source[column.ColumnName];
+
+                    if (!object.Equals(existing[column], newValue))
+                    {
+                        existing[column] = newValue;
+                    }
+                }
+            }
+        }
+
+        private void ReplaceRows(DataTable target, DataTable fresh)
+        {
+            target.Clear();
+
+            foreach (DataRow source in fresh.Rows)
+            {
+                target.Rows.Add(source.ItemArray);
+            }
         }
 
         private void ApplyUserHeader()

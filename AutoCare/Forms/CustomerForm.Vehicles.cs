@@ -250,7 +250,17 @@ namespace AutoCare.Forms
 
         private void btnAddVehicle_Click(object sender, EventArgs e)
         {
-            string error = ValidateVehicleForm(-1);
+            string error;
+
+            try
+            {
+                error = ValidateVehicleForm(-1);
+            }
+            catch (Exception ex)
+            {
+                ShowVehicleMessage("Database error: " + ex.Message, true);
+                return;
+            }
 
             if (error.Length > 0)
             {
@@ -258,8 +268,17 @@ namespace AutoCare.Forms
                 return;
             }
 
-            customerData.AddVehicle(ReadVehicleForm());
-            customerData.LoadVehicles(vehicleTable);
+            try
+            {
+                customerData.AddVehicle(ReadVehicleForm());
+                customerData.LoadVehicles(vehicleTable);
+            }
+            catch (Exception ex)
+            {
+                ShowVehicleMessage("Database error: " + ex.Message, true);
+                return;
+            }
+
             ClearVehicleForm();
             RefreshVehicleCount();
             ShowVehicleMessage("Vehicle added.", false);
@@ -273,7 +292,17 @@ namespace AutoCare.Forms
                 return;
             }
 
-            string error = ValidateVehicleForm(selectedVehicleId);
+            string error;
+
+            try
+            {
+                error = ValidateVehicleForm(selectedVehicleId);
+            }
+            catch (Exception ex)
+            {
+                ShowVehicleMessage("Database error: " + ex.Message, true);
+                return;
+            }
 
             if (error.Length > 0)
             {
@@ -281,7 +310,15 @@ namespace AutoCare.Forms
                 return;
             }
 
-            customerData.UpdateVehicle(ReadVehicleForm());
+            try
+            {
+                customerData.UpdateVehicle(ReadVehicleForm());
+            }
+            catch (Exception ex)
+            {
+                ShowVehicleMessage("Database error: " + ex.Message, true);
+                return;
+            }
 
             DataRow row = FindVehicleRow(selectedVehicleId);
 
@@ -303,7 +340,19 @@ namespace AutoCare.Forms
                 return;
             }
 
-            if (customerData.VehicleHasJobs(selectedVehicleId))
+            bool hasJobs;
+
+            try
+            {
+                hasJobs = customerData.VehicleHasJobs(selectedVehicleId);
+            }
+            catch (Exception ex)
+            {
+                ShowVehicleMessage("Database error: " + ex.Message, true);
+                return;
+            }
+
+            if (hasJobs)
             {
                 ShowVehicleMessage("This vehicle has repair jobs and cannot be deleted.", true);
                 return;
@@ -322,7 +371,16 @@ namespace AutoCare.Forms
                 return;
             }
 
-            customerData.DeleteVehicle(selectedVehicleId);
+            try
+            {
+                customerData.DeleteVehicle(selectedVehicleId);
+            }
+            catch (Exception ex)
+            {
+                ShowVehicleMessage("Database error: " + ex.Message, true);
+                return;
+            }
+
             vehicleTable.Rows.Remove(row);
 
             ClearVehicleForm();

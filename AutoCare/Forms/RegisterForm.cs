@@ -99,9 +99,22 @@ namespace AutoCare.Forms
 
                 userData.RegisterCustomer(name, email, phone, address, password);
             }
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                ShowError("Cannot connect to the database.", txtEmail);
+                if (ex.Number == 2627 || ex.Number == 2601)
+                {
+                    ShowError("This email is already registered.", txtEmail);
+                }
+                else
+                {
+                    ShowError("Database error: " + ex.Message, txtEmail);
+                }
+
+                return;
+            }
+            catch (Exception ex)
+            {
+                ShowError("Database error: " + ex.Message, txtEmail);
                 return;
             }
 

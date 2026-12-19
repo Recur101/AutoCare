@@ -162,21 +162,32 @@ namespace AutoCare.Forms
             int vehicleId = requestVehicleIds[cmbRequestVehicle.SelectedIndex];
             int serviceId = (int)service["ServiceID"];
 
-            if (customerData.HasActiveJob(vehicleId, serviceId))
+            int jobId;
+
+            try
             {
-                ShowMessage(lblRequestMessage, "This vehicle already has an active request for this service.", true);
+                if (customerData.HasActiveJob(vehicleId, serviceId))
+                {
+                    ShowMessage(lblRequestMessage, "This vehicle already has an active request for this service.", true);
+                    return;
+                }
+
+                jobId = customerData.RequestService(vehicleId, serviceId, problem);
+
+                if (jobId == 0)
+                {
+                    ShowMessage(lblRequestMessage, "The request was not saved. Please try again.", true);
+                    return;
+                }
+
+                ReloadJobs();
+            }
+            catch (Exception ex)
+            {
+                ShowMessage(lblRequestMessage, "Database error: " + ex.Message, true);
                 return;
             }
 
-            int jobId = customerData.RequestService(vehicleId, serviceId, problem);
-
-            if (jobId == 0)
-            {
-                ShowMessage(lblRequestMessage, "The request was not saved. Please try again.", true);
-                return;
-            }
-
-            ReloadJobs();
             txtProblem.Clear();
             cmbRequestVehicle.SelectedIndex = -1;
             RefreshDashboardStats();

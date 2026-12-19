@@ -342,8 +342,18 @@ namespace AutoCare.Forms
                 return;
             }
 
-            int receipt = customerData.PayJob(jobId, method, reference);
-            ReloadJobs();
+            int receipt;
+
+            try
+            {
+                receipt = customerData.PayJob(jobId, method, reference);
+                ReloadJobs();
+            }
+            catch (Exception ex)
+            {
+                ShowMessage(lblPayMessage, "Database error: " + ex.Message, true);
+                return;
+            }
 
             if (receipt == 0)
             {

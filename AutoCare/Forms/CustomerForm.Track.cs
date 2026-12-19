@@ -283,8 +283,19 @@ namespace AutoCare.Forms
                 return;
             }
 
-            bool cancelled = customerData.CancelJob(jobId);
-            ReloadJobs();
+            bool cancelled;
+
+            try
+            {
+                cancelled = customerData.CancelJob(jobId);
+                ReloadJobs();
+            }
+            catch (Exception ex)
+            {
+                ShowMessage(lblTrackMessage, "Database error: " + ex.Message, true);
+                return;
+            }
+
             SelectGridRow(dgvTrack, jobId);
 
             if (!cancelled)
