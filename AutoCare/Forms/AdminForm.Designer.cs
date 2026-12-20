@@ -388,7 +388,7 @@
             this.lblWorkspace.Size = new System.Drawing.Size(219, 16);
             this.lblWorkspace.TabIndex = 15;
             this.lblWorkspace.Tag = "muted";
-            this.lblWorkspace.Text = "MECHANIC WORKSPACE";
+            this.lblWorkspace.Text = "ADMIN WORKSPACE";
             this.lblWorkspace.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // pnlBrandLine
